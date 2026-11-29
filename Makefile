@@ -1,4 +1,4 @@
-.PHONY: prueba medir limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
+.PHONY: prueba medir manual-tests pruebas-descubiertas limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
 
 prueba:
 	python3 tests/pruebas.py
@@ -35,3 +35,20 @@ todo: prueba copias-estrictas copias-tests
 
 shellcheck:
 	@if command -v shellcheck >/dev/null 2>&1; then shellcheck bin/*.sh proyectos/*.sh; else echo "shellcheck no instalado; omitiendo (opcional)"; fi
+
+# Las cuatro suites del manual de La Bandita. Existían desde antes y `make todo` no las llamaba:
+# 25 comprobaciones que se ejecutaban solo si alguien se acordaba de entrar en la carpeta. Se
+# comprobó con una mutación (romper la detección de la firma en vara_bandita.py) que dos de las
+# cuatro la cazan, así que estaban vivas, no olvidadas.
+manual-tests:
+	@for f in proyectos/la-bandita/manual-v0.0.1/test_*.py; do \
+		echo "== $$f"; \
+		python3 -B "$$f" || exit 1; \
+	done
+
+# Y una comprobación de que no queda ninguna prueba fuera: si aparece un test_*.py que ni
+# `prueba` ni `manual-tests` ejecutan, esto lo dice en vez de dejarlo criando polvo.
+pruebas-descubiertas:
+	@python3 -B bin/pruebas-descubiertas.py
+
+todo: prueba copias-estrictas copias-tests manual-tests pruebas-descubiertas
