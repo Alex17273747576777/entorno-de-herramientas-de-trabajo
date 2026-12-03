@@ -7,11 +7,18 @@ LOG=/var/tmp/entorno-setup.log
 paso() { echo "=== [$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
 
 paso "swap de 8 GB"
-if ! swapon --show | grep -q /swapfile; then
+# /sbin no está en el PATH de este sandbox: `swapon` a secas da «command not found» y el script
+# seguía adelante como si el swap estuviera bien. Se usa la ruta absoluta y se COMPRUEBA.
+SWAPON=$(command -v swapon || echo /sbin/swapon)
+if ! "$SWAPON" --show 2>/dev/null | grep -q /swapfile; then
   sudo fallocate -l 8G /swapfile 2>/dev/null || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=none
   sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null && sudo swapon /swapfile
 fi
-free -g | tee -a "$LOG"
+if "$SWAPON" --show 2>/dev/null | grep -q /swapfile; then
+  paso "swap: activo ($("$SWAPON" --show | awk '/swapfile/{print $3}'))"
+else
+  paso "swap: AUSENTE — Gradle morirá con 'daemon has disappeared'"
+fi
 
 paso "JDK 21"
 if [ ! -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then
