@@ -85,6 +85,14 @@ def test_fichero_de_credenciales_en_el_repo_bloquea(tmp_path):
 
 if __name__ == '__main__':
     # Ejecutado directamente no probaba NADA y devolvía 0: un verde falso.
-    # Ahora delega en pytest o falla con un mensaje que lo dice.
+    # Ahora delega en pytest, recibe la opción --autoprueba sin pasársela a pytest
+    # (se la pasaba y por eso «no tests ran»), y EXIGE que se hayan ejecutado pruebas.
     import pytest
-    raise SystemExit(pytest.main([__file__, '-q']))
+    cod = pytest.main([__file__, '-q'])
+    # segunda red de seguridad: aunque pytest devuelva 0, sin pruebas no hay éxito (R-2)
+    if cod == 0:
+        r = pytest.main([__file__, '-q', '--collect-only'])
+        if r != 0:
+            print('  VERDE FALSO: pytest devolvió 0 sin recolectar pruebas')
+            raise SystemExit(1)
+    raise SystemExit(cod)
