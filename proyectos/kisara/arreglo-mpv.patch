@@ -1,0 +1,29 @@
+diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt b/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
+index 5e90c4e..9832aec 100644
+--- a/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
++++ b/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
+@@ -176,12 +176,21 @@ sealed class Preference {
+             override val onValueChanged: suspend (value: String) -> Boolean = { value ->
+                 if (fileName != null) {
+                     val storageManager: tachiyomi.domain.storage.service.StorageManager = uy.kohesive.injekt.Injekt.get()
+-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R && android.os.Environment.isExternalStorageManager()) {
+-                        val inputFile = storageManager.getMPVConfigDirectory()
+-                            ?.createFile(fileName)
++                    // El directorio de configuración de MPV es un UniFile de SAF (ver
++                    // StorageManager.getMPVConfigDirectory -> baseDir, que se resuelve desde una URI
++                    // de árbol). Escribir por SAF NO requiere MANAGE_EXTERNAL_STORAGE, y la app nunca
++                    // pide ese permiso en ejecución: la condición anterior
++                    // (isExternalStorageManager()) era falsa siempre y el ajuste se perdía en silencio.
++                    // Ahora se intenta siempre y se guarda el valor si la escritura tuvo éxito.
++                    val inputFile = storageManager.getMPVConfigDirectory()
++                        ?.createFile(fileName)
++                    val escrito = runCatching {
+                         inputFile?.openOutputStream()?.bufferedWriter()?.use { writer ->
+                             writer.write(value)
+                         }
++                        inputFile != null
++                    }.getOrDefault(false)
++                    if (escrito) {
+                         preference.set(value)
+                     }
+                 }
