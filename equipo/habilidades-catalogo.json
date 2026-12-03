@@ -1,0 +1,42 @@
+[
+  {
+    "habilidad": "H-N01 taller en /var/tmp",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N02 tres lecturas antes de decir «sincronizado»",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N05 no hay push sin comprobación por API",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N06 el criterio es «las capturas son distintas»",
+    "estado": "PAPEL",
+    "detalle": "sin script"
+  },
+  {
+    "habilidad": "H-N07 ningún verde falso",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba verificar: 4 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N08 escanear antes de empezar",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N09 el SDK nunca dentro de /home/user",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+  },
+  {
+    "habilidad": "H-N10 herramienta repetida = script en el kit",
+    "estado": "MEDIDA",
+    "detalle": "autoprueba habilidades: 4 comprobaciones, 0 fallos"
+  }
+]
