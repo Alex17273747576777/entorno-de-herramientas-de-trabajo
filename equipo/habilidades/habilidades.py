@@ -36,6 +36,9 @@ MAPA = {
     'H-N08 escanear antes de empezar': 'escanear.py',
     'H-N09 el SDK nunca dentro de /home/user': 'escanear.py',
     'H-N10 herramienta repetida = script en el kit': 'habilidades.py',
+    'H-N11 toda herramienta responde a --autoprueba': 'gh.py',
+    'H-N12 toda cifra de un issue lleva su run': 'verificar_issues.py',
+    'H-N13 el cierre no exige token para lo comprobable': 'cierre.py',
 }
 
 
