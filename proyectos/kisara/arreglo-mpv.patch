@@ -1,8 +1,8 @@
 diff --git a/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt b/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
-index 5e90c4e..9832aec 100644
+index 5e90c4e..dfad9ed 100644
 --- a/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
 +++ b/app/src/main/java/eu/kanade/presentation/more/settings/Preference.kt
-@@ -176,12 +176,21 @@ sealed class Preference {
+@@ -176,12 +176,23 @@ sealed class Preference {
              override val onValueChanged: suspend (value: String) -> Boolean = { value ->
                  if (fileName != null) {
                      val storageManager: tachiyomi.domain.storage.service.StorageManager = uy.kohesive.injekt.Injekt.get()
@@ -10,11 +10,13 @@ index 5e90c4e..9832aec 100644
 -                        val inputFile = storageManager.getMPVConfigDirectory()
 -                            ?.createFile(fileName)
 +                    // El directorio de configuración de MPV es un UniFile de SAF (ver
-+                    // StorageManager.getMPVConfigDirectory -> baseDir, que se resuelve desde una URI
-+                    // de árbol). Escribir por SAF NO requiere MANAGE_EXTERNAL_STORAGE, y la app nunca
-+                    // pide ese permiso en ejecución: la condición anterior
-+                    // (isExternalStorageManager()) era falsa siempre y el ajuste se perdía en silencio.
-+                    // Ahora se intenta siempre y se guarda el valor si la escritura tuvo éxito.
++                    // StorageManager.getMPVConfigDirectory -> baseDir, resuelto desde una URI de
++                    // árbol), y escribir por SAF no requiere MANAGE_EXTERNAL_STORAGE. Ese permiso
++                    // solo se solicita cuando el dispositivo no tiene selector de documentos
++                    // (StorageManager.allowAccessStorage), así que en un Android normal
++                    // isExternalStorageManager() es falso para siempre: la condición anterior nunca
++                    // se cumplía, no se escribía nada y aun así se devolvía true sin avisar.
++                    // Ahora se intenta siempre y el valor se guarda solo si la escritura funcionó.
 +                    val inputFile = storageManager.getMPVConfigDirectory()
 +                        ?.createFile(fileName)
 +                    val escrito = runCatching {
