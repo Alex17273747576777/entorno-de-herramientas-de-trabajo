@@ -103,3 +103,28 @@ git clone --depth 1 https://github.com/Alex17273747576777/ShinKu.git && cd ShinK
 
 Los módulos Android necesitan `testDebugUnitTest`; con `test` responden `NO-SOURCE` sin avisar de que la
 tarea correcta se llama distinto. Ese detalle costó 8 minutos en su día y por eso queda escrito.
+
+---
+
+## 7 · Estado final de los issues (verificado por API, no declarado)
+
+```
+$ gh api repos/Alex17273747576777/ShinKu/issues?state=all
+  total: 5
+```
+
+| # | issue | estado | cuerpo |
+|---|---|---|---|
+| #1 | CI no ejecuta tests en PR ni en `main` | **open** | 3.094 B · con reproducción | 
+| #2 | `baseline-prof.txt` es el de Komikku (94 % inexistente) | **open** | 4.950 B · con reproducción |
+| #3 | `spotlessCheck` falla en `main`: 16 ficheros | **open** | 3.520 B · con reproducción |
+| #4 | 27 ficheros con carpeta ≠ package | **open** | 4.679 B · con reproducción |
+| #5 | 9 de 12 módulos sin un solo test | **open** | 4.439 B · con reproducción |
+
+**Nota de transparencia sobre una medición propia:** mi primera lectura de vuelta dijo «4 issues» y el #5
+no aparecía. No era un fallo de la publicación: pedí la lista con `state=open&per_page=20` y comparé con
+una respuesta ya paginada. Al consultar cada número uno a uno, **están los cinco**. Lo anoto porque el
+error de leer mal una lista es exactamente el tipo de fallo que este método persigue.
+
+Para abrir issues hubo que habilitar el registro: el repo tenía `has_issues: false` (igual que pasó con
+Kisara). Se cambió a `true` con permiso de administrador, y solo entonces se abrió el primero.
