@@ -17,7 +17,7 @@ Estado al cerrar esta ronda: **Nox es lo único que queda pendiente**.
 
 Nuevos, todos pequeños y con criterio de verificación: **#6** (nombrar el presupuesto de la escalera + test
 que cruce los dos), **#7** (q92 → q85 con prueba de fidelidad píxel a píxel), **#8** (test de que una página
-leída en CPU no se sube como textura).
+leída en CPU no se sube como textura). Y **#11**, el segundo fallo del nightly (ver abajo).
 
 ### Y el CI, arreglado de verdad — no solo reportado
 
@@ -34,6 +34,23 @@ leída en CPU no se sube como textura).
 ```
 
 **El paso que llevaba días en rojo ya está en verde y el nightly ejecuta tests antes de publicar.**
+
+### El segundo fallo, que solo aparece cuando se arregla el primero
+
+El run completo terminó en `failure`, pero **no en el paso que estaba roto**: murió en el 11.
+
+```
+11 Publish Nightly Release    FAILURE
+   .github/workflows/nightly.yml:127   test -n "$GH_TOKEN"   ← y 0 secretos configurados
+```
+
+Es **el mismo antipatrón que #9, una capa más abajo**. Abierto **#11** con el `total_count: 0` de
+`actions/secrets` como prueba, y **PR #12** con el mismo patrón aplicado a las **cuatro copias** del
+`test -n "$GH_TOKEN"` (build, windows, macos, ios): aviso y `exit 0` cuando falta el token, y el APK se
+queda como artifact del run.
+
+Lección que se queda escrita: **un `test -n` sobre un secreto es una bomba de relojería, y hay que
+buscarla en todo el workflow a la vez, no donde explotó.**
 
 ---
 
@@ -72,9 +89,15 @@ aunque se dispare.
 | `:domain` | 184 tests | **92 tests, 0 fallos** (XML, 11 clases) |
 | `:data` | «a cero» pero con `src/test` | 0 tests, **sin `src/test`** (`BUILD SUCCESSFUL in 1m 44s`) |
 | `:source-api` | ídem | 0 tests, **sin `src/test`** (`BUILD SUCCESSFUL in 2m 59s`) |
-| `:app` | 142 | **142 declarados**, ejecución en curso al cerrar |
+| `:app` | 142 | **142 ejecutados, 0 fallos, 1 saltado** (28m 15s, XML, 37 clases) |
 
-Corregido con comentario en el issue (#5), no editando a mano.
+**Total ejecutado: 234 tests JVM, 0 fallos, 1 saltado.** El issue decía 326; el número real es 234, y ahora
+sale del XML de JUnit, no de contar `@Test` a ojo. Corregido con dos comentarios en el issue (#5), no
+editando a mano.
+
+Dato de entorno: `:app` tardó **28m 15s** y usó **1.534 MB de RSS en un solo proceso de Kotlin** en esta
+máquina de 1.982 MB. Es la razón por la que el workflow de tests tiene que ser **su propio job** y no un
+paso más de un release.
 
 ### 4.3 · Hallazgo nuevo: 6 ramas sin integrar
 
