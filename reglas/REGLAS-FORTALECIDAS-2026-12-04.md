@@ -346,3 +346,47 @@ preguntas con su coste, mientras se seguía midiendo y se abría el issue #6 de 
 | Regla | Mecanismo | Estado |
 |---|---|---|
 | G26 reanudación exacta | `habilidades/kit/reanudar.py` + `PUNTO-DE-CONTROL.json` | **MEDIDA** (detectó un proceso vivo de 1,4 GB y 5/5 clones intactos al abrir el turno) |
+
+---
+
+# G28 · Una cifra no viaja sin su repo, su comando y su ruta absoluta
+
+> Nació de un error cometido y publicado el 2026-12-04: en el mismo turno se midieron ShinKu y AniZen, y el
+> «142 tests de `:app`» de ShinKu **se publicó como si fuera de AniZen** (que tiene 29). Se corrigió en el
+> issue con un segundo comentario, no borrando el primero.
+
+## La ley
+
+Toda cifra que se publique —en un issue, en un informe, en una regla— viaja **con tres cosas pegadas**:
+
+1. **El repositorio**, escrito (`Alex17273747576777/AniZen`, no «el proyecto»).
+2. **El comando exacto**, copiable, con la **ruta absoluta** dentro.
+3. **La unidad y el método**: «29 `@Test` contados en fuentes» ≠ «29 tests ejecutados en el XML».
+
+```
+bien:  grep -rho "@Test" --include=*.kt /var/tmp/taller/AniZen/app/src/test | wc -l   → 29
+mal:   «142 tests»
+```
+
+## Por qué (lo que costó)
+
+Dos repos, la misma métrica, el mismo día, el mismo tipo de ruta (`app/src/test`). El número del primero se
+quedó en la cabeza y salió en el issue del segundo. **No fue un error de cálculo: fue un error de etiqueta**,
+y por eso no lo detecta ninguna comprobación aritmética.
+
+## La corrección se publica, no se borra
+
+Cuando una cifra ya publicada resulta falsa, **se añade un comentario de corrección que dice qué se dijo
+mal, cuál es el número bueno y con qué comando se obtiene**. No se edita el comentario viejo para que no
+quede rastro: el rastro es la prueba de que el método funciona.
+
+## Lo que G28 NO dice
+
+- **No prohíbe medir dos repos en el mismo turno**: prohíbe publicar sin etiqueta.
+- **No pide un párrafo de metodología** por cada número: pide el comando y el repo, nada más.
+- **No convierte en sospechosa toda cifra**: una cifra con su comando se comprueba en un segundo y deja de
+  ser opinión.
+
+| Regla | Mecanismo | Estado |
+|---|---|---|
+| G28 cifra con repo + comando + ruta | comentario de corrección en AniZen #1 (#issuecomment-7417301340) | **APLICADA** (el error se detectó y se publicó corregido el mismo turno) |
