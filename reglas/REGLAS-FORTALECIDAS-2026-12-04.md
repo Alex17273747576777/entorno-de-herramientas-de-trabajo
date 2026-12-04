@@ -291,3 +291,58 @@ preguntas con su coste, mientras se seguía midiendo y se abría el issue #6 de 
 | Regla | Mecanismo | Estado |
 |---|---|---|
 | G25 duda → cuestionario, no adivinar | §5 de `PLAN-SHINKU-2026-12-04.md` + esta sección | **APLICADA** (1 cuestionario de 4 preguntas entregado, trabajo sin parar) |
+
+---
+
+# G26 · Reanudación exacta: el turno se abre leyendo el punto de control, no adivinando
+
+> Regla pedida el 2026-12-04, después de que un turno se quedara sin margen de llamadas a mitad de una
+> compilación de 28 minutos y del lanzamiento de un run de CI. Palabras del usuario: *«enviar un mensaje al
+> agente para que continúe exactamente desde el mismo punto donde se interrumpió… y por si acaso no hubieras
+> guardado el progreso en la nube, asegurarte de que las variables y el entorno se encuentran completamente
+> inicializados y listos antes de seguir»*.
+
+## La ley, en tres pasos y en este orden
+
+1. **Antes de trabajar, comprobar el terreno.** Un turno nuevo **no** empieza ejecutando la tarea: empieza
+   verificando que el terreno es el que se cree. Se hace con un solo comando, no de memoria:
+
+   ```
+   python3 /home/user/habilidades/kit/reanudar.py
+   ```
+
+   Dice, medido y no supuesto: reloj, RAM y disco, SDK (y si `android-37` está enlazado), `gradle-home`,
+   tokens, qué clones del taller siguen vivos y **en qué commit**, qué procesos siguen corriendo y cuál fue
+   el último bloque subido a la nube.
+
+2. **Reanudar exactamente donde se cortó.** El punto de control
+   (`espacio-unico/proyectos/equipo/PUNTO-DE-CONTROL.json`) guarda `donde` y `pendientes`. Se escriben con:
+
+   ```
+   python3 reanudar.py --escribir --donde "<en qué punto exacto estoy>" \
+       --pendiente "<lo siguiente>" --pendiente "<lo de después>"
+   ```
+
+3. **Aprovechar lo que sigue vivo.** Un build o un run que quedó en marcha **se lee**, no se relanza. El
+   comando lo dice explícitamente: `↑ APROVECHAR: es trabajo del turno anterior, no relanzar lo mismo`.
+
+## Por qué el orden importa (lo que costó aprenderlo)
+
+- `/var/tmp` **se borra en cada reinicio de contexto**: taller, SDK y caché de Gradle desaparecen con la caja
+  intacta. Si se lanza una compilación sin comprobarlo, se descubre a los 8 minutos.
+- El SDK instala `platforms/android-37.0` y AGP busca `android-37`: sin el enlace, todo build muere en
+  «Failed to find target with hash string 'android-37'». Eso **ya costó un build de 8m 23s**.
+- Un proceso `kotlin-compiler` de 1,4 GB sobrevive al turno: relanzarlo duplica la memoria en una máquina de
+  1.982 MB y hace fallar las dos cosas.
+
+## Lo que G26 NO dice
+
+- **No es un ritual**: si el comando confirma que todo está en pie, se sigue trabajando sin más ceremonia.
+- **No sustituye a subir a la nube**: el paso 1 comprueba si el progreso está guardado; si no lo está, se
+  guarda **antes** de seguir, no después.
+- **No obliga a inventar un punto de control** cuando no hay nada pendiente: si el trabajo terminó, el
+  fichero lo dice y se cierra.
+
+| Regla | Mecanismo | Estado |
+|---|---|---|
+| G26 reanudación exacta | `habilidades/kit/reanudar.py` + `PUNTO-DE-CONTROL.json` | **MEDIDA** (detectó un proceso vivo de 1,4 GB y 5/5 clones intactos al abrir el turno) |
