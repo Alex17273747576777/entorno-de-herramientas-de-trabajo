@@ -1,42 +1,62 @@
 [
-  {
-    "habilidad": "H-N01 taller en /var/tmp",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N02 tres lecturas antes de decir «sincronizado»",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N05 no hay push sin comprobación por API",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N06 el criterio es «las capturas son distintas»",
-    "estado": "PAPEL",
-    "detalle": "sin script"
-  },
-  {
-    "habilidad": "H-N07 ningún verde falso",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba verificar: 4 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N08 escanear antes de empezar",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N09 el SDK nunca dentro de /home/user",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
-  },
-  {
-    "habilidad": "H-N10 herramienta repetida = script en el kit",
-    "estado": "MEDIDA",
-    "detalle": "autoprueba habilidades: 4 comprobaciones, 0 fallos"
-  }
+ {
+  "habilidad": "H-N01 taller en /var/tmp",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N02 tres lecturas antes de decir «sincronizado»",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N05 no hay push sin comprobación por API",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba espejar: 6 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N06 el criterio es «las capturas son distintas»",
+  "estado": "PAPEL",
+  "detalle": "sin script"
+ },
+ {
+  "habilidad": "H-N07 ningún verde falso",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba verificar: 4 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N08 escanear antes de empezar",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N09 el SDK nunca dentro de /home/user",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba escanear: 14 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N10 herramienta repetida = script en el kit",
+  "estado": "MEDIDA",
+  "detalle": "autoprueba habilidades: 4 comprobaciones, 0 fallos"
+ },
+ {
+  "habilidad": "H-N11 comparar fork vs original",
+  "estado": "MEDIDA",
+  "detalle": "comparar.py --autoprueba: 3 comprobaciones, 0 fallos. Cuenta usos (GlobalScope.launch), no menciones. Aplicado Komikku↔ShinKu"
+ },
+ {
+  "habilidad": "H-N12 verificar baseline-prof",
+  "estado": "MEDIDA",
+  "detalle": "verificar_perfil.py --autoprueba: 3 comprobaciones, 0 fallos. Detecta perfil huerfano y carpeta≠package. ShinKu 6% vivo vs Komikku 59%"
+ },
+ {
+  "habilidad": "H-N13 localizar riesgo con linea",
+  "estado": "MEDIDA",
+  "detalle": "localizar_riesgo.py: fichero:línea de cada marca, con exclusion de ruido conocido (ReaderPageImageView)"
+ },
+ {
+  "habilidad": "H-N14 subir bloque a dos nubes",
+  "estado": "PAPEL",
+  "detalle": "subir_bloque.py calcula tamaño y sha256 para comprobar la subida; la subida la hacen las herramientas de la conversación"
+ }
 ]
