@@ -134,8 +134,8 @@ en su día **no está llegando a los usuarios de ShinKu**.
 
 ## 3 · Sugerencia 2 · el CI nunca ha ejecutado un test
 
-**Qué se declara.** 234 `@Test` en pruebas JVM (`app`: 142, `domain`: 92) más 81 en `androidTest`.
-Verde conocido: **142 tests, 0 fallos** en `:app:testDevDebugUnitTest` (29m 04s).
+**Qué se declara.** 326 `@Test` en pruebas JVM ejecutables (`:app`: 142, `:domain`: 184) más 81 en
+`androidTest`. Verde medido aquí hoy: **326 ejecutados, 0 fallos** (sección 5).
 
 **Qué se ejecuta de verdad.** Nada, porque no hay ningún run:
 
@@ -154,9 +154,10 @@ Los dos workflows que hay no cubren `main`:
 | `CI` (`build_check.yml`) | **solo `pull_request`** | `./gradlew spotlessCheck assembleDevDebug` — **sin tests** |
 | `Release Builder` (`build_push.yml`) | **solo rama `release`** | incluye `./gradlew testReleaseUnitTest testDevReleaseUnitTest` |
 
-Es decir: el único sitio donde corren los tests es una rama que no es `main`, en un push que casi nunca
-ocurre. **Un repo con 315 tests declarados y cero ejecuciones automáticas no está protegido: está
-esperando.** Cualquier PR puede romper `:domain` y el CI dará verde, porque el CI de PR solo compila.
+Es decir: el único sitio donde corren los tests es una rama que no es `main`, en un push que **nunca ha
+ocurrido** (0 runs). **Un repo con 326 tests ejecutables y cero ejecuciones automáticas no está protegido:
+está esperando.** Cualquier PR puede romper `:domain` (184 tests, el módulo con más pruebas) y el CI dará
+verde, porque el CI de PR solo compila.
 
 **El arreglo (una línea, sin tocar código de la app):**
 
@@ -213,14 +214,36 @@ hay un cambio de paréntesis (`mixed-condition-operators`), ese sí cambia cómo
 
 ---
 
-## 5 · Lo que queda por medir (y se medirá)
+## 5 · Los tests, ejecutados aquí (resultado final)
+
+```
+$ ./gradlew :app:testDevDebugUnitTest      ->  BUILD SUCCESSFUL in 39m 53s   (exit 0)
+$ ./gradlew :domain:test                    ->  BUILD SUCCESSFUL in 25s      (exit 0)
+```
+
+| | `:app` | `:domain` | **total** |
+|---|---|---|---|
+| ficheros de resultado | 37 | 22 | **59** |
+| **tests ejecutados** | **142** | **184** | **326** |
+| fallos | 0 | 0 | **0** |
+| errores | 0 | 0 | **0** |
+| omitidos | 1 | 0 | **1** |
+
+**326 tests ejecutados, 0 fallos.** Y es la **segunda medición independiente** del mismo dato: el informe
+del 2026-12-03 anterior ya daba 142 en `:app`. Hoy se reproduce exactamente: 142.
+
+**El dato que faltaba y que nadie había publicado: `:domain` tiene 184 tests, más que `:app`.** Los más
+grandes son `ChapterRecognitionTest` (34) y `GeminiApiTest` (20). Es decir, **la mitad del valor de prueba
+de ShinKu vive en un módulo que el CI no toca nunca**, porque el único workflow que ejecuta tests corre en
+la rama `release` y con el filtro `testReleaseUnitTest testDevReleaseUnitTest` — que sí lo incluiría, pero
+esa rama no se ha construido nunca: **0 runs**.
+
+### Lo que sigue sin poder medirse aquí (y por qué)
 
 | Cosa | Estado |
 |---|---|
-| `:app:testDevDebugUnitTest` relanzado tras el arreglo del SDK | **en curso** |
-| `:domain:test` | en curso |
+| Tiempos de arranque reales, antes y después del perfil | **no medible aquí**: sin KVM, 2 vCPU, sin dispositivo. Lo que se entrega es el generador que ya tienen y la orden de ejecutarlo en un móvil. **No invento cifras de arranque.** |
 | Renombrado incompleto: 27 ficheros con carpeta ≠ paquete | medido; **hay que decidir** (abajo) |
-| Tiempos de arranque reales | **no medible aquí** (sin KVM, 2 vCPU, sin dispositivo) → lo que se entrega es el generador ya existente y la orden de ejecutarlo en un móvil |
 
 ### El renombrado a medias (dato, no veredicto)
 
@@ -293,9 +316,14 @@ encuentra el desastre que busca es el que hay que probar primero.**
 | # | Sugerencia | Coste | Riesgo | Se mide con |
 |---|---|---|---|---|
 | 1 | Regenerar el `baseline-prof.txt` (o renombrar el heredado) | medio | bajo | `verificar_perfil.py` → % vivo |
-| 2 | Añadir tests al CI de PR | 1 línea | nulo | un PR de prueba fallando a propósito |
+| 2 | Añadir tests al CI de PR (`testDevDebugUnitTest :domain:test`) | 1 línea | nulo | un PR de prueba fallando a propósito |
 | 3 | `spotlessApply` y revisar el diff de 16 ficheros | 15 min | bajo | `spotlessCheck` en verde |
 | 4 | Decidir el paquete de las 25 clases (mover o corregir carpeta) | alto | medio | `verificar_perfil.py` |
 
 **Ninguna de las cuatro toca lógica de la app.** Y ninguna se ha aplicado: ShinKu queda exactamente como
 estaba, en `67434a0`.
+
+**Lo que ya está sano, y conviene decirlo para no equilibrar de más:** los 326 tests pasan sin tocar una
+línea; `runBlocking` baja respecto al original; no han añadido ni un `GlobalScope`; `FIXME` en cero; y
+`TODO(` baja de 6 a 2. La base es buena. Lo que falta es que el CI lo vigile y que el perfil de arranque
+vuelva a hablar el idioma de este fork.
