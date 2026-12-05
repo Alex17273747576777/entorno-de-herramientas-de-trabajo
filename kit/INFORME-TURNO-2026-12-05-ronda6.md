@@ -96,12 +96,24 @@ damero      19.006 B       ->  17.937 B          6 % menos
 El umbral está escrito **dentro del test** (PSNR ≥ 40 dB y diferencia media ≤ 2/255): bajar más la calidad tiene
 que romperlo. `DEFAULT_QUALITY` pasa de 92 a 85 con esos números en el comentario.
 
-### Estado del PR
+### Estado del PR, al cerrar el turno
 
-**PR #22** — rama `test/encode-quality-fidelity` sobre `devel` (`ccf21fe`). `mergeable: True`.
-`iOS Simulator Build` **success**; `Unit Tests` seguía **en curso** a las 16:00Z (llevaba ~45 min, normal: el
-runner recompila `:app`). **No se declara fusionado ni verde**: cuando termine, el cierre de #7 es un comentario
-con el recuento real.
+**PR #22** — rama `test/encode-quality-fidelity` sobre `devel` (`ccf21fe`). `mergeable: True`, **en borrador** a
+propósito. `iOS Simulator Build` **success**. `Unit Tests` (run `47535356561`) **se cortó a los 55 min**: el job
+tiene `timeout-minutes: 60` y la suite completa no cabe. Un segundo run (`47548381614`) quedó en curso al
+escribir esto; su resultado **no se conoce** y no se afirma nada sobre él.
+
+Dos correcciones nacidas de ese corte:
+
+- **`unit-tests.yml`** pasa a 90 min y separa compilación de ejecución con marcas de tiempo (commit `189d49a`):
+  el parte anterior no permitía saber en qué se iban los minutos.
+- **24 clases JUnit 4 de `:app` nunca se ejecutaron** (`useJUnitPlatform()` sólo ve JUnit 5). Al activarlas,
+  dos fallan —`JavaScriptSecurityTest` (timeout de script largo) y `JavaScriptPropertyTest`
+  (`InvalidTestClassError`)—. Eso **no lo rompe el PR, lo destapa**: abierto como **issue #23** con las tres
+  opciones y recomendación (marcar `@Ignore` con motivo ahora, arreglarlos después).
+
+Por eso el PR queda en borrador: fusionarlo con `junit-vintage` activo pondría el CI de `devel` en ámbar
+permanente, y eso es peor que esperar.
 
 ---
 
