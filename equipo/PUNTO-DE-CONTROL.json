@@ -1,0 +1,27 @@
+{
+  "guardado_en": "2026-12-06T05:12:00Z",
+  "donde": "Noche del 2026-12-05 al 06, cierre: cuestionario Q1-Q6 resuelto y ejecutado; Kisara PR #5 FUSIONADO (58c6264) con CI verde; Komikku verificado; ShinKu 6/6 y AniZen 4/4 en ingles; Nox reescrito; CI de Kototoro llevado hasta una medicion negativa honesta (PR #24 fusionado, PR #25 abierto); bloque respaldado en Dropbox y Drive",
+  "pendientes": [
+    "PR #22 Kototoro: sigue en borrador. Medido: en un runner estandar, con cache fria y JDK 21, :app no compila en 45 min (run 47607647688). Tres salidas escritas en CI-KOTOTORO-2026-12-06.md: cache caliente, runner con mas CPU, o mover el test de pixeles a un modulo JVM propio (la de fondo)",
+    "issue #23 Kototoro: dos tests JUnit 4 fallan al ejecutarse por primera vez (JavaScriptSecurityTest, JavaScriptPropertyTest) y 24 clases nunca se ejecutaban. Trabajo de codigo, tres opciones ya escritas",
+    "PR #25 Kototoro: abierto, con el arreglo del JDK correcto pero su run caducado por tiempo. No cerrarlo: el cambio es necesario aunque insuficiente",
+    "MPV de Kisara: fusionado y CI de main verde, falta confirmacion manual en movil (criterio escrito en el PR #5)",
+    "Nada mas: no hay preguntas sin responder"
+  ],
+  "estado_repos": {
+    "Kototoro": "devel = 656f3ec (PR #24 fusionado); abiertos: PR #22 (draft), PR #25 (JDK 21) e issue #23; iOS verde en todos los PR",
+    "kisara": "main = 58c6264 (PR #5 fusionado); CI de main verde, run 47602168092",
+    "Komikku": "7499d64 verificado, sin cambios",
+    "ShinKu": "issues #1-#6 en ingles, leidos de vuelta identicos",
+    "AniZen": "issues #109/#110/#111/#113 en ingles",
+    "Nox": "04ac7a2: informe reescrito + issues 01-06 (no publicables, permiso pull)"
+  },
+  "respaldo_nube": {
+    "fichero": "bloque-noche-2026-12-06.tar.gz",
+    "tamano": 203340,
+    "sha256_abreviado": "2bdb4a54142184de3f5df9b325bc0305",
+    "dropbox": "/respaldo-nube/bloque-noche-2026-12-06.tar.gz (size 203340 leido de vuelta)",
+    "drive": "id 1v6ptInZSQ0Q_FysSikb8PiZv3bH7rikR (size 203340 leido de vuelta)"
+  },
+  "ultimo_documento": "equipo/CI-KOTOTORO-2026-12-06.md (sincronizado en las tres forjas, 4691 B)"
+}
