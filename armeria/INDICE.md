@@ -32,12 +32,11 @@
 
 ```
 python3 /home/user/armeria/herramientas/portero.py
-  VEREDICTO: armería en pie · 12 comprobaciones · 1 aviso
+  VEREDICTO: armería en pie · 12 comprobaciones · 0 avisos
 ```
 
-El aviso que queda **no impide trabajar**: 9 de 19 herramientas del kit siguen sin autoprueba
-(`abrir_issues`, `anotaciones`, `clonar`, `entorno`, `idiosincrasia`, `reanudar`, `subir_bloque`,
-`tokens`, `validar_workflows`).
+**Sin avisos.** Las 19 herramientas del kit tienen autoprueba con control negativo y pasan desde un
+directorio neutro; el portero falla (`exit 1`) si una se rompe, comprobado por sabotaje.
 
 **Codeberg, resuelto**: pasó de 503 a 200 durante este turno. Los 9 documentos que estaban pendientes
 están ahora en las tres forjas con tamaño coincidente, leído de vuelta. Se mantiene la lección en el
