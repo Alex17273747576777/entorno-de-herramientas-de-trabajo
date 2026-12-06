@@ -96,9 +96,27 @@ Medido contando los ficheros `.sqm` (migraciones SQL de SQLDelight) de cada árb
 | **mihon** (referencia) | 20 | 1–20 | **0** |
 | **Nox** | 18 | 1–18 | **0** |
 | **ShinKu** | 46 | 1–47 | **1** (falta la 4) |
-| **kisara** | 111 | 1–145 | **59** (faltan 54–112) |
+| **kisara** | 111 (−, ver corrección) | 1–53 · 113–145 · 2–26 | **ninguno dentro de cada base** (ver corrección) |
 | **AniZen** | 20 | **129–148** | no aplica: **no tiene 1–128** |
-| **Kototoro** | 0 `.sqm` | — | usa otro esquema (94 migraciones `.kt` propias) |
+| **Kototoro** | 0 `.sqm` | — | usa otro esquema (94 migraciones `.kt` propias, con Room) |
+
+**Corrección a kisara, medida en el clon en profundidad y no por API.** Escribí «111 migraciones,
+rango 1–145, faltan 54–112». Era un error de método: **kisara tiene tres bases de datos separadas** y
+yo sumé las tres carpetas como si fueran una serie.
+
+```
+data/src/main/sqldelight/tachiyomi/migrations ......... 53 migraciones, 1–53,  sin huecos
+data/src/main/sqldelightanime/migrations .............. 33 migraciones, 113–145, empieza en 113
+data/src/main/sqldelightnovel/migrations .............. 25 migraciones, 2–26,   falta la 1
+```
+
+Cada base está bien numerada por separado; lo que no se puede hacer es leerlas como una sola serie. La
+de anime empieza en 113 porque **continúa la numeración de la base principal cuando se separaron**, que
+es una decisión razonable. Así que kisara **no tiene huecos**: tenía un censo mal hecho por mi parte.
+
+Lo mismo aplicado a los demás, ya verificado uno por uno: AniZen **una** base (129–148), Nox **una**
+(1–18, sin huecos), ShinKu **una** (1–47, falta la 4). Sólo AniZen sigue teniendo la anomalía real de
+empezar en 129.
 
 Y la configuración de AniZen, `data/build.gradle.kts:16-23`, **no declara `schemaVersion` ni
 `verifyMigrations`**:
