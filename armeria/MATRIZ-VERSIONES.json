@@ -1,0 +1,41 @@
+{
+  "_por_que_existe": "Hoy entorno.py acusó a AniZen de necesitar JDK 21 cuando exige 17. Se perdió tiempo persiguiendo un fallo inexistente. Estos datos están medidos en los árboles clonados, con la fuente al lado, y se comprueban contra el árbol en cada uso.",
+  "_como_se_actualiza": "Se vuelve a medir con las líneas de 'fuente' y se corrige aquí. Si un dato no se ha medido, no entra.",
+  "comprobado": "2026-12-06",
+  "proyectos": {
+    "anizen": {
+      "repo": "salmanbappi/AniZen",
+      "wrapper_gradle": "8.14.3",
+      "agp": "8.13.2",
+      "jdk_minimo": 17,
+      "jvmTarget": "17",
+      "fuente": {
+        "wrapper_gradle": "gradle/wrapper/gradle-wrapper.properties",
+        "agp": "gradle/androidx.versions.toml → agp_version",
+        "jvmTarget": "build.gradle.kts:32"
+      },
+      "nota": "AGP 8.x exige JDK 17 (documentación oficial de AGP: AGP 9.0 también exige 17, no 21)"
+    },
+    "kototoro": {
+      "repo": "Kototoro-app/Kototoro",
+      "wrapper_gradle": "9.7.0",
+      "agp": "9.3.1",
+      "jdk_minimo": 17,
+      "jvmTarget": "11",
+      "fuente": {
+        "wrapper_gradle": "gradle/wrapper/gradle-wrapper.properties",
+        "agp": "gradle/libs.versions.toml → gradle = 9.3.1",
+        "jvmTarget": "app/build.gradle:194"
+      },
+      "nota": "AGP 9.3 exige Gradle >= 9.5.0 (se cumple con 9.7.0) y JDK 17. jvmTarget 11 es el BYTECODE, no la versión de Java que ejecuta Gradle: confundirlos es el error que se quiere evitar."
+    },
+    "kisara": {
+      "repo": "ifritraen/kisara",
+      "wrapper_gradle": "sin medir",
+      "agp": "sin medir",
+      "jdk_minimo": "sin medir",
+      "jvmTarget": "sin medir",
+      "nota": "PENDIENTE. No se rellena por analogía con AniZen: hay que medirlo en el árbol."
+    }
+  }
+}
