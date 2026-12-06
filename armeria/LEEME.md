@@ -47,15 +47,17 @@ costó aprenderla.
 ## Estado al establecerse (2026-12-06)
 
 ```
-VEREDICTO: armería en pie · 12 comprobaciones · 2 avisos
+VEREDICTO: armería en pie · 12 comprobaciones · 0 avisos
 ```
 
-Los dos avisos, con nombre:
+**0 avisos.** Los dos que hubo, y cómo cerró cada uno:
 
-1. **Codeberg**: escritura bloqueada (503 sólo con autenticación; un token inventado da lo mismo).
-2. **9 de 19 herramientas del kit sin autoprueba**: `abrir_issues.py`, `anotaciones.py`, `clonar.py`,
-   `entorno.py`, `idiosincrasia.py`, `reanudar.py`, `subir_bloque.py`, `tokens.py`,
-   `validar_workflows.py`. Es la siguiente tarea de perfeccionamiento, y está dicha, no escondida.
+1. **Codeberg 503** — se recuperó por su cuenta durante el turno; los 9 documentos pendientes están
+   espejados con tamaño idéntico.
+2. **9 de 19 herramientas sin autoprueba** — cerrado el 2026-12-06. Las 19 pasan desde un directorio
+   neutro, cada una con control negativo, y el portero se pone en rojo (`exit 1`) si se sabotea una.
+   Escribirlas encontró cuatro defectos reales, incluido uno que no era cosmético: `idiosincrasia.py`
+   **no reconocía francés ni ruso**, y en nuestra propia lista de issues hay repositorios en francés.
 
 ## Lo que esta armería ya ha encontrado en sí misma
 
