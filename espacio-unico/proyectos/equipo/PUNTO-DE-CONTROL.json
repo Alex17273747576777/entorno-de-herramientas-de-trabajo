@@ -1,96 +1,191 @@
 {
- "guardado": "2026-12-06T20:45:00Z",
- "estado": "todos los pendientes de este tema cerrados, salvo los que requieren decision del mantenedor",
- "linaje_final": {
-  "2015-09-24_inorichi": "Tachiyomi, primer commit b69510e9; dentro de kisara (10.696) y ShinKu (9.771)",
-  "2020-01-30_Koitharu": "Kotatsu; Kototoro conserva 8.458 commits y 109 ficheros vivos de kotatsu",
-  "2026-01-23_salmanbappi": "AniZen nace limpio, sin historia previa (3.952 commits)",
-  "2026-09-04_kiritsuguxs": "Yomotsu 0.20.4-Y19 -> Nox (697 commits; repo actual creado 2026-11-29)"
- },
- "autoria": {
-  "kototoro": "skepsun 3400 / Koitharu 2957",
-  "kisara": "arkon 2926 (2019-2024) / Jobobby04 1810 / inorichi 672",
-  "nox": "kiritsuguxs 521+72 / DarkGuibrine 60",
-  "aniyomi": "arkon 3212 (archivado 2026-09-14)"
- },
- "ramas": {
-  "kototoro_original": 65,
-  "con_trabajo_propio": 33,
-  "primera": "foldable_double_page 2025-10-28 (arbol Kotatsu)",
-  "kisara": 21,
-  "kisara_con_trabajo": 2,
-  "shinku": 1,
-  "anizen": 4,
-  "nox": 5
- },
- "correcciones_propias": [
-  "dije que ningun historial estaba en git: falso, Kototoro/ShinKu/kisara lo tienen hasta 2015/2020",
-  "dije kisara 111 migraciones con 59 huecos: falso, son 3 bases de datos, cada una sin huecos",
-  "dije que ninguno probaba migraciones: Kototoro tiene 6"
- ],
- "publicado_hoy": {
-  "mihonapp/mihon": [
-   4410
+  "actualizado": "2026-12-06T21:00:00Z",
+  "turno": "armeria establecida: herramientas, reglamentos, procedimientos y portero",
+  "verificacion_triple": {
+    "regla": "tres angulos distintos, versatiles al lenguaje y al riesgo, documento con lo buscado/encontrado/corregido",
+    "1_logica": {
+      "herramienta": "espacio-unico/proyectos/anizen/verificacion/banco_logica_v2.py",
+      "casos": 11,
+      "resultado": {
+        "actual": "10/11",
+        "nox": "8/11",
+        "propuesta": "11/11"
+      },
+      "errores_graves": {
+        "actual": 1,
+        "nox": 3,
+        "propuesta": 0
+      },
+      "conclusion": "el puerto de Nox pierde actualizaciones reales; el defecto es el tipo, no el operador"
+    },
+    "2_integracion": {
+      "herramienta": "verificacion/verificar_kt.py",
+      "fallos_encontrados_en_mi_material": [
+        "dos tests con la misma entrada y distinta respuesta esperada",
+        "signatureHash sin pasar en Extension.Installed (19 parametros, sin valor por defecto)",
+        "regex de la propia herramienta que devolvia 0 comprobaciones como exito"
+      ],
+      "estado_final": "PASA comprobaciones mecanicas (no es compilacion)"
+    },
+    "3_sostenibilidad": {
+      "hallazgo": "en komikku-app/anikku Extension.kt NO tiene isUpdateFor; la decision vive en ExtensionManager.kt",
+      "medidas": {
+        "Extension.kt": "AniZen 4575B vs anikku 2924B",
+        "ExtensionLoader.kt": "23166B vs 18389B",
+        "ExtensionManager.kt": "24678B vs 15885B"
+      },
+      "correccion": "parche v3 reubicado: logica a ExtensionManager.kt, a Extension.kt solo 2 parametros por defecto",
+      "aviso": "el provenance-report lista 60 de 619 rutas en conflicto: esta truncado, no sirve como prueba de inocuidad"
+    }
+  },
+  "retiradas_publicadas": [
+    {
+      "hilo": "salmanbappi/AniZen#116",
+      "comentario": 7464320953,
+      "bytes": 3609
+    },
+    {
+      "hilo": "Harrys-HQ/ShinKu#70",
+      "comentario": 7464348404,
+      "bytes": 2108
+    },
+    {
+      "hilo": "mihonapp/mihon#4410",
+      "comentario": 7464349747,
+      "bytes": 2178
+    },
+    {
+      "hilo": "ifritraen/kisara#3",
+      "comentario": null,
+      "motivo": "el cuerpo del issue ya decia que no afirmaba alcanzabilidad: nada que retirar"
+    }
   ],
-  "ifritraen/kisara": [
-   3
+  "issues_nuevas": [
+    {
+      "repo": "salmanbappi/AniZen",
+      "numero": 124,
+      "bytes": 4157,
+      "estado": "open",
+      "verificada_lectura_atras": true
+    },
+    {
+      "repo": "salmanbappi/AniZen",
+      "numero": 125,
+      "bytes": 3951,
+      "estado": "open",
+      "verificada_lectura_atras": true
+    }
   ],
-  "salmanbappi/AniZen": [
-   121,
-   122,
-   123
+  "registro": {
+    "github": {
+      "repo": "Alex17273747576777/entorno-de-herramientas-de-trabajo",
+      "documentos_leidos_de_vuelta": 4
+    },
+    "gitlab": {
+      "documentos_leidos_de_vuelta": 4
+    },
+    "codeberg": {
+      "estado": "BLOQUEADO",
+      "motivo": "503 solo con autenticacion, con las 3 cabeceras; sin auth responde 200",
+      "documentos_pendientes": 4
+    },
+    "drive": {
+      "carpeta": "0AJIbI7Pqm-kXUk9PVA",
+      "subidos_hoy": [
+        "VERIFICACION-TRIPLE-2026-12-06.md (7679B)",
+        "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B)"
+      ]
+    },
+    "dropbox": {
+      "carpeta": "/equipo",
+      "subidos_hoy": [
+        "VERIFICACION-TRIPLE-2026-12-06.md (7679B, hash verificado)",
+        "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B, hash verificado)"
+      ]
+    }
+  },
+  "pendiente": [
+    "revision de las 110 issues abiertas: censo hecho (79 sin respuesta, 31 con respuesta, 37 verificables contra clon); faltan los hilos, uno a uno",
+    "de los 31 hilos con respuesta ajena, leidos 6; quedan 25",
+    "matriz de versiones: kisara sin medir (no se rellena por analogia)",
+    "detekt y compilacion Android completa: imposible sin mas RAM"
   ],
-  "Harrys-HQ/ShinKu": [
-   69,
-   70
+  "entorno": {
+    "estado": "REPARADO Y PREPARADO",
+    "jdk": "Temurin 17.0.21.1 en /var/tmp/jdk (no persiste; reparar.sh lo repone)",
+    "kotlinc": "2.1.20 en /home/user/entorno/herramientas (persiste, 76MB tras poda)",
+    "ktlint": "1.5.0 (el mismo que usa el CI via spotless) en /tmp",
+    "scripts": [
+      "/home/user/entorno/reparar.sh",
+      "/home/user/entorno/activar.sh",
+      "/home/user/entorno/verificar-entorno.sh"
+    ],
+    "control_negativo": "verificar-entorno.sh rechaza codigo invalido: la comprobacion vale",
+    "limitacion": "Gradle no cabe en 1.9GB de RAM -> detekt y compilacion del proyecto entero SIN confirmar",
+    "clones_completos": {
+      "anizen": 3944,
+      "kisara": 10696,
+      "kototoro": 8458
+    }
+  },
+  "confirmaciones": {
+    "cerrados": 11,
+    "abiertos": 1,
+    "detalle": "equipo/CONFIRMACIONES-2026-12-06.md",
+    "evidencia_reproducible": "anizen/verificacion/ejecutable/comprobar.sh (6 bloques, VEREDICTO: todo comprobado)",
+    "P12_parcial": "ktlint 0 hallazgos en parche y test; detekt y compilacion Android sin confirmar"
+  },
+  "errores_encontrados_en_este_turno": [
+    "kotlinc corre sobre JRE 11 si no se exporta JAVA_HOME antes del PATH (instalado != en uso)",
+    "afirme en AniZen #125 que '14.001234' derivaba a 14.001234: falso, deriva a 14.0 (corregido en 7464519804)",
+    "exagere el alcance del defecto: la ventana [12,18) del loader lo limita a aniyomi-extensions (corregido)",
+    "mi propio comprobar.sh tenia un fallo: grep -q bajo pipefail reportaba mal el control negativo",
+    "kotlinc devuelve exit 0 aunque haya errores: no sirve el codigo de salida como senal",
+    "TUN-ABOX/TUN-AB0X no existen (el unico resultado es iTunesInABox, por subcadena)"
   ],
-  "Kototoro-app/Kototoro": [
-   849,
-   852,
-   853
+  "armeria": {
+    "ruta": "/home/user/armeria",
+    "portero": "herramientas/portero.py (con autoprueba y control negativo)",
+    "veredicto": "armeria en pie · 12 comprobaciones · 0 avisos",
+    "piezas": {
+      "herramientas": 3,
+      "reglamentos": 1,
+      "procedimientos": 4,
+      "bitacora": 1
+    },
+    "espejado": {
+      "github": "OK",
+      "gitlab": "OK",
+      "codeberg": "OK (se recupero durante el turno)"
+    },
+    "drive": {
+      "carpeta": "1I6iEfvtDVBYi7Lor5d1yiut4FhXaybg1",
+      "ficheros": 4
+    },
+    "dropbox": {
+      "carpeta": "/armeria",
+      "ficheros": 4,
+      "hashes": "los 4 COINCIDEN"
+    },
+    "autopruebas": "19 de 19 pasan desde /tmp, con control negativo; sabotaje de anotaciones.py → exit 1",
+    "defectos_que_encontraron_las_autopruebas": [
+      "idiosincrasia.py no reconocia frances ni ruso: anadidos FR y RU (hueco real, no de la prueba)",
+      "tokens.py: --autoprueba quedaba detras de if __name__ y no se ejecutaba",
+      "anotaciones.py: faltaba la categoria (d) infraestructura; runner caido no es falta de capacidad",
+      "abrir_issues.py: la plantilla de la prueba usaba '## Plan'; la seccion real es '## Arreglo propuesto' (el error era de la prueba)"
+    ]
+  },
+  "fallos_propios_de_la_armeria": [
+    "entorno.py acusaba 'JDK 21'; AniZen y Kototoro exigen 17 (AGP 8.x y 9.x: documentacion oficial). Corregido: lee MATRIZ-VERSIONES.json",
+    "verificar.py --autoprueba pasaba desde el kit y fallaba desde cualquier otro directorio. Corregido con ruta completa; verificado desde 4 directorios",
+    "README del kit estaba vacio (0 B). Reescrito: 19 herramientas, por donde empezar, convencion de autoprueba",
+    "entorno/ y entorno.py se solapaban sin declararlo. Reparto declarado: entorno/ = JDK+kotlinc; entorno.py = SDK+Gradle+memoria"
+  ],
+  "codeberg": {
+    "estado": "RESUELTO",
+    "detalle": "paso de 503 a 200; los 9 documentos pendientes estan espejados con tamano coincidente"
+  },
+  "historial_correcciones_propias": [
+    "2026-12-06: cerradas las 9 autopruebas que faltaban; portero de 1 aviso a 0. Se verifico al reves (sabotaje -> exit 1), no solo que pasaran"
   ]
- },
- "comentarios_nuevos": {
-  "AniZen#116": [
-   "propagacion de la mejora de Nox",
-   "linaje: nacio limpio",
-   "test de migracion"
-  ],
-  "Kototoro#853": [
-   "PR22 ya contiene el fix",
-   "puntero al PR25 de JDK21"
-  ]
- },
- "prs_clon_kototoro": {
-  "22": "draft, ya contiene el fix de #853 (junit-vintage)",
-  "25": "JDK21, 3 commits no presentes en el original"
- },
- "registro_nubes": {
-  "documentos": 7,
-  "drive_ids": [
-   "1VrQlysdd3tlPprsj1ayR_6X8Q53pe4Dm",
-   "1PCl53N5cIus4rcWi3yXiTLm9xtxdgw4d",
-   "1CFV4ECuTD9aY7M9sZnu96tsEUBzzn2yO",
-   "1gDwcmkba1jo_5UVOL8lk7vKwIBLtoj8w",
-   "1Js2M2VugKMKTbYqEoIiM7kam0rNWXmn3",
-   "1CldTo2p9zSlS_C5Xr3RUr7FeOkE-nE0p"
-  ]
- },
- "pendiente_de_decision_ajena": [
-  "Kototoro: hunk de junit-vintage como PR de una linea (ofrecido en #853)",
-  "Kototoro: PR de JDK21 (ofrecido en #853)",
-  "AniZen: primer test de migracion 129->130 (ofrecido en #116)",
-  "Mihon: parche de findUpdate segun opcion 1 o 2 (ofrecido en #4410)"
- ],
- "limite_honesto": "no se puede compilar aqui (Gradle agota la memoria); ninguna propuesta incluye codigo no ejecutado",
- "resultado_mihon": {
-  "issue": 4410,
-  "estado": "closed",
-  "reason": "completed",
-  "cerrado_por": "AntsyLich (mantenedor)",
-  "cuando": "2026-12-06T18:16:26Z",
-  "comentario_del_mantenedor": "ninguno",
-  "lectura": "se cerro sin explicacion visible, seis minutos despues. Mi propio issue admitia que el fallo podia ser inalcanzable en Mihon por la guarda de nulo; el cierre es coherente con esa lectura: no es un bug de Mihon.",
-  "decision": "no se reabre. El hallazgo queda en kisara#3 y AniZen#116, donde el defecto si es alcanzable, y en el registro."
- }
 }
