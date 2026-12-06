@@ -1,33 +1,52 @@
 {
-  "guardado_en": "2026-12-06T16:14:21Z",
-  "donde": "Turno 2026-12-06 (tarde): aplicado el principio 'el trabajo va al repositorio ORIGINAL'. Publicados en los originales: Kototoro-app/Kototoro #849, Harrys-HQ/ShinKu #69, salmanbappi/AniZen #116-#120 (+ comentario en #105), ifritraen/kisara #2. Corregidos dos errores propios: AniZen #109-#113 YA estaban en el original (lo dupliqué en el fork) y Nox NO es un fork (tengo admin; el mantenedor cerro #32-#37 como not planned). Arreglo del indice legacy de Kototoro en rama b2ae354 con 82/82 tests.",
-  "pendientes": [
-    "Kototoro #849: esperar criterio del mantenedor antes de abrir PR",
-    "ShinKu #69: esperar respuesta; retirar del informe lo que ya este decidido en contra",
-    "Kisara #2: esperar si quiere PR o diff",
-    "AniZen #116-#120 y #105: esperar respuesta",
-    "Duplicados propios (fork AniZen #6-#9, fork Nox): cerrar como 'trasladado a #109' si se autoriza; no borrar",
-    "Q1-Q4 del cuestionario de DECISIONES-FEED-Y-MOTOR-2026-12-06.md siguen sin responder"
+  "actualizado": "2026-12-06T20:30:00Z",
+  "turno": "verificacion-triple + correccion publica + 2 issues nuevas",
+  "verificacion_triple": {
+    "regla": "tres angulos distintos, versatiles al lenguaje y al riesgo, documento con lo buscado/encontrado/corregido",
+    "1_logica": {
+      "herramienta": "espacio-unico/proyectos/anizen/verificacion/banco_logica_v2.py",
+      "casos": 11,
+      "resultado": {"actual": "10/11", "nox": "8/11", "propuesta": "11/11"},
+      "errores_graves": {"actual": 1, "nox": 3, "propuesta": 0},
+      "conclusion": "el puerto de Nox pierde actualizaciones reales; el defecto es el tipo, no el operador"
+    },
+    "2_integracion": {
+      "herramienta": "verificacion/verificar_kt.py",
+      "fallos_encontrados_en_mi_material": [
+        "dos tests con la misma entrada y distinta respuesta esperada",
+        "signatureHash sin pasar en Extension.Installed (19 parametros, sin valor por defecto)",
+        "regex de la propia herramienta que devolvia 0 comprobaciones como exito"
+      ],
+      "estado_final": "PASA comprobaciones mecanicas (no es compilacion)"
+    },
+    "3_sostenibilidad": {
+      "hallazgo": "en komikku-app/anikku Extension.kt NO tiene isUpdateFor; la decision vive en ExtensionManager.kt",
+      "medidas": {"Extension.kt": "AniZen 4575B vs anikku 2924B", "ExtensionLoader.kt": "23166B vs 18389B", "ExtensionManager.kt": "24678B vs 15885B"},
+      "correccion": "parche v3 reubicado: logica a ExtensionManager.kt, a Extension.kt solo 2 parametros por defecto",
+      "aviso": "el provenance-report lista 60 de 619 rutas en conflicto: esta truncado, no sirve como prueba de inocuidad"
+    }
+  },
+  "retiradas_publicadas": [
+    {"hilo": "salmanbappi/AniZen#116", "comentario": 7464320953, "bytes": 3609},
+    {"hilo": "Harrys-HQ/ShinKu#70", "comentario": 7464348404, "bytes": 2108},
+    {"hilo": "mihonapp/mihon#4410", "comentario": 7464349747, "bytes": 2178},
+    {"hilo": "ifritraen/kisara#3", "comentario": null, "motivo": "el cuerpo del issue ya decia que no afirmaba alcanzabilidad: nada que retirar"}
   ],
-  "estado_repos": {
-    "Kototoro-app/Kototoro (ORIGINAL)": "#849 abierto; mis PR #794 y #801 ya fueron FUSIONADOS por skepsun el 2026-12-02",
-    "Harrys-HQ/ShinKu (ORIGINAL)": "#69 abierto",
-    "salmanbappi/AniZen (ORIGINAL)": "#116-#120 abiertos, comentario en #105; tengo push+triage",
-    "ifritraen/kisara (ORIGINAL)": "#2 abierto",
-    "ProjectNox-org/project-nox-app (ES el original, no un fork)": "#32-#40 cerrados por DarkGuibrine con su razon",
-    "Alex17273747576777/* (forks)": "contienen los borradores y los duplicados propios"
+  "issues_nuevas": [
+    {"repo": "salmanbappi/AniZen", "numero": 124, "bytes": 4157, "estado": "open", "verificada_lectura_atras": true},
+    {"repo": "salmanbappi/AniZen", "numero": 125, "bytes": 3951, "estado": "open", "verificada_lectura_atras": true}
+  ],
+  "registro": {
+    "github": {"repo": "Alex17273747576777/entorno-de-herramientas-de-trabajo", "documentos_leidos_de_vuelta": 4},
+    "gitlab": {"documentos_leidos_de_vuelta": 4},
+    "codeberg": {"estado": "BLOQUEADO", "motivo": "503 solo con autenticacion, con las 3 cabeceras; sin auth responde 200", "documentos_pendientes": 4},
+    "drive": {"carpeta": "0AJIbI7Pqm-kXUk9PVA", "subidos_hoy": ["VERIFICACION-TRIPLE-2026-12-06.md (7679B)", "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B)"]},
+    "dropbox": {"carpeta": "/equipo", "subidos_hoy": ["VERIFICACION-TRIPLE-2026-12-06.md (7679B, hash verificado)", "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B, hash verificado)"]}
   },
-  "respaldo_nube": {
-    "fichero": "bloque-noche-2026-12-06.tar.gz",
-    "tamano": 203340,
-    "sha256_abreviado": "2bdb4a54142184de3f5df9b325bc0305",
-    "dropbox": "/respaldo-nube/bloque-noche-2026-12-06.tar.gz (size 203340 leido de vuelta)",
-    "drive": "id 1v6ptInZSQ0Q_FysSikb8PiZv3bH7rikR (size 203340 leido de vuelta)"
-  },
-  "ultimo_documento": "equipo/CI-KOTOTORO-2026-12-06.md (sincronizado en las tres forjas, 4691 B)",
-  "correcciones_de_hoy": [
-    "AniZen #109-#113 nunca se publicaron: son #6-#9 en GitHub",
-    "Nox no era 'permiso pull': tengo admin y sus 6 issues estan publicados como #32-#37",
-    "El decodificador de Coil de ShinKu SI muestrea (inSampleSize): mi sospecha inicial era falsa"
+  "pendiente": [
+    "reintentar Codeberg cuando la autenticacion deje de dar 503",
+    "vigilar respuestas nuevas en los 7 hilos tocados (0 de terceros al cierre de este turno)",
+    "medir que proporcion de una biblioteca real cae en el caso UNKNOWN",
+    "duplicado en Drive: SUBSISTEMAS-EN-PARALELO-2026-12-06.md tiene dos copias (1CldTo2p9zSlS_C5Xr3RUr7FeOkE-nE0p 8979B actual, 1CFV4ECuTD9aY7M9sZnu96tsEUBzzn2yO 7799B obsoleta)"
   ]
 }
