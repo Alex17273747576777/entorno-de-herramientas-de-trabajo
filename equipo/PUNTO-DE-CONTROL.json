@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-06T20:45:00Z",
-  "turno": "etapa 1 entorno reparado + etapa 2 pendientes confirmados",
+  "actualizado": "2026-12-06T21:00:00Z",
+  "turno": "armeria establecida: herramientas, reglamentos, procedimientos y portero",
   "verificacion_triple": {
     "regla": "tres angulos distintos, versatiles al lenguaje y al riesgo, documento con lo buscado/encontrado/corregido",
     "1_logica": {
@@ -105,11 +105,10 @@
     }
   },
   "pendiente": [
-    "Codeberg escritura sigue en 503 (no es el token: token inventado da lo mismo)",
-    "detekt y compilacion del proyecto entero: imposible sin mas RAM",
-    "pregunta abierta al mantenedor en AniZen #125: que indice usa (comentario 7464519804)",
-    "vigilar respuestas en los 7 hilos (0 de terceros al cierre)",
-    "los tests de migracion: Kototoro 11, AniZen 0, kisara 0 (ratio 1 test / 59 y 1 / 300)"
+    "9 de 19 herramientas del kit siguen sin autoprueba (nombre y apellidos en armeria/LEEME.md)",
+    "matriz de versiones: kisara sin medir (no se rellena por analogia)",
+    "detekt y compilacion Android completa: imposible sin mas RAM",
+    "vigilar respuestas en los 7 hilos (0 de terceros al cierre de este turno)"
   ],
   "entorno": {
     "estado": "REPARADO Y PREPARADO",
@@ -143,5 +142,40 @@
     "mi propio comprobar.sh tenia un fallo: grep -q bajo pipefail reportaba mal el control negativo",
     "kotlinc devuelve exit 0 aunque haya errores: no sirve el codigo de salida como senal",
     "TUN-ABOX/TUN-AB0X no existen (el unico resultado es iTunesInABox, por subcadena)"
-  ]
+  ],
+  "armeria": {
+    "ruta": "/home/user/armeria",
+    "portero": "herramientas/portero.py (con autoprueba y control negativo)",
+    "veredicto": "armeria en pie · 12 comprobaciones · 1 aviso",
+    "piezas": {
+      "herramientas": 3,
+      "reglamentos": 1,
+      "procedimientos": 4,
+      "bitacora": 1
+    },
+    "espejado": {
+      "github": "OK",
+      "gitlab": "OK",
+      "codeberg": "OK (se recupero durante el turno)"
+    },
+    "drive": {
+      "carpeta": "1I6iEfvtDVBYi7Lor5d1yiut4FhXaybg1",
+      "ficheros": 4
+    },
+    "dropbox": {
+      "carpeta": "/armeria",
+      "ficheros": 4,
+      "hashes": "los 4 COINCIDEN"
+    }
+  },
+  "fallos_propios_de_la_armeria": [
+    "entorno.py acusaba 'JDK 21'; AniZen y Kototoro exigen 17 (AGP 8.x y 9.x: documentacion oficial). Corregido: lee MATRIZ-VERSIONES.json",
+    "verificar.py --autoprueba pasaba desde el kit y fallaba desde cualquier otro directorio. Corregido con ruta completa; verificado desde 4 directorios",
+    "README del kit estaba vacio (0 B). Reescrito: 19 herramientas, por donde empezar, convencion de autoprueba",
+    "entorno/ y entorno.py se solapaban sin declararlo. Reparto declarado: entorno/ = JDK+kotlinc; entorno.py = SDK+Gradle+memoria"
+  ],
+  "codeberg": {
+    "estado": "RESUELTO",
+    "detalle": "paso de 503 a 200; los 9 documentos pendientes estan espejados con tamano coincidente"
+  }
 }
