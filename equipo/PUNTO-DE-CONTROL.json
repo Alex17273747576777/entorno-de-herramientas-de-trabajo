@@ -1,13 +1,21 @@
 {
-  "actualizado": "2026-12-06T20:30:00Z",
-  "turno": "verificacion-triple + correccion publica + 2 issues nuevas",
+  "actualizado": "2026-12-06T20:45:00Z",
+  "turno": "etapa 1 entorno reparado + etapa 2 pendientes confirmados",
   "verificacion_triple": {
     "regla": "tres angulos distintos, versatiles al lenguaje y al riesgo, documento con lo buscado/encontrado/corregido",
     "1_logica": {
       "herramienta": "espacio-unico/proyectos/anizen/verificacion/banco_logica_v2.py",
       "casos": 11,
-      "resultado": {"actual": "10/11", "nox": "8/11", "propuesta": "11/11"},
-      "errores_graves": {"actual": 1, "nox": 3, "propuesta": 0},
+      "resultado": {
+        "actual": "10/11",
+        "nox": "8/11",
+        "propuesta": "11/11"
+      },
+      "errores_graves": {
+        "actual": 1,
+        "nox": 3,
+        "propuesta": 0
+      },
       "conclusion": "el puerto de Nox pierde actualizaciones reales; el defecto es el tipo, no el operador"
     },
     "2_integracion": {
@@ -21,32 +29,119 @@
     },
     "3_sostenibilidad": {
       "hallazgo": "en komikku-app/anikku Extension.kt NO tiene isUpdateFor; la decision vive en ExtensionManager.kt",
-      "medidas": {"Extension.kt": "AniZen 4575B vs anikku 2924B", "ExtensionLoader.kt": "23166B vs 18389B", "ExtensionManager.kt": "24678B vs 15885B"},
+      "medidas": {
+        "Extension.kt": "AniZen 4575B vs anikku 2924B",
+        "ExtensionLoader.kt": "23166B vs 18389B",
+        "ExtensionManager.kt": "24678B vs 15885B"
+      },
       "correccion": "parche v3 reubicado: logica a ExtensionManager.kt, a Extension.kt solo 2 parametros por defecto",
       "aviso": "el provenance-report lista 60 de 619 rutas en conflicto: esta truncado, no sirve como prueba de inocuidad"
     }
   },
   "retiradas_publicadas": [
-    {"hilo": "salmanbappi/AniZen#116", "comentario": 7464320953, "bytes": 3609},
-    {"hilo": "Harrys-HQ/ShinKu#70", "comentario": 7464348404, "bytes": 2108},
-    {"hilo": "mihonapp/mihon#4410", "comentario": 7464349747, "bytes": 2178},
-    {"hilo": "ifritraen/kisara#3", "comentario": null, "motivo": "el cuerpo del issue ya decia que no afirmaba alcanzabilidad: nada que retirar"}
+    {
+      "hilo": "salmanbappi/AniZen#116",
+      "comentario": 7464320953,
+      "bytes": 3609
+    },
+    {
+      "hilo": "Harrys-HQ/ShinKu#70",
+      "comentario": 7464348404,
+      "bytes": 2108
+    },
+    {
+      "hilo": "mihonapp/mihon#4410",
+      "comentario": 7464349747,
+      "bytes": 2178
+    },
+    {
+      "hilo": "ifritraen/kisara#3",
+      "comentario": null,
+      "motivo": "el cuerpo del issue ya decia que no afirmaba alcanzabilidad: nada que retirar"
+    }
   ],
   "issues_nuevas": [
-    {"repo": "salmanbappi/AniZen", "numero": 124, "bytes": 4157, "estado": "open", "verificada_lectura_atras": true},
-    {"repo": "salmanbappi/AniZen", "numero": 125, "bytes": 3951, "estado": "open", "verificada_lectura_atras": true}
+    {
+      "repo": "salmanbappi/AniZen",
+      "numero": 124,
+      "bytes": 4157,
+      "estado": "open",
+      "verificada_lectura_atras": true
+    },
+    {
+      "repo": "salmanbappi/AniZen",
+      "numero": 125,
+      "bytes": 3951,
+      "estado": "open",
+      "verificada_lectura_atras": true
+    }
   ],
   "registro": {
-    "github": {"repo": "Alex17273747576777/entorno-de-herramientas-de-trabajo", "documentos_leidos_de_vuelta": 4},
-    "gitlab": {"documentos_leidos_de_vuelta": 4},
-    "codeberg": {"estado": "BLOQUEADO", "motivo": "503 solo con autenticacion, con las 3 cabeceras; sin auth responde 200", "documentos_pendientes": 4},
-    "drive": {"carpeta": "0AJIbI7Pqm-kXUk9PVA", "subidos_hoy": ["VERIFICACION-TRIPLE-2026-12-06.md (7679B)", "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B)"]},
-    "dropbox": {"carpeta": "/equipo", "subidos_hoy": ["VERIFICACION-TRIPLE-2026-12-06.md (7679B, hash verificado)", "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B, hash verificado)"]}
+    "github": {
+      "repo": "Alex17273747576777/entorno-de-herramientas-de-trabajo",
+      "documentos_leidos_de_vuelta": 4
+    },
+    "gitlab": {
+      "documentos_leidos_de_vuelta": 4
+    },
+    "codeberg": {
+      "estado": "BLOQUEADO",
+      "motivo": "503 solo con autenticacion, con las 3 cabeceras; sin auth responde 200",
+      "documentos_pendientes": 4
+    },
+    "drive": {
+      "carpeta": "0AJIbI7Pqm-kXUk9PVA",
+      "subidos_hoy": [
+        "VERIFICACION-TRIPLE-2026-12-06.md (7679B)",
+        "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B)"
+      ]
+    },
+    "dropbox": {
+      "carpeta": "/equipo",
+      "subidos_hoy": [
+        "VERIFICACION-TRIPLE-2026-12-06.md (7679B, hash verificado)",
+        "VERIFICACION-Y-CORRECCION-2026-12-06.md (6070B, hash verificado)"
+      ]
+    }
   },
   "pendiente": [
-    "reintentar Codeberg cuando la autenticacion deje de dar 503",
-    "vigilar respuestas nuevas en los 7 hilos tocados (0 de terceros al cierre de este turno)",
-    "medir que proporcion de una biblioteca real cae en el caso UNKNOWN",
-    "duplicado en Drive: SUBSISTEMAS-EN-PARALELO-2026-12-06.md tiene dos copias (1CldTo2p9zSlS_C5Xr3RUr7FeOkE-nE0p 8979B actual, 1CFV4ECuTD9aY7M9sZnu96tsEUBzzn2yO 7799B obsoleta)"
+    "Codeberg escritura sigue en 503 (no es el token: token inventado da lo mismo)",
+    "detekt y compilacion del proyecto entero: imposible sin mas RAM",
+    "pregunta abierta al mantenedor en AniZen #125: que indice usa (comentario 7464519804)",
+    "vigilar respuestas en los 7 hilos (0 de terceros al cierre)",
+    "los tests de migracion: Kototoro 11, AniZen 0, kisara 0 (ratio 1 test / 59 y 1 / 300)"
+  ],
+  "entorno": {
+    "estado": "REPARADO Y PREPARADO",
+    "jdk": "Temurin 17.0.21.1 en /var/tmp/jdk (no persiste; reparar.sh lo repone)",
+    "kotlinc": "2.1.20 en /home/user/entorno/herramientas (persiste, 76MB tras poda)",
+    "ktlint": "1.5.0 (el mismo que usa el CI via spotless) en /tmp",
+    "scripts": [
+      "/home/user/entorno/reparar.sh",
+      "/home/user/entorno/activar.sh",
+      "/home/user/entorno/verificar-entorno.sh"
+    ],
+    "control_negativo": "verificar-entorno.sh rechaza codigo invalido: la comprobacion vale",
+    "limitacion": "Gradle no cabe en 1.9GB de RAM -> detekt y compilacion del proyecto entero SIN confirmar",
+    "clones_completos": {
+      "anizen": 3944,
+      "kisara": 10696,
+      "kototoro": 8458
+    }
+  },
+  "confirmaciones": {
+    "cerrados": 11,
+    "abiertos": 1,
+    "detalle": "equipo/CONFIRMACIONES-2026-12-06.md",
+    "evidencia_reproducible": "anizen/verificacion/ejecutable/comprobar.sh (6 bloques, VEREDICTO: todo comprobado)",
+    "P12_parcial": "ktlint 0 hallazgos en parche y test; detekt y compilacion Android sin confirmar"
+  },
+  "errores_encontrados_en_este_turno": [
+    "kotlinc corre sobre JRE 11 si no se exporta JAVA_HOME antes del PATH (instalado != en uso)",
+    "afirme en AniZen #125 que '14.001234' derivaba a 14.001234: falso, deriva a 14.0 (corregido en 7464519804)",
+    "exagere el alcance del defecto: la ventana [12,18) del loader lo limita a aniyomi-extensions (corregido)",
+    "mi propio comprobar.sh tenia un fallo: grep -q bajo pipefail reportaba mal el control negativo",
+    "kotlinc devuelve exit 0 aunque haya errores: no sirve el codigo de salida como senal",
+    "TUN-ABOX/TUN-AB0X no existen (el unico resultado es iTunesInABox, por subcadena)"
   ]
 }
