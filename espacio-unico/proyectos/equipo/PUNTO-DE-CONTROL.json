@@ -1,0 +1,79 @@
+{
+ "guardado": "2026-12-06T18:05:00Z",
+ "hito": "traslado de los 20 issues de los clones a los originales, completado y verificado",
+ "estado_repos": {
+  "Kototoro-app/Kototoro": {
+   "base": "devel b762f51",
+   "abiertos_propios": [
+    849,
+    852,
+    853
+   ],
+   "runs": 3462
+  },
+  "salmanbappi/AniZen": {
+   "base": "preview 867d3970",
+   "abiertos_propios": [
+    116,
+    117,
+    118,
+    120,
+    121,
+    122,
+    123
+   ],
+   "retirado": 119
+  },
+  "Harrys-HQ/ShinKu": {
+   "base": "main 67434a0",
+   "abiertos_propios": [
+    69,
+    70
+   ],
+   "runs": 237,
+   "ramas": 1
+  },
+  "ifritraen/kisara": {
+   "abiertos_propios": [
+    2
+   ]
+  },
+  "ProjectNox-org/project-nox-app": {
+   "nota": "admin; no se traslada"
+  }
+ },
+ "clones": {
+  "issues_abiertos": 0,
+  "repos_barridos": 13,
+  "prs_abiertos": {
+   "Alex17273747576777/Kototoro": [
+    24,
+    25
+   ]
+  }
+ },
+ "correcciones_publicadas": {
+  "ShinKu#69": "237 runs (no 0), 4 del workflow CI, 0 en main",
+  "AniZen#119": "cerrado not_planned, falso positivo",
+  "AniZen#118": "37.789 lineas, 0 del proyecto",
+  "AniZen#120": "no reproducible en preview",
+  "AniZen#7->122": "no es hilo principal: Dispatchers.IO + concurrencia sin limite",
+  "AniZen#6->121": "preferencia global, aplicada en una sola pantalla"
+ },
+ "pendientes": [
+  "PRs 24 y 25 del clon de Kototoro sin revisar (fuera del encargo de issues)",
+  "validador mecanico de G-01 (exigir full_name junto a cada cifra) sin escribir",
+  "Kototoro: ':app' sin verificar en local (compilacion imposible en este entorno)"
+ ],
+ "lecciones": "ver equipo/REGLAS-2026-12-06-REVISADAS.md (G-01 a G-11)",
+ "documentos": [
+  "equipo/TRASLADO-A-ORIGINALES-2026-12-06.md",
+  "equipo/REGLAS-2026-12-06-REVISADAS.md",
+  "kototoro/PROPUESTA-UPSTREAM-CALIDAD-RECODIFICADO.md",
+  "kototoro/INFORME-UPSTREAM-TESTS-JUNIT4.md",
+  "shinku/INFORME-UPSTREAM-COMPLETO.md",
+  "anizen/issue-6-hide-in-library.md",
+  "anizen/issue-7-updates-sin-limite.md",
+  "anizen/issue-8-duplicado-entre-repos.md"
+ ]
+}
