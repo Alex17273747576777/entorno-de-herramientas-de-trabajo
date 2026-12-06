@@ -159,3 +159,26 @@ El orden obligatorio se retoma donde estaba: **retomar lo no confirmado, uno a u
 revisión de las 110 issues abiertas (censo ya hecho: 79 sin respuesta, 31 con respuesta, 37
 verificables contra clon). La armería ya no tiene deudas declaradas, así que desde aquí todo lo que se
 use habrá pasado su prueba antes de usarse — que era el punto 4.1 del encargo.
+
+---
+
+## Sospecha sobre Miyorare: descartada, y la regla que deja
+
+Se retomó la revisión de las issues abiertas por el hilo #1057 de Miyorare. El mantenedor respondió que
+las mejoras de restauración «ya están implementadas y fusionadas en la rama de desarrollo en #1112».
+
+Se verificó en vez de creerse: PR #1112 fusionado el 2026-12-02 en `Amain2`, 6 commits, +723/−79 en 13
+ficheros, con un test nuevo de 389 líneas. Todo cierto.
+
+**Y ahí empezó una sospecha que resultó falsa.** El test vive en `androidTest`; el workflow llamado
+«Backup Restore Integrity Regression» sólo ejecuta `LocalBackupIdentityTest` bajo `workflow_dispatch`, y
+ese workflow nunca se ha disparado así en 330 ejecuciones. Tres indicios ciertos, conclusión falsa: el
+registro del job de #1112 muestra 62 clases seleccionadas, **con `LocalBackupIdentityTest` dentro**, y
+`p0-p1-acceptance` ejecuta la suite completa sin filtro en cada PR hacia `beta`.
+
+No se abrió issue. Se añadió a **P2** la regla que faltaba: *un nombre de workflow no es un conjunto de
+tests*; antes de afirmar que algo no se ejecuta hay que leer el registro del job, la lista real de clases
+y descartar los demás workflows.
+
+Segunda vez hoy que la verificación triple evita publicar algo falso. La primera fue el «JDK 21».
+**La perfección no es acertar a la primera: es el sistema que detecta el error antes de que salga.**
