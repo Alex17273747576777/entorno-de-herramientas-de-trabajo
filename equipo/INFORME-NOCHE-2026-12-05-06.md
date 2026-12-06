@@ -143,8 +143,13 @@ terminadas:
    15 min 45 s** (run `47603971774`, fusionado en `devel` = `656f3ec`).
 
    Y al estrenarse sobre el PR #22 falló en **58 s** — que no es compilar, es configuración: el job heredaba
-   `JDK 17` y este proyecto compila con 21. Corregido en el **PR #25** (`73307d6`, `setup-java@v5`, JDK 21), que
-   al cerrar esta noche seguía compilando su propia verificación.
+   `JDK 17` y este proyecto compila con 21. Corregido en el **PR #25** (`73307d6`, `setup-java@v5`, JDK 21).
+
+   Con el JDK bueno, el job **arranca y trabaja**… y **se agota el timeout de 45 min sin terminar**
+   (run `47607647688`). Es decir: en un runner estándar y con caché fría, **este repositorio no compila `:app`
+   en 45 minutos**. La medición completa, con las cinco ejecuciones y sus horas, está en
+   **`CI-KOTOTORO-2026-12-06.md`**, incluido el matiz de que el mismo workflow **sí** salió verde en 15m45s en
+   `devel` y por qué no puedo atribuir la diferencia a una sola causa sin medirla.
 
    Queda además el **issue #23**: dos tests JUnit 4 (`JavaScriptSecurityTest`, `JavaScriptPropertyTest`) fallan
    al ejecutarse por primera vez, y 24 clases nunca se ejecutaban. Eso es trabajo de código, con las tres
@@ -180,7 +185,7 @@ Ninguna de las dos es una pregunta: las dos tienen decisión tomada y siguiente 
 | **AniZen** | 4 issues + 2 títulos en inglés | leídos de vuelta, idénticos |
 | **Komikku** | ninguno (verificación) | documento con comandos |
 | **Nox** | informe reescrito + issue 06 | 706 tests ejecutados |
-| **Kototoro** | PR #22 en borrador · **PR #24 fusionado** (`656f3ec`) · PR #25 abierto · issue #23 | job filtrado **verde en 15m45s**; con JDK 17 moría en 58 s |
+| **Kototoro** | PR #22 en borrador · **PR #24 fusionado** (`656f3ec`) · PR #25 abierto · issue #23 | job filtrado **verde en 15m45s**; con JDK 17 moría en 58 s; con JDK 21 se queda sin tiempo |
 
 *Todo lo de arriba tiene su comando en el documento donde se afirma. Nada procede de memoria: lo que no he
 podido medir, está dicho como no medido.*
