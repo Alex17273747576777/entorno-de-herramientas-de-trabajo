@@ -1,5 +1,5 @@
 {
- "guardado": "2026-12-06T20:30:00Z",
+ "guardado": "2026-12-06T20:45:00Z",
  "estado": "todos los pendientes de este tema cerrados, salvo los que requieren decision del mantenedor",
  "linaje_final": {
   "2015-09-24_inorichi": "Tachiyomi, primer commit b69510e9; dentro de kisara (10.696) y ShinKu (9.771)",
@@ -82,5 +82,15 @@
   "AniZen: primer test de migracion 129->130 (ofrecido en #116)",
   "Mihon: parche de findUpdate segun opcion 1 o 2 (ofrecido en #4410)"
  ],
- "limite_honesto": "no se puede compilar aqui (Gradle agota la memoria); ninguna propuesta incluye codigo no ejecutado"
+ "limite_honesto": "no se puede compilar aqui (Gradle agota la memoria); ninguna propuesta incluye codigo no ejecutado",
+ "resultado_mihon": {
+  "issue": 4410,
+  "estado": "closed",
+  "reason": "completed",
+  "cerrado_por": "AntsyLich (mantenedor)",
+  "cuando": "2026-12-06T18:16:26Z",
+  "comentario_del_mantenedor": "ninguno",
+  "lectura": "se cerro sin explicacion visible, seis minutos despues. Mi propio issue admitia que el fallo podia ser inalcanzable en Mihon por la guarda de nulo; el cierre es coherente con esa lectura: no es un bug de Mihon.",
+  "decision": "no se reabre. El hallazgo queda en kisara#3 y AniZen#116, donde el defecto si es alcanzable, y en el registro."
+ }
 }
