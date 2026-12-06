@@ -137,10 +137,18 @@ funcionó**: es el mejor argumento que tengo para ella.
 No hay preguntas pendientes, pero hay **dos cosas que no dependen de mí** y sería deshonesto llamarlas
 terminadas:
 
-1. **PR #22 de Kototoro (q85 + Robolectric) sigue en borrador.** Su `Unit Tests` no termina en el runner: dos
-   runs, 55 min y 1 h 30 min, ambos cancelados sin artefacto. La causa medida es la compilación, no los tests.
-   La salida está escrita en el **issue #23**: job filtrado (`--tests "*.reader.image.*"`) y caché de Gradle en
-   el runner. También hay dos tests JUnit 4 que fallan al ejecutarse por primera vez, destapados por este PR.
+1. **PR #22 de Kototoro (q85 + Robolectric) sigue en borrador, pero por una razón que ya tiene solución
+   medida.** Su `Unit Tests` completo no termina en el runner (55 min y 1 h 30 min, ambos cancelados), y para
+   eso se abrió el **PR #24** con un workflow filtrado y caché de Gradle. **Ese workflow ya se demostró verde en
+   15 min 45 s** (run `47603971774`, fusionado en `devel` = `656f3ec`).
+
+   Y al estrenarse sobre el PR #22 falló en **58 s** — que no es compilar, es configuración: el job heredaba
+   `JDK 17` y este proyecto compila con 21. Corregido en el **PR #25** (`73307d6`, `setup-java@v5`, JDK 21), que
+   al cerrar esta noche seguía compilando su propia verificación.
+
+   Queda además el **issue #23**: dos tests JUnit 4 (`JavaScriptSecurityTest`, `JavaScriptPropertyTest`) fallan
+   al ejecutarse por primera vez, y 24 clases nunca se ejecutaban. Eso es trabajo de código, con las tres
+   opciones y recomendación ya escritas.
 2. **El fallo del MPV de Kisara está fusionado pero no confirmado en un móvil**: el criterio de aceptación
    manual (editar `mpv.conf`, abrir un vídeo y ver la opción aplicada en el log de MPV con `info`) queda escrito
    en el PR para quien lo pruebe en un aparato.
@@ -172,7 +180,7 @@ Ninguna de las dos es una pregunta: las dos tienen decisión tomada y siguiente 
 | **AniZen** | 4 issues + 2 títulos en inglés | leídos de vuelta, idénticos |
 | **Komikku** | ninguno (verificación) | documento con comandos |
 | **Nox** | informe reescrito + issue 06 | 706 tests ejecutados |
-| **Kototoro** | PR #22 en borrador, issue #23 abierto | iOS verde; Unit Tests sin tiempo |
+| **Kototoro** | PR #22 en borrador · **PR #24 fusionado** (`656f3ec`) · PR #25 abierto · issue #23 | job filtrado **verde en 15m45s**; con JDK 17 moría en 58 s |
 
 *Todo lo de arriba tiene su comando en el documento donde se afirma. Nada procede de memoria: lo que no he
 podido medir, está dicho como no medido.*
