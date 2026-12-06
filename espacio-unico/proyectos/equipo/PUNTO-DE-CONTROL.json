@@ -1,79 +1,86 @@
 {
- "guardado": "2026-12-06T18:05:00Z",
- "hito": "traslado de los 20 issues de los clones a los originales, completado y verificado",
- "estado_repos": {
-  "Kototoro-app/Kototoro": {
-   "base": "devel b762f51",
-   "abiertos_propios": [
-    849,
-    852,
-    853
-   ],
-   "runs": 3462
-  },
-  "salmanbappi/AniZen": {
-   "base": "preview 867d3970",
-   "abiertos_propios": [
-    116,
-    117,
-    118,
-    120,
-    121,
-    122,
-    123
-   ],
-   "retirado": 119
-  },
-  "Harrys-HQ/ShinKu": {
-   "base": "main 67434a0",
-   "abiertos_propios": [
-    69,
-    70
-   ],
-   "runs": 237,
-   "ramas": 1
-  },
-  "ifritraen/kisara": {
-   "abiertos_propios": [
-    2
-   ]
-  },
-  "ProjectNox-org/project-nox-app": {
-   "nota": "admin; no se traslada"
-  }
+ "guardado": "2026-12-06T20:30:00Z",
+ "estado": "todos los pendientes de este tema cerrados, salvo los que requieren decision del mantenedor",
+ "linaje_final": {
+  "2015-09-24_inorichi": "Tachiyomi, primer commit b69510e9; dentro de kisara (10.696) y ShinKu (9.771)",
+  "2020-01-30_Koitharu": "Kotatsu; Kototoro conserva 8.458 commits y 109 ficheros vivos de kotatsu",
+  "2026-01-23_salmanbappi": "AniZen nace limpio, sin historia previa (3.952 commits)",
+  "2026-09-04_kiritsuguxs": "Yomotsu 0.20.4-Y19 -> Nox (697 commits; repo actual creado 2026-11-29)"
  },
- "clones": {
-  "issues_abiertos": 0,
-  "repos_barridos": 13,
-  "prs_abiertos": {
-   "Alex17273747576777/Kototoro": [
-    24,
-    25
-   ]
-  }
+ "autoria": {
+  "kototoro": "skepsun 3400 / Koitharu 2957",
+  "kisara": "arkon 2926 (2019-2024) / Jobobby04 1810 / inorichi 672",
+  "nox": "kiritsuguxs 521+72 / DarkGuibrine 60",
+  "aniyomi": "arkon 3212 (archivado 2026-09-14)"
  },
- "correcciones_publicadas": {
-  "ShinKu#69": "237 runs (no 0), 4 del workflow CI, 0 en main",
-  "AniZen#119": "cerrado not_planned, falso positivo",
-  "AniZen#118": "37.789 lineas, 0 del proyecto",
-  "AniZen#120": "no reproducible en preview",
-  "AniZen#7->122": "no es hilo principal: Dispatchers.IO + concurrencia sin limite",
-  "AniZen#6->121": "preferencia global, aplicada en una sola pantalla"
+ "ramas": {
+  "kototoro_original": 65,
+  "con_trabajo_propio": 33,
+  "primera": "foldable_double_page 2025-10-28 (arbol Kotatsu)",
+  "kisara": 21,
+  "kisara_con_trabajo": 2,
+  "shinku": 1,
+  "anizen": 4,
+  "nox": 5
  },
- "pendientes": [
-  "PRs 24 y 25 del clon de Kototoro sin revisar (fuera del encargo de issues)",
-  "validador mecanico de G-01 (exigir full_name junto a cada cifra) sin escribir",
-  "Kototoro: ':app' sin verificar en local (compilacion imposible en este entorno)"
+ "correcciones_propias": [
+  "dije que ningun historial estaba en git: falso, Kototoro/ShinKu/kisara lo tienen hasta 2015/2020",
+  "dije kisara 111 migraciones con 59 huecos: falso, son 3 bases de datos, cada una sin huecos",
+  "dije que ninguno probaba migraciones: Kototoro tiene 6"
  ],
- "lecciones": "ver equipo/REGLAS-2026-12-06-REVISADAS.md (G-01 a G-11)",
- "documentos": [
-  "equipo/TRASLADO-A-ORIGINALES-2026-12-06.md",
-  "equipo/REGLAS-2026-12-06-REVISADAS.md",
-  "kototoro/PROPUESTA-UPSTREAM-CALIDAD-RECODIFICADO.md",
-  "kototoro/INFORME-UPSTREAM-TESTS-JUNIT4.md",
-  "shinku/INFORME-UPSTREAM-COMPLETO.md",
-  "anizen/issue-6-hide-in-library.md",
-  "anizen/issue-7-updates-sin-limite.md",
-  "anizen/issue-8-duplicado-entre-repos.md"
- ]
+ "publicado_hoy": {
+  "mihonapp/mihon": [
+   4410
+  ],
+  "ifritraen/kisara": [
+   3
+  ],
+  "salmanbappi/AniZen": [
+   121,
+   122,
+   123
+  ],
+  "Harrys-HQ/ShinKu": [
+   69,
+   70
+  ],
+  "Kototoro-app/Kototoro": [
+   849,
+   852,
+   853
+  ]
+ },
+ "comentarios_nuevos": {
+  "AniZen#116": [
+   "propagacion de la mejora de Nox",
+   "linaje: nacio limpio",
+   "test de migracion"
+  ],
+  "Kototoro#853": [
+   "PR22 ya contiene el fix",
+   "puntero al PR25 de JDK21"
+  ]
+ },
+ "prs_clon_kototoro": {
+  "22": "draft, ya contiene el fix de #853 (junit-vintage)",
+  "25": "JDK21, 3 commits no presentes en el original"
+ },
+ "registro_nubes": {
+  "documentos": 7,
+  "drive_ids": [
+   "1VrQlysdd3tlPprsj1ayR_6X8Q53pe4Dm",
+   "1PCl53N5cIus4rcWi3yXiTLm9xtxdgw4d",
+   "1CFV4ECuTD9aY7M9sZnu96tsEUBzzn2yO",
+   "1gDwcmkba1jo_5UVOL8lk7vKwIBLtoj8w",
+   "1Js2M2VugKMKTbYqEoIiM7kam0rNWXmn3",
+   "1CldTo2p9zSlS_C5Xr3RUr7FeOkE-nE0p"
+  ]
+ },
+ "pendiente_de_decision_ajena": [
+  "Kototoro: hunk de junit-vintage como PR de una linea (ofrecido en #853)",
+  "Kototoro: PR de JDK21 (ofrecido en #853)",
+  "AniZen: primer test de migracion 129->130 (ofrecido en #116)",
+  "Mihon: parche de findUpdate segun opcion 1 o 2 (ofrecido en #4410)"
+ ],
+ "limite_honesto": "no se puede compilar aqui (Gradle agota la memoria); ninguna propuesta incluye codigo no ejecutado"
 }
