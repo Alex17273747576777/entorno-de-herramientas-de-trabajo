@@ -1,20 +1,21 @@
 {
-  "guardado_en": "2026-12-06T15:28:50Z",
-  "donde": "Turno del 2026-12-06 (dia): medido el motor de ShinKu y publicado como issue #8; descubierto que los 4 issues de AniZen nunca se publicaron y que Nox SI es publicable -> 4 + 6 issues publicados; 3 issues nuevos de ShinKu (#7 CI de main, #8 motor, #9 baseline de 33k); re-verificados con cifras de hoy 6 issues; escrito DECISIONES-FEED-Y-MOTOR-2026-12-06.md con las 10 propuestas",
+  "guardado_en": "2026-12-06T16:14:21Z",
+  "donde": "Turno 2026-12-06 (tarde): aplicado el principio 'el trabajo va al repositorio ORIGINAL'. Publicados en los originales: Kototoro-app/Kototoro #849, Harrys-HQ/ShinKu #69, salmanbappi/AniZen #116-#120 (+ comentario en #105), ifritraen/kisara #2. Corregidos dos errores propios: AniZen #109-#113 YA estaban en el original (lo dupliqué en el fork) y Nox NO es un fork (tengo admin; el mantenedor cerro #32-#37 como not planned). Arreglo del indice legacy de Kototoro en rama b2ae354 con 82/82 tests.",
   "pendientes": [
-    "Q1-Q4 del cuestionario de DECISIONES-FEED-Y-MOTOR-2026-12-06.md sin responder (banderas, formato, orden, exportar salud de fuentes)",
-    "PR #22 Kototoro: en borrador. Medido: con cache fria y JDK 21, :app no compila en 45 min (run 47607647688)",
-    "PR #25 Kototoro: abierto y correcto (JDK 21), su run caduco por tiempo",
-    "issue #23 Kototoro: 24 clases JUnit 4 dormidas, 2 fallan al ejecutarse por primera vez",
-    "MPV de Kisara: fusionado y CI de main verde; falta confirmacion manual en movil",
-    "ShinKu #7/#8/#9: nuevos, con opciones y recomendacion escritas, sin ejecutar"
+    "Kototoro #849: esperar criterio del mantenedor antes de abrir PR",
+    "ShinKu #69: esperar respuesta; retirar del informe lo que ya este decidido en contra",
+    "Kisara #2: esperar si quiere PR o diff",
+    "AniZen #116-#120 y #105: esperar respuesta",
+    "Duplicados propios (fork AniZen #6-#9, fork Nox): cerrar como 'trasladado a #109' si se autoriza; no borrar",
+    "Q1-Q4 del cuestionario de DECISIONES-FEED-Y-MOTOR-2026-12-06.md siguen sin responder"
   ],
   "estado_repos": {
-    "Kototoro": "devel = 656f3ec (PR #24 fusionado); abiertos: issue #7, #23 y PR #22 (draft), #25",
-    "ShinKu": "67434a0; 9 issues abiertos (#1-#9); 7 ramas; 0 runs de CI en toda la historia",
-    "AniZen": "62cbfd9; 9 issues abiertos (#1-#9), los 4 nuevos publicados hoy",
-    "Nox": "04ac7a2; 6 issues abiertos (#32-#37), publicados hoy con admin real",
-    "kisara": "58c6264; CI de main verde; sin issues"
+    "Kototoro-app/Kototoro (ORIGINAL)": "#849 abierto; mis PR #794 y #801 ya fueron FUSIONADOS por skepsun el 2026-12-02",
+    "Harrys-HQ/ShinKu (ORIGINAL)": "#69 abierto",
+    "salmanbappi/AniZen (ORIGINAL)": "#116-#120 abiertos, comentario en #105; tengo push+triage",
+    "ifritraen/kisara (ORIGINAL)": "#2 abierto",
+    "ProjectNox-org/project-nox-app (ES el original, no un fork)": "#32-#40 cerrados por DarkGuibrine con su razon",
+    "Alex17273747576777/* (forks)": "contienen los borradores y los duplicados propios"
   },
   "respaldo_nube": {
     "fichero": "bloque-noche-2026-12-06.tar.gz",
