@@ -167,7 +167,7 @@
       "ficheros": 4,
       "hashes": "los 4 COINCIDEN"
     },
-    "autopruebas": "19 de 19 pasan desde /tmp, con control negativo; sabotaje de anotaciones.py → exit 1",
+    "autopruebas": "19 de 19 pasan desde /tmp con control negativo; sabotaje -> exit 1",
     "defectos_que_encontraron_las_autopruebas": [
       "idiosincrasia.py no reconocia frances ni ruso: anadidos FR y RU (hueco real, no de la prueba)",
       "tokens.py: --autoprueba quedaba detras de if __name__ y no se ejecutaba",
@@ -187,5 +187,19 @@
   },
   "historial_correcciones_propias": [
     "2026-12-06: cerradas las 9 autopruebas que faltaban; portero de 1 aviso a 0. Se verifico al reves (sabotaje -> exit 1), no solo que pasaran"
-  ]
+  ],
+  "sospechas_descartadas_2026_12_06": [
+    {
+      "objetivo": "Noirero/Miyorare: que LocalBackupIdentityTest (#1112) nunca se ejecutase",
+      "indicios_ciertos": 3,
+      "veredicto": "FALSA: el registro del job 143240070980 lista 62 clases incluida LocalBackupIdentityTest; p0-p1-acceptance corre la suite completa sin filtro",
+      "issue_abierto": "ninguno (se evito una acusacion falsa)",
+      "regla_anadida": "P2: un nombre de workflow no es un conjunto de tests; hay que leer el registro del job"
+    }
+  ],
+  "hilos_revisados_2026_12_06": {
+    "leidos": 14,
+    "con_respuesta_total": 31,
+    "pendientes": 17
+  }
 }
