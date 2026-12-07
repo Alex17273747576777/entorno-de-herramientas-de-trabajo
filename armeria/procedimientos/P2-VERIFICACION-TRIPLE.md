@@ -84,3 +84,20 @@ Antes de escribir «esto no se prueba», hay que tener las tres cosas:
 3. La comprobación de que **ningún otro workflow** que sí corre ejecuta ese test sin filtro.
 
 Con menos de las tres, no se afirma. Se dice «no lo he podido confirmar» — que es distinto y es verdad.
+
+## Una línea no es una ruta
+
+Regla nacida el 2026-12-07, tras tener que retractarme en público de la causa raíz de un issue.
+
+Citar `Fichero.kt:469` y deducir un comportamiento del **contexto de la función** no es verificar: es leer una
+pieza y hablar del sistema. En código con rutas condicionadas —y casi todo el código serio lo es— la misma
+línea se ejecuta sólo en algunos casos.
+
+Antes de escribir «siempre», «incondicional» o «no se comprueba»:
+
+1. Leer **todos los llamadores** de la función que contiene la línea (`grep -n "nombreDeLaFuncion" -r`).
+2. Leer la **condición** que protege cada llamador, no su nombre.
+3. Distinguir el camino principal del *fallback*, y decir cuál es cuál.
+
+Función leída sin llamadores = comportamiento inventado. Y si la afirmación es sobre lo que ocurre al ejecutar,
+no basta con haberlo leído: o se ejecuta, o se escribe «no lo he podido confirmar».
