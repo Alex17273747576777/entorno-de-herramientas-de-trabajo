@@ -182,3 +182,70 @@ y descartar los demás workflows.
 
 Segunda vez hoy que la verificación triple evita publicar algo falso. La primera fue el «JDK 21».
 **La perfección no es acertar a la primera: es el sistema que detecta el error antes de que salga.**
+
+---
+
+# Turno 2026-12-07 · el ojo, y una retractación
+
+## 1 · El mundo cambió mientras mirábamos atrás, y lo dijo el método
+
+Mientras se revisaban las 110 issues abiertas, el presente avanzó: **110 → 92**. No lo detecté mirando; lo
+detecté tarde y de casualidad. El propio entorno se movió también: `/var/tmp` se vació entre turnos y se llevó
+los tres clones, y el portero lo dijo en cuanto preguntamos (`5 comprobaciones fallidas`). Reparado
+(`reparar.sh --clones` → **5 clones**, aparecieron `shinku` y `nox`, que no estaban).
+
+La respuesta a esto no es un lamento: es `ojo.py` — **el primer módulo del ojo multi paralelo**. Guarda la foto
+del pasado, saca la de ahora y dice qué se movió, sin releer lo que no cambió. Distingue «tocaron la hora» de
+«entró un comentario», que es lo que la hace útil en vez de ruidosa.
+
+En su primera medida encontró lo que yo había perdido: **ShinKu #46 cerrado** por el mantenedor como *Not
+planned*, con explicación. Llevaba días esperando ahí.
+
+## 2 · La retractación: una línea no es una ruta
+
+En Kototoro #849 afirmé que Android decodifica `index.min.json` como protobuf «de forma incondicional». **Falso.**
+Cité `ExtensionRepoService.kt:469`, que es real, pero pertenece a un ayudante **sólo de protobuf**; sus tres
+llamadores están detrás de `isProtobufIndexUrl(...)` (líneas 163, 248, 346) y el cuarto es un *fallback* a
+`${baseUrl}/index.pb`. Leí la función y **no leí sus llamadores**. El camino real es `json.decodeFromString` en la
+línea 142, exactamente como dijo el mantenedor.
+
+Rectificado en público ([`7497944478`](https://github.com/Kototoro-app/Kototoro/issues/849#issuecomment-7497944478),
+2.745 caracteres, leído de vuelta), pedí que se cierre el issue y **no fabriqué una reproducción** para salvarlo.
+
+Regla nueva en P2: **una línea no es una ruta**. Función leída sin llamadores = comportamiento inventado. Es prima
+de la del turno anterior («un nombre de workflow no es un conjunto de tests»). Las dos tienen la misma raíz:
+**confundir una pieza con el sistema.**
+
+## 3 · Lo que se respondió, con la cifra ajena por delante
+
+- **Kototoro #853**: el mantenedor encontró **57 fallos en 223 tests**, no los 2 que yo reporté, y dijo que no
+  había mirado **por qué**. Añadí lo que sí verifiqué: **8 de los 10** fallan en un solo paquete
+  (`core/parser/rule`) y los otros dos en `jsonsource` y `network/jsonsource` → son **dos subsistemas**, no diez
+  casos sueltos. Y descarté tres causas por él (aserción y mensaje concuerdan en `SecurityValidator.kt:28`;
+  `Document extends Element`; `returnDefaultValues true` en `app/build.gradle:223`). **No inventé la causa por
+  test.** Retiré mi propuesta de una línea.
+- **Kototoro #852**: aceptado su criterio. Sin medición en Android no se cambia un valor por defecto. Ofrecí el PR
+  con el alcance exacto que pidió, y avisé de que no usaré mi 23 % en la descripción porque no es medición Android.
+
+## 4 · La herramienta se encontró un defecto a sí misma
+
+Al enganchar `ojo.py` al portero, el portero la puso en rojo **antes** de que yo la saboteara: su autoprueba leía
+la foto **real** del disco, así que pasaba sólo mientras no existiera ninguna foto — pasaba por no haber hecho aún
+el trabajo. Corregido con ruta temporal.
+
+```
+VEREDICTO: armería en pie · 13 comprobaciones · 0 avisos
+```
+
+El portero ahora vigila **también las herramientas de la armería**, no sólo las 19 del kit. Hasta hoy una
+herramienta nueva podía entrar sin que nadie la probara: el error que corregimos en los demás, cometido en casa.
+
+## 5 · Lo que este turno dice de nosotros
+
+Tres cosas se publicaron y **una se retiró**. La retirada es la que vale: no la detectó ningún control
+automático, porque era prosa, no código. La detectó el paso que parecía burocracia —*verificar cada respuesta
+recibida*— y que hoy evitó que un error mío siguiera vivo en un repositorio ajeno.
+
+Eso es exactamente lo que el usuario pidió esta noche: no que acertemos siempre, sino que el sistema **detecte
+antes de que salga**. Mirar atrás no es el problema; el problema es mirar atrás y creer que el mundo se quedó
+quieto esperándonos. El ojo existe para que no vuelva a pasar.
