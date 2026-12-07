@@ -53,3 +53,18 @@ reglamento: la lectura y la escritura se prueban por separado, porque una funcio
 
 Los cuatro, corregidos y con la corrección verificada. El segundo es el más serio: un fallo intermitente
 que dependía del contexto pasaba desapercibido precisamente porque siempre se llamaba desde el mismo sitio.
+
+## Actualizado el 2026-12-07
+
+| fichero | bytes | estado |
+| :--- | ---: | :--- |
+| `herramientas/ojo.py` | 10.905 | **nuevo** · ojo multi paralelo, `--sellar` / `--ver`, 8 comprobaciones |
+| `herramientas/portero.py` | 8.279 | vigila ya **también** las herramientas de la armería, no sólo las 19 del kit |
+| `procedimientos/P2-VERIFICACION-TRIPLE.md` | 4.929 | + «una línea no es una ruta» |
+| `bitacora/ESTABLECIMIENTO-2026-12-06.md` | 13.992 | + turno 2026-12-07 |
+
+**Portero: `13 comprobaciones · 0 avisos`.** Subió de 12 a 13 porque ahora comprueba las herramientas propias:
+hasta ayer una herramienta nueva podía entrar sin que nadie la probara.
+
+En `espacio-unico/proyectos/equipo/`: `OJO-MULTIPARALELO-2026-12-07.md` y
+`RETRACTACION-KOTOTORO-849-2026-12-07.md`.
