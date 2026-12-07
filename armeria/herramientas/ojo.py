@@ -156,6 +156,7 @@ def sellar(tok: str) -> int:
 
 
 def autoprueba() -> int:
+    fallos_avisar = autoprueba_avisar()
     """Un comparador se prueba por lo que NO debe marcar.
 
     El fallo caro sería marcar como cambio una simple actualización de hora: obligaría a releer las 110
@@ -235,7 +236,118 @@ def autoprueba() -> int:
             pass  # que reviente es correcto: no hay red, y callarse sería peor
     FOTO = original
 
-    print(f"  autoprueba ojo: 8 comprobaciones, {fallos} fallos")
+    print(f"  autoprueba ojo: comparador (controles incluidos) + hilos; {fallos + fallos_avisar} fallos")
+    return 1 if (fallos or fallos_avisar) else 0
+
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Módulo 2 · AVISAR — un ojo en el hoy, sobre los hilos que esperan respuesta
+# ─────────────────────────────────────────────────────────────────────────────
+CACHE = ESTADO / "hilos-cache.json"
+
+
+def _leer_cache() -> dict:
+    if CACHE.is_file():
+        try:
+            return json.loads(CACHE.read_text())
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def _guardar_cache(c: dict) -> None:
+    ESTADO.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(c, ensure_ascii=False, indent=1))
+
+
+def estado_hilo(tok: str, repo: str, num: int, cache: dict) -> dict:
+    """¿Me toca hablar a mí, o espero? Ésa es la única pregunta que importa.
+
+    La regla es simple y por eso se puede probar: si el último comentario NO es mío, el hilo espera algo
+    de mí (o está cerrado y no espera nada). Si el último es mío, espero yo — y esperar no es trabajar.
+    """
+    clave = f"{repo}#{num}"
+    cs = gh.get(tok, f"/repos/{repo}/issues/{num}/comments")
+    total = len(cs)
+    ultimo = cs[-1] if cs else None
+    autor = (ultimo.get("user") or {}).get("login") if ultimo else None
+    return {
+        "clave": clave,
+        "comentarios": total,
+        "ultimo_autor": autor,
+        "ultima_fecha": (ultimo or {}).get("created_at", "")[:10],
+        "me_toca": autor is not None and autor != YO,
+        "espero": autor == YO,
+    }
+
+
+def avisar(tok: str, como_json: bool = False) -> int:
+    """Recorre las abiertas y dice cuáles esperan algo de mí, de la más vieja a la más nueva."""
+    abiertas = censo(tok)
+    cache = _leer_cache()
+    filas = []
+    for k, v in sorted(abiertas.items()):
+        try:
+            e = estado_hilo(tok, v["repo"], v["numero"], cache)
+        except Exception as exc:  # noqa: BLE001
+            filas.append({"clave": k, "error": str(exc)[:60], "me_toca": None})
+            continue
+        e["titulo"] = v["titulo"]
+        filas.append(e)
+    _guardar_cache({"sello": ahora(), "hilos": filas})
+
+    me_toca = [f for f in filas if f.get("me_toca")]
+    espero = [f for f in filas if f.get("espero")]
+    sin_nada = [f for f in filas if f.get("me_toca") is None]
+    if como_json:
+        print(json.dumps({"sello": ahora(), "me_toca": me_toca, "espero": espero,
+                          "errores": sin_nada}, ensure_ascii=False, indent=2))
+        return 0
+    print(f"  miradas {len(filas)} issues abiertas · {ahora()}")
+    print(f"  esperan algo de mí : {len(me_toca)}")
+    print(f"  espero yo          : {len(espero)}")
+    if sin_nada:
+        print(f"  no se pudieron leer: {len(sin_nada)}")
+    print()
+    for f in sorted(me_toca, key=lambda x: x.get("ultima_fecha", "")):
+        print(f"    → {f['clave']:38s} [{f.get('ultima_fecha')}] {f.get('ultimo_autor','?'):18s} "
+              f"{f.get('titulo','')[:44]}")
+    return 0
+
+
+def autoprueba_avisar() -> int:
+    """El error caro aquí sería decir «me toca» cuando ya contesté: eso fabrica trabajo falso.
+
+    Se prueba con comentarios inventados, sin red, sustituyendo la función que habla con GitHub.
+    """
+    global gh
+    fallos = 0
+    real = gh
+
+    class Falso:
+        def __init__(self, cs):
+            self.cs = cs
+
+        def get(self, tok, ruta):
+            return self.cs
+
+    casos = [
+        # (comentarios, me_toca esperado, nombre)
+        ([{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"}], True, "responde otro"),
+        ([{"user": {"login": YO}, "created_at": "2026-01-01T00:00:00Z"}], False, "el último soy yo"),
+        ([{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"},
+          {"user": {"login": YO}, "created_at": "2026-01-02T00:00:00Z"}], False, "otro y luego yo"),
+        ([], False, "sin comentarios"),
+    ]
+    for cs, esperado, nombre in casos:
+        gh = Falso(cs)
+        r = estado_hilo("", "a/b", 1, {})
+        if r["me_toca"] != esperado:
+            print(f"  FALLO: «{nombre}» dio me_toca={r['me_toca']}, esperaba {esperado}")
+            fallos += 1
+    gh = real
+    print(f"  autoprueba ojo/avisar: {len(casos)} comprobaciones, {fallos} fallos")
     return 1 if fallos else 0
 
 
@@ -250,6 +362,8 @@ def main(argv: list[str]) -> int:
         return sellar(tok)
     if "--ver" in argv:
         return ver(tok, como_json="--json" in argv)
+    if "--avisar" in argv:
+        return avisar(tok, como_json="--json" in argv)
     print(__doc__)
     return 2
 
