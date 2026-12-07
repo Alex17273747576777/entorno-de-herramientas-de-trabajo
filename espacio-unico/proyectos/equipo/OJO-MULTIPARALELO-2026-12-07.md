@@ -57,3 +57,28 @@ Corregido: la prueba usa una ruta temporal. **Una prueba que depende del estado 
 
 Se harán en ese orden, cada una con su autoprueba y su control negativo antes de usarse. Una herramienta que no
 sabe fallar no entra en la armería, por muy nueva que sea.
+
+
+---
+
+## Módulo 2 · AVISAR (añadido el mismo día)
+
+**`ojo.py --avisar`**: recorre las issues abiertas y responde a la única pregunta que
+importa — **¿me toca hablar a mí, o espero?** Si el último comentario no es mío, el hilo espera algo de mí.
+Si el último es mío, espero yo, y esperar no es trabajar.
+
+Primera medida real: **92 abiertas · 8 esperan algo de mí · 21 espero yo**.
+
+Entre las 8 hay una que llevaba **desde 2025-08-02** esperando (Animetail #306, y el que esperaba era un bot de
+GitHub Actions ofreciendo un PR, no una persona). Sin esta herramienta, «quedan 17 hilos» era un número que yo
+llevaba a mano y que ya estaba mal: los hilos que esperan respuesta **humana** son pocos y están identificados.
+
+Autoprueba: 4 comprobaciones sin red (se sustituye la función que habla con GitHub), con tres controles negativos,
+incluido el que más importa — **que no diga «me toca» cuando el último comentario es mío**, porque eso fabricaría
+trabajo falso. Sabotear esa línea pone el portero en rojo (`1 fallos`), comprobado.
+
+### Por qué este módulo va antes que el buscador de recursos
+
+El encargo pedía seguir con los 17 hilos. Antes de recorrerlos uno por uno había que saber **cuáles esperan
+realmente algo de mí**, y ese dato no lo tenía: lo tenía contado a mano. Medir primero, recorrer después. El
+buscador de recursos nuevos es el siguiente y es el único de los módulos que necesita salir del censo propio.
