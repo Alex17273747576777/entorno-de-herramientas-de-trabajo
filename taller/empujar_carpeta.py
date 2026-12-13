@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""empujar_carpeta.py · sube una carpeta local a un repositorio por la API de git, con lectura de vuelta.
+
+Qué hace : crea un commit con el contenido de una carpeta local, bajo una ruta del
+           repositorio, y actualiza la rama. Después LEE DE VUELTA y compara tamaños
+           (regla B1: no se declara subido nada que no se haya leído).
+Qué no hace: no toca el original del ZIP ni imprime el token; no borra nada del remoto
+           (solo añade o reemplaza las rutas de la carpeta indicada).
+Uso: python3 empujar_carpeta.py --repo OWNER/REPO --carpeta RUTA --destino sub/dir --mensaje "..." [--autoprueba]
+"""
+import argparse
+import json
+import pathlib
+import subprocess
+import sys
+import urllib.request
+
+EXCLUIR = {"__pycache__", ".git", ".pytest_cache"}
+
+
+def token() -> str:
+    return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def api(repo: str, tok: str, metodo: str, ruta: str, datos=None):
+    url = f"https://api.github.com/repos/{repo}/{ruta}"
+    req = urllib.request.Request(url, data=json.dumps(datos).encode() if datos is not None else None,
+                                 method=metodo, headers={
+                                     "Authorization": f"Bearer {tok}",
+                                     "Accept": "application/vnd.github+json",
+                                     "User-Agent": "Marea-AntiGem",
+                                     "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.load(r)
+
+
+def ficheros(carpeta: pathlib.Path):
+    """Solo ficheros de texto legibles y no excluidos, ordenados."""
+    salida = []
+    for f in sorted(carpeta.rglob("*")):
+        if not f.is_file() or any(p in EXCLUIR for p in f.parts):
+            continue
+        if f.suffix in (".pyc", ".log"):
+            continue
+        salida.append(f)
+    return salida
+
+
+def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str) -> str:
+    tok = token()
+    rama = api(repo, tok, "GET", "git/ref/heads/main") if _rama(repo, tok) is None else _rama(repo, tok)
+    base_sha = rama["object"]["sha"]
+    base_tree = api(repo, tok, "GET", f"git/commits/{base_sha}")["tree"]["sha"]
+    entradas = []
+    for f in ficheros(carpeta):
+        texto = f.read_text(encoding="utf-8")
+        blob = api(repo, tok, "POST", "git/blobs", {"content": texto, "encoding": "utf-8"})
+        ruta = f"{destino.strip('/')}/{f.relative_to(carpeta).as_posix()}" if destino else f.relative_to(carpeta).as_posix()
+        entradas.append({"path": ruta, "mode": "100755" if f.suffix == ".sh" or f.name.endswith(".py") else "100644",
+                         "type": "blob", "sha": blob["sha"]})
+        print("  blob", ruta)
+    arbol = api(repo, tok, "POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
+    commit = api(repo, tok, "POST", "git/commits", {"message": mensaje, "tree": arbol["sha"], "parents": [base_sha]})
+    api(repo, tok, "PATCH", f"git/refs/heads/{_nombre_rama(repo, tok)}", {"sha": commit["sha"], "force": False})
+    # lectura de vuelta
+    for e in entradas:
+        remoto = api(repo, tok, "GET", f"contents/{e['path']}")
+        if remoto.get("size") != len((carpeta / pathlib.Path(e['path']).relative_to(destino.strip('/') or '.')).read_bytes()):
+            raise SystemExit(f"FALLO: {e['path']} no coincide tras subir")
+    print(f"LEÍDO DE VUELTA: {len(entradas)} ficheros OK · commit {commit['sha']}")
+    return commit["sha"]
+
+
+_CACHE = {}
+
+
+def _rama(repo, tok):
+    if "r" not in _CACHE:
+        try:
+            _CACHE["r"] = api(repo, tok, "GET", "git/ref/heads/main")
+        except Exception:  # noqa: BLE001
+            _CACHE["r"] = api(repo, tok, "GET", "git/ref/heads/master")
+    return _CACHE["r"]
+
+
+def _nombre_rama(repo, tok):
+    return _rama(repo, tok)["ref"].split("heads/")[-1]
+
+
+def autoprueba() -> int:
+    assert ficheros(pathlib.Path(__file__).resolve().parent) and all(f.suffix != ".pyc" for f in ficheros(pathlib.Path(__file__).resolve().parent))
+    assert pathlib.Path(__file__).exists()
+    print("autoprueba empujar_carpeta: 2 comprobaciones, 0 fallos")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo"); ap.add_argument("--carpeta"); ap.add_argument("--destino", default="")
+    ap.add_argument("--mensaje", default="taller: herramientas verificadas del entorno local")
+    ap.add_argument("--autoprueba", action="store_true")
+    a = ap.parse_args()
+    if a.autoprueba:
+        return autoprueba()
+    if not (a.repo and a.carpeta):
+        ap.error("faltan --repo o --carpeta")
+    empujar(a.repo, pathlib.Path(a.carpeta).resolve(), a.destino, a.mensaje)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
