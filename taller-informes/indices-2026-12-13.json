@@ -1,0 +1,26 @@
+{
+ "fecha": "2026-12-13",
+ "por_fuente": {
+  "github": {
+   "total": 14,
+   "vivos": 14,
+   "muertos": 0
+  },
+  "otro": {
+   "total": 108,
+   "vivos": 102,
+   "muertos": 3
+  },
+  "fmhy": {
+   "total": 1,
+   "vivos": 1,
+   "muertos": 0
+  },
+  "codeberg": {
+   "total": 1,
+   "vivos": 1,
+   "muertos": 0
+  }
+ },
+ "total": 124
+}
