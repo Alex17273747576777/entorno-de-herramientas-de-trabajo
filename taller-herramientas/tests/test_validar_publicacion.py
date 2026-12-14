@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Pruebas de validar_publicacion: el validador debe aprobar la pieza buena y cazar la mala.
+
+Control negativo incluido: una pieza con la firma cambiada, una expresión prohibida y una
+promesa de vigilancia debe devolver fallos (C5, C9, C10...). Si el validador no muerde,
+estas pruebas fallan.
+"""
+import pathlib
+import sys
+import unittest
+
+RAIZ = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+
+from herramientas.validar_publicacion import validar  # noqa: E402
+
+
+def pieza(extra: str = "", firma=True, url="https://ejemplo.org/app") -> str:
+    faq = "\n".join(f"**¿Pregunta {i}?** Respuesta honesta {i}." for i in range(1, 7))
+    firm = "La Bandita informa a partir de fuentes fechadas." if firma else "Gracias por leer."
+    return f"""Publicación 07 — Prueba del molde
+
+La Bandita · 13 de diciembre de 2026
+
+🗺️ Mapa de esta guía
+
+├── ⚡ En una página
+├── 🏪 Tiendas
+├── 📊 Datos
+├── ❓ Preguntas frecuentes
+└── 🔗 Enlaces
+
+# ⚡ En una página
+
+Esta pieza prueba el molde. Define, da alcance y delimita lo que no cubre.
+
+# 🏪 Tiendas
+
+**App** ★12 · {url} · v1.2 (2026-12-01) · GPL-3.0 · "una descripción citada".
+
+{extra}
+
+# ❓ Preguntas frecuentes
+
+{faq}
+
+# 🔗 Enlaces
+
+- {url}
+
+—¿Y cuál vale?
+—El que amaneció con release nueva.
+
+{firm}
+
+Remate propio: la prueba de hoy vale más que la promesa de mañana.
+"""
+
+
+class Molde(unittest.TestCase):
+    def test_la_pieza_buena_pasa(self):
+        self.assertEqual(validar(pieza()), [], "la pieza buena no debe tener fallos")
+
+    def test_la_firma_cambiada_se_caza(self):
+        fallos = validar(pieza(firma=False))
+        self.assertTrue(any(f.startswith("C5") for f in fallos), fallos)
+
+    def test_la_expresion_prohibida_se_caza(self):
+        fallos = validar(pieza(extra="Es la mejor app del mundo."))
+        self.assertTrue(any(f.startswith("C9") for f in fallos), fallos)
+
+    def test_la_promesa_de_vigilancia_se_caza(self):
+        fallos = validar(pieza(extra="Te avisaré cuando salga la próxima versión."))
+        self.assertTrue(any(f.startswith("C10") for f in fallos), fallos)
+
+    def test_el_enlace_fuera_de_lista_se_caza(self):
+        fallos = validar(pieza(extra="Mira también https://otro-sitio.org/x"))
+        self.assertTrue(any(f.startswith("C11") for f in fallos), fallos)
+
+    def test_el_numero_de_un_digito_se_caza(self):
+        fallos = validar(pieza().replace("Publicación 07", "Publicación 7"))
+        self.assertTrue(any(f.startswith("C1") for f in fallos), fallos)
+
+    def test_el_tope_de_facebook_se_caza(self):
+        grande = pieza() + ("relleno " * 6000)
+        self.assertTrue(any(f.startswith("C12") for f in validar(grande, "facebook")))
+        self.assertFalse(any(f.startswith("C12") for f in validar(grande, "whatsapp")),
+                         "no debe pasarse del tope de WhatsApp con ese tamaño")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
