@@ -8,8 +8,10 @@
 """
 import glob
 import json
+import os
 import pathlib
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -28,18 +30,24 @@ def api(url):
 
 
 def http(url):
-    for metodo in ("HEAD", "GET"):
-        try:
-            req = urllib.request.Request(url, method=metodo, headers={"User-Agent": "Mozilla/5.0 Marea"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                return r.status
-        except urllib.error.HTTPError as e:
-            if metodo == "HEAD" and e.code >= 400:
-                continue  # algunos servidores no contestan HEAD: se reintenta con GET
-            return e.code
-        except Exception as e:  # noqa: BLE001
-            return f"error {type(e).__name__}"
-    return "error"
+    """Código HTTP, con dos intentos. Un 403/429/451 no es «muerto»: es «no me dejó mirar»."""
+    ultimo = "error"
+    for _ in range(2):
+        for metodo in ("HEAD", "GET"):
+            try:
+                req = urllib.request.Request(url, method=metodo, headers={"User-Agent": "Mozilla/5.0 Marea"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    return r.status
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429, 451):
+                    return f"sin-medir {e.code}"
+                if metodo == "HEAD" and e.code >= 400:
+                    continue  # algunos servidores no contestan HEAD: se reintenta con GET
+                return e.code
+            except Exception as e:  # noqa: BLE001
+                ultimo = f"error {type(e).__name__}"
+        time.sleep(1)
+    return ultimo
 
 
 def main():
@@ -87,11 +95,15 @@ def main():
     salida = pathlib.Path(__file__).resolve().parents[1] / "_informes" / "enlaces-2026-12-13.json"
     salida.write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding="utf-8")
     todos = {**informe["repos"], **informe["urls"]}
-    malos = [k for k, v in todos.items() if v not in ("vivo", 200, 301, 302)]
+    malos = [k for k, v in todos.items()
+             if not (v in ("vivo", 200, 301, 302) or str(v).startswith("sin-medir"))]
+    sin_medir = [(k, v) for k, v in todos.items() if str(v).startswith("sin-medir")]
     print(f"INFORME en {salida}")
-    print(f"muertos o dudosos: {len(malos)}")
+    print(f"muertos o dudosos: {len(malos)} · sin medir (403/429/451): {len(sin_medir)}")
     for m in malos[:40]:
         print("  ✗", m, "→", todos[m])
+    for m, v in sin_medir[:10]:
+        print("  ~", m, "→", v, "(no se pudo mirar, no es que no exista)")
 
 
 if __name__ == "__main__":

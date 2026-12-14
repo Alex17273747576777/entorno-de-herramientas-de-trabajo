@@ -23,6 +23,7 @@ Comprobaciones (cada una se mide, no se supone):
 import pathlib
 import re
 import sys
+import json
 
 FIRMA = "La Bandita informa a partir de fuentes fechadas."
 PROHIBIDAS = re.compile(
@@ -54,9 +55,21 @@ def validar(texto: str, plataforma: str = "whatsapp", minimo: int | None = None)
     if not mapa:
         fallos.append("C2: falta el mapa de la guía (🗺️)")
     else:
-        secciones = len(re.findall(r"[├└]──", mapa.group(1)))
-        if not 5 <= secciones <= 12:
-            fallos.append(f"C2: el mapa tiene {secciones} secciones (se exigen 5 a 12)")
+        secciones = re.findall(r"[├└]──\s*(.+)", mapa.group(1))
+        if not 5 <= len(secciones) <= 12:
+            fallos.append(f"C2: el mapa tiene {len(secciones)} secciones (se exigen 5 a 12)")
+        # C2b: el mapa no promete secciones que no existen (desobediencia silenciosa)
+        solo_titulos = " ".join(re.findall(r"^#{1,6}\s*(.+)$", texto, re.MULTILINE)).lower()
+        titulos = re.sub(r"[^\wáéíóúñü ]", " ", solo_titulos)
+        for s in secciones:
+            limpio = re.sub(r"[^\wáéíóúñü ]", " ", s.lower()).strip()
+            palabras = [p for p in limpio.split() if len(p) > 2]
+            # normalización de plurales: «licencias» casa con «licencia» (mismo lema)
+            def base(p):
+                return p[:-1] if len(p) > 4 and p.endswith("s") else p
+            if palabras and not all(base(p) in titulos for p in palabras):
+                fallos.append(f"C2b: el mapa promete «{s.strip()}» y no hay sección con ese título")
+                break
 
     # C3 en una página
     if "En una página" not in texto and "⚡ En una página" not in texto:
@@ -140,12 +153,21 @@ def validar(texto: str, plataforma: str = "whatsapp", minimo: int | None = None)
     if m:
         fallos.append(f"C13: meta-comentario del proceso «{m.group(0)}»")
 
+    # C15 notas al pie: las notas de cierre (del corte, corrección, verificación, pendiente,
+    # mudanza) llevan fecha; las notas sueltas del cuerpo no son notas al pie.
+    for nota in re.findall(r"^\*\*Nota (?:del corte|de corrección|de verificación|de mudanza|pendiente)[^\n]*", texto, re.MULTILINE):
+        if not re.search(r"\d{1,2}[- ]\w{3}|\d{4}-\d{2}-\d{2}|de \w+ de \d{4}", nota):
+            fallos.append(f"C15: nota al pie sin fecha: «{nota[:60]}…»")
+            break
+
     return fallos
 
 
 def main(argv: list[str]) -> int:
+    as_json = "--json" in argv
+    argv = [a for a in argv if a != "--json"]
     if not argv:
-        print("uso: validar_publicacion.py <pieza.md> [whatsapp|facebook]")
+        print("uso: validar_publicacion.py <pieza.md> [whatsapp|facebook] [--json]")
         return 2
     ruta = pathlib.Path(argv[0])
     if not ruta.exists():
@@ -154,6 +176,11 @@ def main(argv: list[str]) -> int:
     plataforma = argv[1] if len(argv) > 1 else "whatsapp"
     texto = ruta.read_text(encoding="utf-8")
     fallos = validar(texto, plataforma, minimo=40000)
+    if as_json:
+        print(json.dumps({"pieza": ruta.name, "caracteres": len(texto), "plataforma": plataforma,
+                          "estado": "VERDE" if not fallos else "ROJO", "fallos": fallos},
+                         ensure_ascii=False, indent=1))
+        return 0 if not fallos else 1
     print(f"{ruta.name}: {len(texto)} caracteres · plataforma {plataforma}")
     if not fallos:
         print("VERDE: todas las comprobaciones del molde pasan")

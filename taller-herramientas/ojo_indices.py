@@ -13,6 +13,7 @@ Reanudable: si se corta, al relanzarlo continúa desde el último enlace guardad
 """
 import datetime
 import json
+import os
 import pathlib
 import re
 import time
@@ -23,8 +24,8 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 WIKI = RAIZ / "edit" / "docs" / "misc.md"
 ESTADO = RAIZ / "_informes" / "ojo-indices.jsonl"
 INFORME = RAIZ / "_informes" / f"indices-{datetime.date.today().isoformat()}.json"
-PROFUNDIDAD = 2
-TOPE = 1500
+PROFUNDIDAD = int(os.environ.get("OJO_PROFUNDIDAD", "2"))
+TOPE = int(os.environ.get("OJO_TOPE", "1500"))
 CABECERAS = {"User-Agent": "Mozilla/5.0 (Marea; buscador de indices)"}
 
 
@@ -85,7 +86,7 @@ def main():
             vistos.add(url)
             codigo, tipo, cuerpo = medir(url)
             registro = {"url": url, "prof": prof, "fuente": fuente(url),
-                        "codigo": codigo, "tipo": tipo, "hora": datetime.datetime.utcnow().isoformat() + "Z"}
+                        "codigo": codigo, "tipo": tipo, "hora": datetime.datetime.now(datetime.UTC).isoformat()}
             salida.write(json.dumps(registro, ensure_ascii=False) + "\n")
             salida.flush()
             print(("OK " if codigo == 200 else f"[{codigo}] "), url[:100], flush=True)

@@ -1,76 +1,104 @@
 #!/usr/bin/env python3
-"""Empuja la unidad sellada a GitHub por la API de datos de git (sin git, sin imprimir el token).
+"""empujar_por_api.py · sube ficheros concretos a cualquier repositorio por la API de git.
 
-Se usa porque el push por git/https falló por autenticación del token fino, y la credencial de
-`gh` sí tiene permiso de push sobre el repositorio (comprobado con .permissions).
-
-Regla B1 de la casa: después de empujar, se LEE DE VUELTA y se compara; el script falla si no
-coincide.
+Qué hace : crea UN commit con los ficheros indicados (conservando el árbol remoto) y
+           actualiza la rama. Después LEE DE VUELTA y compara tamaños (regla B1).
+           Reintenta una vez si la rama cambió mientras se preparaba el commit (422),
+           sin forzar nunca el ref.
+Qué no hace: no borra nada del remoto, no imprime el token, no toca ficheros que no
+           se le indican.
+Uso:
+  empujar_por_api.py --repo OWNER/REPO --raiz CLON --mensaje "..." RUTA1 [RUTA2 ...]
+  (las rutas son relativas a --raiz y se suben a la misma ruta del repositorio)
 """
+import argparse
 import json
 import pathlib
 import subprocess
+import sys
+import urllib.error
 import urllib.request
 
-REPO = "Alex17273747576777/la-bandita-archivo"
-RAMA = "main"
-RAIZ = pathlib.Path(__file__).resolve().parents[1] / "la-bandita-archivo"
-FICHEROS = [
-    "CORAZON-LA-BANDITA.md",
-    "docs/ACTA-2026-12-12-G7-y-conteo.md",
-    "REGLAS/INDICE-DE-REGLAS.md",
-    "tools/vara.py",
-    "tests/test_vara_g7.py",
-    "tools/contar_herramientas.py",
-    "tests/test_contar_herramientas.py",
-    "attestations/lote-2026-12-12.json",
-    "attestations/lote-2026-12-12.tsv",
-]
-MENSAJE = ("Reglas: G7 distingue citas fechadas; la cifra de herramientas sale de un archivo "
-           "(acta 2026-12-12 + sello lote-2026-12-12)")
 
-TOKEN = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+def token() -> str:
+    return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def api(metodo, ruta, datos=None):
-    url = f"https://api.github.com/repos/{REPO}/{ruta}"
-    cuerpo = json.dumps(datos).encode() if datos is not None else None
-    req = urllib.request.Request(url, data=cuerpo, method=metodo, headers={
-        "Authorization": f"Bearer {TOKEN}",
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "Marea-AntiGem",
-        "Content-Type": "application/json",
-    })
+def api(repo, tok, metodo, ruta, datos=None):
+    url = f"https://api.github.com/repos/{repo}/{ruta}"
+    req = urllib.request.Request(url, data=json.dumps(datos).encode() if datos is not None else None,
+                                 method=metodo, headers={
+                                     "Authorization": f"Bearer {tok}",
+                                     "Accept": "application/vnd.github+json",
+                                     "User-Agent": "Marea-AntiGem",
+                                     "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.load(r)
 
 
-def main():
-    base_sha = api("GET", f"git/ref/heads/{RAMA}")["object"]["sha"]
-    base_tree = api("GET", f"git/commits/{base_sha}")["tree"]["sha"]
-    print("base:", base_sha[:10], "· árbol:", base_tree[:10])
-    entradas = []
-    for f in FICHEROS:
-        texto = (RAIZ / f).read_text(encoding="utf-8")
-        blob = api("POST", "git/blobs", {"content": texto, "encoding": "utf-8"})
-        entradas.append({"path": f, "mode": "100644", "type": "blob", "sha": blob["sha"]})
-        print("  blob", f, blob["sha"][:10])
-    arbol = api("POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
-    commit = api("POST", "git/commits", {"message": MENSAJE, "tree": arbol["sha"], "parents": [base_sha]})
-    api("PATCH", f"git/refs/heads/{RAMA}", {"sha": commit["sha"], "force": False})
-    print("COMMIT:", commit["sha"])
+def empujar(repo: str, raiz: pathlib.Path, ficheros: list[str], mensaje: str, rama: str | None = None) -> str:
+    tok = token()
 
-    # B1: leer de vuelta y comparar
-    leido = api("GET", f"git/commits/{commit['sha']}")
-    if leido["sha"] != commit["sha"]:
-        raise SystemExit("FALLO: el commit leído no coincide")
-    for f in FICHEROS:
-        remoto = api("GET", f"contents/{f}?ref={RAMA}")
-        local = (RAIZ / f).read_bytes()
+    def una_vez():
+        ref = api(repo, tok, "GET", f"git/ref/heads/{rama}") if rama else _rama(repo, tok)
+        base = ref["object"]["sha"]
+        base_tree = api(repo, tok, "GET", f"git/commits/{base}")["tree"]["sha"]
+        entradas = []
+        for f in ficheros:
+            local = raiz / f
+            if not local.is_file():
+                raise SystemExit(f"no existe: {local}")
+            texto = local.read_text(encoding="utf-8")
+            blob = api(repo, tok, "POST", "git/blobs", {"content": texto, "encoding": "utf-8"})
+            entradas.append({"path": f, "mode": "100755" if f.endswith((".sh", ".py")) else "100644",
+                             "type": "blob", "sha": blob["sha"]})
+            print("  blob", f)
+        arbol = api(repo, tok, "POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
+        commit = api(repo, tok, "POST", "git/commits", {"message": mensaje, "tree": arbol["sha"], "parents": [base]})
+        api(repo, tok, "PATCH", f"git/refs/heads/{ref['ref'].split('heads/')[-1]}", {"sha": commit["sha"], "force": False})
+        return commit["sha"]
+
+    try:
+        sha = una_vez()
+    except urllib.error.HTTPError as ex:
+        if ex.code != 422:
+            raise
+        print("  aviso: 422 (la rama cambió); se reintenta una vez, sin forzar")
+        sha = una_vez()
+
+    # lectura de vuelta (B1)
+    for f in ficheros:
+        remoto = api(repo, tok, "GET", f"contents/{f}")
+        local = (raiz / f).read_bytes()
         if remoto.get("size") != len(local):
             raise SystemExit(f"FALLO: {f} remoto {remoto.get('size')} B != local {len(local)} B")
-    print(f"LEÍDO DE VUELTA: {len(FICHEROS)} ficheros con tamaño coincidente · OK")
+    print(f"LEÍDO DE VUELTA: {len(ficheros)} ficheros OK · commit {sha}")
+    return sha
+
+
+_CACHE: dict = {}
+
+
+def _rama(repo, tok):
+    if "r" not in _CACHE:
+        try:
+            _CACHE["r"] = api(repo, tok, "GET", "git/ref/heads/main")
+        except Exception:  # noqa: BLE001
+            _CACHE["r"] = api(repo, tok, "GET", "git/ref/heads/master")
+    return _CACHE["r"]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--raiz", required=True)
+    ap.add_argument("--rama", default=None)
+    ap.add_argument("--mensaje", default="taller: actualización verificada")
+    ap.add_argument("ficheros", nargs="+")
+    a = ap.parse_args()
+    empujar(a.repo, pathlib.Path(a.raiz).resolve(), a.ficheros, a.mensaje, a.rama)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -13,6 +13,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 EXCLUIR = {"__pycache__", ".git", ".pytest_cache"}
@@ -47,6 +48,19 @@ def ficheros(carpeta: pathlib.Path):
 
 
 def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str) -> str:
+    """Una subida con reintento: un 422 (rama movida mientras se construía el commit) se reintenta
+    una vez leyendo la rama de nuevo; nunca se fuerza el ref (force=False siempre)."""
+    try:
+        return _empujar_una_vez(repo, carpeta, destino, mensaje)
+    except urllib.error.HTTPError as ex:
+        if ex.code != 422:
+            raise
+        print("  aviso: 422 (la rama cambió mientras se preparaba); se reintenta una vez, sin forzar")
+        _CACHE.clear()
+        return _empujar_una_vez(repo, carpeta, destino, mensaje)
+
+
+def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str) -> str:
     tok = token()
     rama = api(repo, tok, "GET", "git/ref/heads/main") if _rama(repo, tok) is None else _rama(repo, tok)
     base_sha = rama["object"]["sha"]

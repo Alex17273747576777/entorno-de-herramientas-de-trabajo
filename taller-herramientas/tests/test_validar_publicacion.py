@@ -39,6 +39,10 @@ Esta pieza prueba el molde. Define, da alcance y delimita lo que no cubre.
 
 **App** ★12 · {url} · v1.2 (2026-12-01) · GPL-3.0 · "una descripción citada".
 
+# 📊 Datos
+
+Datos medidos para la prueba.
+
 {extra}
 
 # ❓ Preguntas frecuentes
@@ -87,6 +91,21 @@ class Molde(unittest.TestCase):
         self.assertTrue(any(f.startswith("C12") for f in validar(grande, "facebook")))
         self.assertFalse(any(f.startswith("C12") for f in validar(grande, "whatsapp")),
                          "no debe pasarse del tope de WhatsApp con ese tamaño")
+
+    def test_el_mapa_que_promete_lo_que_no_hay_se_caza(self):
+        # nueva comprobación C2b: el mapa no puede prometer secciones inexistentes
+        rota = pieza().replace("├── 📊 Datos", "├── 🧪 Sección fantasma")
+        fallos = validar(rota)
+        self.assertTrue(any(f.startswith("C2b") for f in fallos), fallos)
+
+    def test_la_nota_al_pie_sin_fecha_se_caza(self):
+        # nueva comprobación C15: una nota sin fecha no existe
+        fallos = validar(pieza() + "\n**Nota pendiente:** algo sin fecha.\n")
+        self.assertTrue(any(f.startswith("C15") for f in fallos), fallos)
+
+    def test_la_nota_al_pie_con_fecha_pasa(self):
+        fallos = validar(pieza() + "\n**Nota del corte (14-dic):** algo con fecha.\n")
+        self.assertFalse(any(f.startswith("C15") for f in fallos), fallos)
 
 
 if __name__ == "__main__":

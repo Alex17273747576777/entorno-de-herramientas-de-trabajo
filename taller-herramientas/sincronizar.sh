@@ -24,7 +24,15 @@ log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG" >&2; }
 fallar() { log "FALLO: $*"; exit 1; }
 
 # --- argumentos ---
-A="${1:?uso: sincronizar.sh <repo | dueno/repo> [--verificar]}"
+if [ "${1:-}" = "todos" ]; then
+  # Sincroniza cada repo ya presente en el taller, leyendo repos.txt.
+  shift || true
+  while read -r r; do
+    [ -d "$RAIZ/$r" ] && bash "$0" "$r" "$@" || true
+  done < "$RAIZ/repos.txt"
+  exit 0
+fi
+A="${1:?uso: sincronizar.sh <repo | dueno/repo | todos> [--verificar]}"
 MODO="${2:-}"
 if [ "$MODO" = "--verificar" ] || [ "$MODO" = "" ]; then :; else fallar "opción desconocida: $MODO"; fi
 case "$A" in

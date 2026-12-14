@@ -14,6 +14,7 @@ Comprobaciones (cada una se mide, no se supone):
   6. No hay residuos: ni *.tgz/*.zip sueltos ni candados huérfanos en el taller.
   7. Los ficheros de credenciales no son legibles por otros (permisos 600/700).
 """
+import json
 import os
 import pathlib
 import shutil
@@ -81,6 +82,24 @@ for p in (HOME / ".config").rglob("tokens*"):
     if p.is_file() and (p.stat().st_mode & 0o077):
         privadas.append(str(p))
 ok("credenciales 600/700", not privadas, ", ".join(privadas[:2]))
+
+# 8 · publicaciones: ninguna con fallos del molde (el mínimo de longitud puede estar pendiente)
+guia = pathlib.Path(os.environ.get("GUIA_DIR", str(HOME / "projects" / "guia-bandita" / "publicaciones")))
+validador = pathlib.Path(__file__).resolve().parent / "validar_publicacion.py"
+if guia.is_dir() and validador.exists():
+    malas = []
+    for f in sorted(guia.glob("*.md")):
+        r = subprocess.run([sys.executable, str(validador), str(f), "--json"],
+                           capture_output=True, text=True, timeout=60)
+        try:
+            datos = json.loads(r.stdout)
+        except Exception:  # noqa: BLE001
+            malas.append(f"{f.name}: sin salida JSON")
+            continue
+        otros = [x for x in datos.get("fallos", []) if not x.startswith("C14")]
+        if otros:
+            malas.append(f"{f.name}: {otros[0]}")
+    ok("publicaciones sin fallos del molde", not malas, "; ".join(malas[:2]))
 
 print(f"\nVEREDICTO: {'LISTO' if not fallos else f'{len(fallos)} fallo(s)'} · taller {TALLER}")
 sys.exit(0 if not fallos else 1)
