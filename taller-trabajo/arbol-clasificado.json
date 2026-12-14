@@ -1,0 +1,628 @@
+{
+ "actuales": [
+  {
+   "url": "https://github.com/sindresorhus/awesome",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/topics/awesome",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/topics/awesome-list",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/jnv/lists",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/ai#wiki_.25BA_ai_indexes",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/adblock-vpn-privacy#wiki_.25B7_privacy_guides_.2F_indexes",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://rentry.org/pgames",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/dZWwhUy",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://rentry.co/danxyz7",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://privateers.wiki/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/jz8dUnnD6Q",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://wotaku.wiki/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/vShRGx8ZBC",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://everythingmoe.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/everythingmoe/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/GuueaDgKdS",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://theindex.moe",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://thewiki.moe/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://awesomelists.calvinjeng.io/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://ctt.cx/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/CTT",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://reddit.com/r/InternetIsBeautiful",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://fmhy.net/posts/search",
+   "fuente": "fmhy",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.trackawesomelist.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.forumdirectory.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://theindex.fyi/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://ooh.directory/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://indieblog.page/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://kagi.com/smallweb/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://start.me/pages",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://hypestat.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://openpagerank.keywordseverywhere.com/top-10-million-domains",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.cutestat.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://nosignups.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/BraveOPotato/FckSignups",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://saasdiscovery.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://justindex.cc/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://projectjust.xyz/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/ProjectJust",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.gg/P3yqksmGun",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.ibiblio.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://ripped.guide/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://discord.com/invite/6qVr2aR",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://unapothecary.neocities.org/websites",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://mw.rat.bz/index.html",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://onemillionscreenshots.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://archive-it.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://singleservingsites.cool/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://gourav.io/clone-wars",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/GorvGoyl/Clone-Wars",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://opensustain.tech/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://deletedcity.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://geocities.restorativland.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.nationalarchives.gov.uk/webarchive/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://x.com/UKNatArchives",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://meta.miraheze.org/wiki/Gazetteer_of_wikis",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://wikistats.wmcloud.org/display.php?t=mh",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://meta.miraheze.org/wiki/Special:WikiDiscover",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/fmhy/FMHYedit/issues/1386#issuecomment-1906854653",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/rarelygoeshere/OldSchoolSitesCatalogue",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.404pagefound.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://href.cool/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://rentry.org/aksry2vc",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://websitesfromhell.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://techgaun.github.io/active-forks/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/musically-ut/lovely-forks",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://ossinsight.io/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://sr.ht/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/felipefialho/awesome-made-by-brazilians",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.libhunt.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://bestofjs.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://git.news/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://evanli.github.io/Github-Ranking/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/EvanLi/Github-Ranking",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://codeberg.org/jonatasbaldin/delightful-libre-hosters",
+   "fuente": "codeberg",
+   "codigo": 200
+  },
+  {
+   "url": "https://disroot.org/en/services",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://hoffnungfuerdiezukunft.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://evilasswebsite.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://help.riseup.net/en/security/resources/radical-servers",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://canine.tools/services",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://4d2.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://bloat.cat/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://tchncs.de/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://nolog.cz/en/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.systemli.org/en/service/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://woodpeckersnest.space/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://wiki.bsd.cafe/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://nerdvpn.de/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://gravitywell.xyz/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://privacyredirect.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://nadeko.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://meowing.de/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://adminforge.de/#services",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://vijaysvibes.uk/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://vijaysvibes.uk/iframe-version.html",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://chanceapp.io/?c=CHANCE-FMHY-DOOR",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.boredbutton.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://satyrs.eu/linkroll",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://theuselessweb.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://theuselessweb.site/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://jumpstick.app/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.trilzo.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.viralwalk.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://theforest.link/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.portalpioneer.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://random-website.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://wilderness.land/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://cloudhiker.net/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://openweird.com/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/WeirdWebsites/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.webrelics.org/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.wiby.me/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://hypertext.tv/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/evadecker/hypertext.tv",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://www.reddit.com/r/forgottenwebsites/",
+   "fuente": "otro",
+   "codigo": 200
+  }
+ ],
+ "anteriores": [
+  {
+   "url": "https://cs.rin.ru/forum/viewtopic.php?f=10&t=95461",
+   "fuente": "otro",
+   "codigo": 401
+  },
+  {
+   "url": "https://discord.gg/Snackbox",
+   "fuente": "otro",
+   "codigo": "error"
+  },
+  {
+   "url": "https://xranks.com/",
+   "fuente": "otro",
+   "codigo": 429
+  },
+  {
+   "url": "https://www.statscrop.com/websites/top-sites/",
+   "fuente": "otro",
+   "codigo": "error"
+  },
+  {
+   "url": "https://store.app/",
+   "fuente": "otro",
+   "codigo": "error"
+  },
+  {
+   "url": "https://www.electronjs.org/apps",
+   "fuente": "otro",
+   "codigo": 404
+  }
+ ],
+ "beta-potencial": [
+  {
+   "url": "https://wispydocs.pages.dev/",
+   "fuente": "otro",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/omeg4-dev/fmhy-android",
+   "fuente": "github",
+   "codigo": 200
+  },
+  {
+   "url": "https://github.com/unicodeveloper/awesome-opensource-apps",
+   "fuente": "github",
+   "codigo": 200
+  }
+ ]
+}

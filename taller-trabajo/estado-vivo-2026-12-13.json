@@ -1,0 +1,67 @@
+[
+ {
+  "repo": "ruta-programacion-sistemas",
+  "rama": "main",
+  "cabeza": "55fe2656521eac2cac75d6c52ef56b2fbfdaa5a8  2026-12-13T14:11:02Z  laboratorios: conftest.py para que los paquetes se importen desde cualquier invocación (13 pruebas en verde)"
+ },
+ {
+  "repo": "normas-de-diseno",
+  "rama": "main",
+  "cabeza": "804453699f3959655ee91f328f05788a0265c48e  2026-12-13T14:01:44Z  reglas: 13-24 nacidas de la auditoría del 12-dic-2026"
+ },
+ {
+  "repo": "la-bandita-archivo",
+  "rama": "main",
+  "cabeza": "c008c88d4d13fd34781ca6c8f824e0ebbee45298  2026-12-12T23:08:57Z  Reglas: G7 distingue citas fechadas; la cifra de herramientas sale de un archivo (acta 2026-12-12 + sello lote-2026-12-12)"
+ },
+ {
+  "repo": "ShinKu",
+  "rama": "main",
+  "cabeza": "6067eaa3cd72e618b60441bcf7b399086e477a50  2026-12-09T03:30:31Z  Release ShinKu 2.8.8"
+ },
+ {
+  "repo": "entorno-de-herramientas-de-trabajo",
+  "rama": "main",
+  "cabeza": "060a9294790058b058516a441bcbee16c110bb3e  2026-12-08T01:14:00Z  ojo multi paralelo: modulo 3 CORREO (correo.py) + inventario de conectores"
+ },
+ {
+  "repo": "Kototoro",
+  "rama": "devel",
+  "cabeza": "656f3ecd97a2454076fccc7d2f954049f1398175  2026-12-06T03:59:56Z  ci: workflow filtrado con cache de Gradle para verificar en minutos, no en 90 (#24)"
+ },
+ {
+  "repo": "kisara",
+  "rama": "main",
+  "cabeza": "58c62641b13c3634f5858c978cc32de731eb280d  2026-12-06T03:13:43Z  fix(player): los ficheros del editor MPV llegan al reproductor, y el CI corre en PRs (#5)"
+ },
+ {
+  "repo": "AniZen",
+  "rama": "master",
+  "cabeza": "62cbfd94d27785c22e1854555087c93c7061a701  2026-12-02T04:14:18Z  chore: bump version to 0.6.2"
+ },
+ {
+  "repo": "orion-catalogo-audit",
+  "rama": "main",
+  "cabeza": "a8f78abd6f2f6802cb287f3afc5871a2413d11cb  2026-11-30T02:30:11Z  informe: estado verificado de los 17 envíos y del PR al 30-nov (0 etiquetas, 0 comentarios, 17 abiertos)"
+ },
+ {
+  "repo": "Orion-Data",
+  "rama": "main",
+  "cabeza": "73381039e6f4a334c089d6878accfc5fcf85330d  2026-11-29T19:21:28Z  Update config.json"
+ },
+ {
+  "repo": "anime-extensoes",
+  "rama": "repo",
+  "cabeza": "803b7394f859be20f8392a75d4928a3b279373d6  2026-11-21T06:58:22Z  Add AnimesFHD (pt-BR) extension (#22)"
+ },
+ {
+  "repo": "manga-extensoes",
+  "rama": "repo",
+  "cabeza": "6a0dcd1418a4e7812ad23fcee96055aeca9ca0d3  2026-11-21T09:01:42Z  Update extensions repo"
+ },
+ {
+  "repo": "edit",
+  "rama": "main",
+  "cabeza": "ce8fe1ba2b2ffbb159be89459bcb84e5e5f57feb  2026-11-20T12:40:25Z  docs: describe upstream reference fork and update procedure"
+ }
+]

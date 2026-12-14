@@ -1,0 +1,88 @@
+
+=== #129 feat(community): federate comments across connectors instead of AniList only
+    etiquetas=[] · comentarios=0 · abierto=2026-12-08 · actualizado=2026-12-08
+    pide: ## Summary AniZen has ten tracker integrations (`anilist`, `bangumi`, `jellyfin`, `kitsu`, `local`, `myanimelist`, `shikimori`, `simkl`, `tmdb`, `trakt`) and a community surface that only knows how to talk to one of them. Everything else — the seven others tha
+
+=== #128 "Hide entries already in library" is read once at construction and applies to one surface only
+    etiquetas=[] · comentarios=0 · abierto=2026-12-08 · actualizado=2026-12-08
+    pide: ## Summary `SourcePreferences.hideInAnimeLibraryItems()` — the setting labelled *Hide entries already in library* — is read **once**, when `BrowseSourceScreenModel` is constructed, into a `private val`: ```kotlin // app/…/browse/source/browse/BrowseSourceScree
+
+=== #125 `ExtensionLoader` derives `libVersion` from `versionName` with `substringBeforeLast('.')` and stores the guess as a declared value
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: ### What and where `app/src/main/java/eu/kanade/tachiyomi/extension/util/ExtensionLoader.kt:296-308` ```kotlin val libVersion = (appInfo.metaData?.get(EXTENSION_LIB_VERSION_KEY) as? Double) ?: versionName.substringBeforeLast('.').toDoubleOrNull() ``` When the 
+
+=== #124 `libVersion` cannot be unknown: an inferred value is compared as if it were declared (Extension.kt:41-45)
+    etiquetas=[] · comentarios=0 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: ### What and where `app/src/main/java/eu/kanade/tachiyomi/extension/model/Extension.kt:41-45` ```kotlin fun findUpdate(listings: List<Available>): Available? = listings .filter { it.pkgName == pkgName } .filter { it.versionCode > versionCode || (installedLibVe
+
+=== #123 bug(extensions): two repositories signing the same package differently produce two rows in the browse list
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-12
+    pide: ## What happens With two anime repositories carrying the same package, the extensions screen shows that extension **twice**, and there is no way to tell which one you are installing. ## The cause, in the current tree The deduplication exists, but its key is `(
+
+=== #122 bug(extensions): updateAllExtensions launches one job per update with no concurrency limit
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-12
+    pide: **A correction to my own draft, first.** I had this written up as "the update runs on the main thread". That is false, and I would rather delete my own sentence than have you check it and find it wrong: `ExtensionInstaller.kt:47` is `private val scope = Corout
+
+=== #121 bug(browse): "Hide entries already in library" is a global setting enforced in exactly one screen
+    etiquetas=[] · comentarios=0 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: ## First, a correction that shrinks this issue I had this written as "Hide in library only works in the catalogue: it is applied in one file". I checked it against the current `preview` tree and it is **partly wrong**, so here is the corrected version. The pre
+
+=== #120 Two `:domain` tests fail the first time they are actually run (expectSuccess on a 404 fixture)
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: Sale de aplicar el parche de #4 y conseguir que `:domain` **compile y ejecute por primera vez**. Con eso a la vista, aparecen dos fallos que llevaban escondidos ahí. ## Los dos, con su aserción ``` $ ./gradlew :domain:testDebugUnitTest (con el parche de #4 apl
+
+=== #118 baseline-prof.txt is 37.789 lines and none of them belong to this app
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: El `baseline-prof.txt` que viaja dentro del APK es el de Mihon/Tachiyomi **sin adaptar**. No es documentación: con AGP 8.x y el fichero en `app/src/main/`, se empaqueta y decide qué se compila por adelantado. Si apunta a clases que no existen, no acelera nada 
+
+=== #117 CI runs no test at all: the workflows exist and build, but none of them launches a unit test
+    etiquetas=[] · comentarios=1 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: Ninguno de los seis workflows de `.github/workflows/` ejecuta una sola prueba. `master` está en `62cbfd9` y el repositorio tiene **0 runs** en Actions, así que lo de abajo no es una sospecha de lectura: es el primer diagnóstico de este fork. ## Reproducción ``
+
+=== #116 Extensions keep reporting an update right after being updated: isUpdateFor() also fires on libVersion, and a signature mismatch turns the extension obsolete
+    etiquetas=[] · comentarios=5 · abierto=2026-12-06 · actualizado=2026-12-06
+    pide: # Informe · la actualización de extensiones se declara pendiente justo después de actualizarla **Desde:** un colaborador externo · **Medido:** 2026-12-06 sobre `62cbfd9`, clonado y leído en local **Nota de método:** este informe nace de un síntoma que se repit
+
+=== #113 bug(core): InMemoryPreferenceStore never persists a set(), so tests using it pass on the default value (and getStringSet throws TODO)
+    etiquetas=[] · comentarios=1 · abierto=2026-11-29 · actualizado=2026-12-08
+    pide: `InMemoryPreferenceStore.getStringSet` throws `TODO("Not yet implemented")`, and behind that `TODO` there is something worse than the `TODO`: a value `set()` is **never read back** through the store. This object exists for tests and previews, and in its curren
+
+=== #111 bug(extensions): the same extension is listed once per repository when two repos carry the same package
+    etiquetas=['bug'] · comentarios=1 · abierto=2026-11-28 · actualizado=2026-12-12
+    pide: ## What happens With **two anime repositories added whose lists carry the same package**, the available-extensions tab shows the same extension **twice**. This is not hypothetical: anyone who has both the Project Nox Anime repo and the Aniyomi community repo i
+
+=== #110 fix(extensions): update hundreds of extensions without freezing the app
+    etiquetas=[] · comentarios=1 · abierto=2026-11-28 · actualizado=2026-12-12
+    pide: ## 1 · Problem, with a real case On 2026-11-28 a global update of the Keiyoushi catalogue shipped. A user with **310 extensions installed** pressed "update all" and the app **froze**: the UI stopped responding, no navigating, no library. They restarted, tried 
+
+=== #109 feat(browse): hide what is already in the library, consistently
+    etiquetas=[] · comentarios=0 · abierto=2026-11-28 · actualizado=2026-12-06
+    pide: ## 1 · Problem, with a real case The user turns on "hide entries already in library". It works in the catalogue; when searching, the same series shows up again as if it were not in the library. They browse 20 results, add 3 they already had, and their library 
+
+=== #105 bug(tests): :core:common and :domain unit tests fail to compile on preview (NetworkHelperTest & FetchIntervalScheduledTest)
+    etiquetas=[] · comentarios=2 · abierto=2026-11-26 · actualizado=2026-12-06
+    pide: **Target / Codebase Context:** `salmanbappi/AniZen` (`preview` @ `30645583`), verified with Android SDK (`platforms;android-36`, `build-tools;35.0.1`) and `./gradlew :core:common:testDebugUnitTest :domain:testDebugUnitTest`. ### 1. Core Concept & Motivation Ru
+
+=== #104 feat(notifications): add optional Discord & generic JSON Webhooks for episode, library, and backup events
+    etiquetas=[] · comentarios=0 · abierto=2026-11-26 · actualizado=2026-11-26
+    pide: **Target / Codebase Context:** `salmanbappi/AniZen` (`preview` @ `30645583`) — cross-app inspiration from `hyoukan` ### 1. Core Concept & Motivation Code search on `preview` confirms no outbound webhook dispatcher exists yet. Adding opt-in Discord/JSON webhook
+
+=== #103 feat(library): add per-category update scheduling intervals to cut background source load
+    etiquetas=[] · comentarios=0 · abierto=2026-11-26 · actualizado=2026-11-26
+    pide: **Target / Codebase Context:** `salmanbappi/AniZen` (`preview` @ `30645583`) — cross-app inspiration from `ShinKu#52` & `hyoukan` ### 1. Core Concept & Motivation Code search on `preview` shows `libraryUpdateInterval` is currently global-only. Separating 'Curr
+
+=== #102 feat(browse): add multi-select bulk add-to-library toolbar and customizable Browse tab ordering
+    etiquetas=[] · comentarios=0 · abierto=2026-11-26 · actualizado=2026-11-26
+    pide: **Target / Codebase Context:** `salmanbappi/AniZen` (`preview` @ `30645583`) — cross-app inspiration from `Harrys-HQ/ShinKu#43` ### 1. Core Concept & Motivation Code search on `preview` confirms there is no `BrowseSelectionToolbar` yet. When browsing a dense a
+
+=== #99 bug(extensions): ExtensionApi and ExtensionRepoService call unbounded readByteArray() on remote protobuf responses
+    etiquetas=[] · comentarios=1 · abierto=2026-11-26 · actualizado=2026-12-12
+    pide: **Target / Codebase Context:** `salmanbappi/AniZen` (`preview` @ `30645583`) ### 1. Core Concept & Motivation On `preview`, both `ExtensionApi` and `ExtensionRepoService` stream JSON extension indexes via buffered readers, but their protobuf branches fall back
+
+=== #98 feat(sync): add WebDAV sync backend alongside Google Drive and SyncYomi
+    etiquetas=[] · comentarios=0 · abierto=2026-11-26 · actualizado=2026-11-26
+    pide: ### Describe your suggested feature #### 1. Core intuition (why this matters) Google Drive sync depends on OAuth client fingerprints that often break across debug/preview/fork builds, while SyncYomi requires running a dedicated SyncYomi server. **WebDAV** work
+
+=== #97 perf(backup): stream protobuf BackupDecoder and add preflight validation to avoid OOM on large libraries
+    etiquetas=[] · comentarios=0 · abierto=2026-11-26 · actualizado=2026-11-26
+    pide: ### Describe your suggested feature #### 1. Core intuition Imagine checking and unpacking a 500-box archive by dumping every box onto the living room floor at once before sorting the first item. If the room isn't huge, you run out of space immediately. Streami

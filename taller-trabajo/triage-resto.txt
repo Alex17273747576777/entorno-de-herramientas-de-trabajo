@@ -1,0 +1,165 @@
+total vivo: 87 · repos sin leer antes: 25
+
+## Foxlations (15)
+#16 bug(extensions): the repository signingKey is decoded and then never compared wi · 0 coment.
+   → Foxlations descarga el APK de una extensión y lo convierte a un JAR que se carga dentro de la app. **Ninguna de las dos cosas verifica la firma.** El `signingKey` del repositorio se lee del `index.pb`
+#15 fix(extensions): actualizar cientos de extensiones sin congelar la app · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Foxlations/Foxlations` · **rama base:** `main` · **linaje:** Flutter (Dart) para Android e iOS, sistema de fuentes por extensiones - **I
+#14 feat(browse): «ocultar lo que ya está en biblioteca» de forma consistente · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Foxlations/Foxlations` · **rama base:** `main` · **linaje:** Flutter (Dart) para Android e iOS, sistema de fuentes por extensiones - **I
+#13 fix(migration): reasignar las fuentes de Mihon en vez de dejar entradas huérfana · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Foxlations/Foxlations` · **rama base:** `main` · **linaje:** Flutter (Dart) para Android e iOS, sistema de fuentes por extensiones - **I
+#12 feat(library): fusionar duplicados durante la restauración, no después · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Foxlations/Foxlations` · **rama base:** `main` · **linaje:** Flutter (Dart) para Android e iOS, sistema de fuentes por extensiones - **I
+#11 feat(feed,suggestions): add ShinKu-style Source Feed, AniZen-style smart Suggest · 1 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) ### 1. Core Concept & Motivation `Foxlations` currently provides `lib/presentation/updates_screen/updates_screen.dart` for l
+#10 feat(backup): add Kototoro & Usagi to BackupFormat / BackupTarget.all with dedic · 1 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) ### 1. Core Concept & Motivation `lib/core/services/backup_service.dart` (`BackupTarget.all`) already renders multi-app expo
+#9 feat(notifications): add optional Discord & generic JSON Webhooks for reading, u · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) — cross-app inspiration from `hyoukan` ### 1. Core Concept & Motivation An opt-in webhook setting (Discord embed or plain JS
+#8 feat(reader,novels): add FB2/TXT local ebook import and Shift_JIS / EUC-JP / ver · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) — cross-app inspiration from `Kototoro` & `hyoukan` ### 1. Core Concept & Motivation Code search shows `fb2`, `shift_jis`, a
+#7 feat(diagnostics): add local-only Source & Multi-Runtime Plugin Health Diagnosti · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) — cross-app inspiration from `ShinKu#50` & `hyoukan#98` ### 1. Core Concept & Motivation Foxlations supports multiple extens
+#6 bug(backup): BackupService buffers entire backup files with unbounded readAsByte · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) ### 1. Core Concept & Motivation `BackupService` reads entire `.fox` / `.tachibk` / Mangayomi zip files into a single `Uint8
+#5 bug(player): sidecar tracks.json parse errors for downloaded subtitles/audio are · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) ### 1. Core Concept & Motivation When playing a downloaded episode with sidecar metadata (`tracksFile`), any JSON decode or 
+#4 bug(migrate): source_migrate_screen swallows tracker copyBindings errors and del · 0 coment.
+   → **Target / Codebase Context:** `Foxlations/Foxlations` (`main` @ `2e6cd34`) ### 1. Core Concept & Motivation During source migration, `copyBindings(...)` is wrapped in an empty `try { ... } catch (_) 
+#3 feat(translate,sync): per-series glossary/honorific consistency in AiTranslation · 0 coment.
+   → ### Why this helps (Richard Feynman framing) #### 1. Core intuition Two small upgrades solve two everyday multi-device and translation headaches: 1. **Translation consistency:** If an AI translator tu
+#2 test(core): add a minimal automated test suite for BackupService (.fox/.tachibk) · 0 coment.
+   → ### Why this helps (Richard Feynman framing) #### 1. Core intuition Think of automated unit tests like checking the latches on a suitcase *before* getting to the airport. Right now, Foxlations (`v1.3.
+
+## Yugen (7)
+#52 feat(suggestions): store the suggestion type (Franchise/Similarity) and group id · 0 coment.
+   → Guardar el **tipo** de cada sugerencia (`Franchise` / `Similarity`) en la base de datos, y que la agrupación sea **la misma** en el móvil y en la vista de escritorio. Es el punto que quedó como pendie
+#50 fix(extensions): actualizar cientos de extensiones sin congelar la app · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+#49 feat(browse): «ocultar lo que ya está en biblioteca» de forma consistente · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+#48 fix(migration): reasignar las fuentes de Mihon en vez de dejar entradas huérfana · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+#47 feat(backup): exportación modular e importación con vista previa · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+#46 feat(feed): feed de novedades accionable, agrupado y filtrable · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+#45 feat(library): fusionar duplicados durante la restauración, no después · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Arthurpendragon9876/DeepSync` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Compose Multiplatform) - **Issue relacionado ya exi
+
+## Miyorare (4)
+#1079 feat(explore): horizontal carousels in Explore (not in Feed) · 2 coment.
+   → Carruseles horizontales en **Explore**, no en Feed. Es lo que quedó aceptado en la conversación del #1058 («acepta carruseles en Explore, no en Feed»), y este texto lo baja a diseño concreto para que 
+#1076 fix(extensions): actualizar cientos de extensiones sin congelar la app · 2 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Noirero/Miyorare` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Android) - **Issue relacionado ya existente:** sin issue - Un s
+#1074 fix(migration): reasignar las fuentes de Mihon en vez de dejar entradas huérfana · 0 coment.
+   → ## Contexto y respeto a las reglas del repo - **Repositorio:** `Noirero/Miyorare` · **rama base:** `main` · **linaje:** Kotatsu (Kotlin, Android) - **Issue relacionado ya existente:** sin issue propio
+#1058 feat(feed,suggestions): add ShinKu-style source Feed, AniZen-style personalized  · 4 coment.
+   → **Target / Codebase Context:** `Noirero/Miyorare` (`main` @ `d55c6cb`) ### 1. Core Concept & Motivation 1. **Source & Updates Feed (`ShinKu`-level):** `FeedViewModel.kt` currently only renders tracker
+
+## Kototoro (3)
+#871 Duplicates: what is already right here, and the one gap (community reach, not tr · 2 coment.
+   → ## Two things from the AniZen work that apply here, one already right, one not I have been carrying the same measurements across ShinKu, AniZen, Kototoro and Project Nox, and Kototoro comes out **ahea
+#25 ci(scoped): JDK 21, no 17 — con 17 el job moría en 58 s · 2 coment.
+   → El workflow correcto, corregido con la primera medición real. Cuando el PR #24 se fusionó, el job filtrado corrió **por primera vez sobre el PR #22** y **falló en 58 s**: ``` run 47606013070 · 'Scoped
+#22 test(#7): medir la fidelidad de q85 con Robolectric y bajar la calidad de 92 a 8 · 4 coment.
+   → ## Resultado del primer CI: no concluyente, y por qué `Unit Tests` (run 47535356561) **se cortó a los 55 min** sin subir informe: el job tiene `timeout-minutes: 60` y la suite completa de `:app` en el
+
+## kisara (3)
+#3 Extension update check: no prefix normalisation, and the available-map lookup fa · 0 coment.
+   → ## What this issue is about `ExtensionManager.kt:550-557` decides whether an extension has an update: ```kotlin private fun Extension.Installed.updateExists(availableExtension: Extension.Available? = 
+#2 Files saved by the editor never reach the MPV player: the new path is written bu · 2 coment.
+   → # Propuesta · los ficheros que el editor guarda no llegan al reproductor MPV **Desde:** un colaborador externo · **Medido:** 2026-12-06 sobre `main` @ `58c6264` **Estado:** el arreglo está **en mi clo
+#1 README: list the options that actually exist in the app · 2 coment.
+   → The README does not describe the options the app has. The request is only that: a list. **Request:** one section, *Options*, with the name of each setting and what it changes, copied from the app itse
+
+## WebnovelReader (2)
+#8 EpubParser breaks on root-level OPF packages (prepends '/') and rejects EPUB 3 p · 0 coment.
+   → ### Summary Verified against commit `e7477f9` (`tooling/epub_parser/src/main/java/my/noveldokusha/epub_tooling/EpubParser.kt`). 1. **Root-level OPF cover lookup prepends `/` (`lines 39, 87-89`)** When
+#7 RestoreDataService allows Zip Slip path traversal in books/, buffers full ZIP in · 0 coment.
+   → ### Summary Verified against commit `e7477f9` (`tooling/backup_restore/src/main/java/my/noveldokusha/tooling/backup_restore/RestoreDataService.kt`). 1. **Zip Slip / Path Traversal in `mergeToBookFolde
+
+## koeyomi (2)
+#28 ChapterItem.handleDownload uses Promise.allSettled and marks failed downloads as · 0 coment.
+   → ### Summary Verified against commit `18d555b`. Offline chapter downloading and playback have three related issues across `src/components/manga/ChapterItem.tsx` and `src/app/(home)/reader.tsx`: 1. **`P
+#27 handleCoverDelete throws on missing cover directory, is unawaited by callers, an · 0 coment.
+   → ### Summary Verified against commit `18d555b`. `handleCoverDelete` in `src/services/mangaFunctions.ts:30-37` has three bugs that combine into unhandled rejections and broken cover thumbnails in Histor
+
+## AnymeX (2)
+#670 Add automated pure-Dart unit tests for GistSyncService and multi-tracker mapping · 0 coment.
+   → ### Feature Summary Add an initial `flutter_test` unit test suite under `test/` covering AnymeX's core multi-tracker & sync logic (`GistProgressEntry` JSON round-trips, `GistSyncService` Link-header p
+#669 getAiRecommendations() cacheKey ignores AnimeSproutOptions, returning stale resu · 0 coment.
+   → ### Steps to Reproduce Verified by inspecting `lib/ai/animeo.dart` on `main` (`v3.2.1`): 1. Call `getAiRecommendations(false, 1, options: AnimeSproutOptions(movies: true, music: false))`. 2. Change `A
+
+## yomihon (2)
+#41 Include source manga title & chapter context tags automatically in AnkiDroid car · 0 coment.
+   → ### Describe your suggested feature Yomihon's standout strength is seamless Japanese sentence-mining from manga directly into AnkiDroid (`DictionarySearchScreenModel.addGroupToAnki` + `AnkiDroidReposi
+#40 Cached dictionary lookups retain stale existingTermExpressions Anki badge state  · 0 coment.
+   → ### Steps to reproduce Verified by inspecting `DictionarySearchScreenModel.kt` on `main` (`c743d91`, `versionName = 0.4.3`): 1. Look up word **A** (which already exists in AnkiDroid). On cache miss (`
+
+## Animetail (2)
+#306 Extension feed: group and sort by source, using only local data · 2 coment.
+   → **Problem.** The extension feed mixes updates from every source in one list. **Request.** Two controls: group by source, and sort by source name or by update date. Both operate on data the app already
+#262 Since the initial launch of the app, I have been present and have made exception · 6 coment.
+   → ### Steps to reproduce Since its early stages, especially starting from beta version 9258, careful documentation of all activities related to errors has been carried out, which has led to a significan
+
+## antigem (1)
+#305 [Setup]: Flutter in the Linux container hangs after 'Building flutter tool' (flu · 5 coment.
+   → ### What happened The **Flutter builds** option does not install/work in AntiGem. Flutter is present in the Ubuntu proot container (`/root/tools/flutter`), together with a JDK 21 and an Android SDK (`
+
+## project-nox-app (1)
+#57 Duplicate detection is per series with a containment LIKE: no library-wide group · 0 coment.
+   → ## Summary Project Nox finds duplicates with SQL, on demand, per series. `mangas.sq:123` `getDuplicateLibraryManga` is a good query and does one thing well: ```sql WHERE favorite = 1 AND _id != :id AN
+
+## Orion-Data (1)
+#3698 Los envíos retirados a propósito se seguían cerrando como «aprobados» · 0 coment.
+   → ## Qué arregla Me pidieron ayuda para actualizar el catálogo. Antes de proponer apps, medí el flujo, y encontré esto: **el bot no pierde apps — dice que las aprobó después de que se retiraran.** Leí l
+
+## chimahon (1)
+#157 bug(novel,epub): EpubParser leaks FileOutputStream and collides in global epub_i · 0 coment.
+   → ### Steps to reproduce Verified against commit `bb0ed9c` (`chimahon/novel/data/epub/`). 1. **Unclosed `FileOutputStream` & cross-book cache collision in `EpubParser.parse` (`app/src/main/java/chimahon
+
+## stump (1)
+#1553 [BUG] convert_to_zip in rar.rs extracts RAR entries via unvalidated Path::join,  · 0 coment.
+   → ### Description of the Bug Verified against commit `79ead35` (`core/src/media/processor/rar.rs:301-376`). 1. **Unvalidated archive entry path in `convert_to_zip` (`core/src/media/processor/rar.rs:321-
+
+## animelab (1)
+#84 [Bug]: tests/test_verification.py and tests/test_nm3u8dl_p10_p13.py error with F · 0 coment.
+   → ### Plateforme / Platform Linux (x64 / Source) ### Version d'AnimeLab `main` @ `4bd1fa2` (`pytest` local run: `1133 passed, 74 skipped, 5 failed, 34 errors`) ### Étapes pour reproduire / Steps to repr
+
+## atahon (1)
+#24 useMergedExtensions() wipes out all installed/available extensions if any single · 0 coment.
+   → ### Summary Verified in `src/queries/extensions.ts` (`main` @ `f0c39b2`): 1. **One failing extension repository hides the entire extension list (`lines 124–131`):** ```ts const isLoading = installedQu
+
+## project-nox-importer (1)
+#995 chore: remove committed `.rej`/`.orig` conflict files and transient debug/PID/lo · 0 coment.
+   → ### Summary While auditing `ProjectNox-org/project-nox-importer` (`main` @ `9bf4eef`), several unresolved patch/scratch artifacts appear tracked directly on `main`: 1. **Failed patch / conflict leftov
+
+## anx-reader (1)
+#1024 [Bug]: AiKeyRotator.getNextKey() can return an empty/whitespace key when an enab · 0 coment.
+   → ### Prerequisites|前提条件 - [x] I have checked the [troubleshooting](https://github.com/Anxcye/anx-reader/blob/develop/docs/troubleshooting.md)|我已经查看过[故障排除](https://github.com/Anxcye/anx-reader/blob/deve
+
+## seanime (1)
+#1010 request: extend server-side continuity to manga chapter/page progress and option · 0 coment.
+   → ### Checklist - [x] I checked that this feature has not been requested before - [x] I checked that this feature is not in the "Not planned" list - [x] This feature will benefit the majority of users #
+
+## kotatsu-multi-parsers (1)
+#1 Request: add a licence (or grant written permission) - we want to interoperate,  · 0 coment.
+   → Hello, I maintain [cero-X](https://github.com/Alex17273747576777/cero-X-app), a GPL-3.0 Android app. We are building an installable extension system in which the sources live **outside** the APK: noth
+
+## extensions-repo (1)
+#34 Request: add a licence (or grant written permission) - we want to interoperate,  · 0 coment.
+   → Hello, I maintain [cero-X](https://github.com/Alex17273747576777/cero-X-app), a GPL-3.0 Android app. We are building an installable extension system in which the sources live **outside** the APK: noth
+
+## manga-extensions-repo-french (1)
+#14 Proposition : une seule demande concrète au lieu d'un plan de 10 issues · 0 coment.
+   → Le corps précédent proposait d'ouvrir dix issues « High » d'un coup. Une seule à la fois est plus facile à discuter. **Demande :** un test qui vérifie que chaque extension du dépôt répond à une requêt
+
+## GLTools_mod_Xposed (1)
+#2 GLTools offline revival: scope it to what can be verified · 0 coment.
+   → The previous body was an architecture plan. Reduced to what can be checked: **Problem.** GLTools no longer receives support and its licensing check requires a network call, so the app does not work of
+
+## tonkatsu_box (1)
+#395 Tonkatsu Box: replacing the 38k analysis with the three things worth doing · 0 coment.
+   → The previous body was a 38,000-character analysis of the whole app. Of everything in it, three things were concrete and checkable: 1. **Extension health screen** — list sources that failed their last 
