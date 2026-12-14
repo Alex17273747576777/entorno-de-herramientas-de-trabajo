@@ -37,6 +37,13 @@ DEST="$RAIZ/$REPO"
 ESTADO="$ESTADO_DIR/$REPO.json"
 log "== $DUENO/$REPO · modo ${MODO:-sincronizar} =="
 
+# --- candado: dos sincronizaciones a la vez sobre el mismo taller no pueden ---
+LOCK="$ESTADO_DIR/.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  fallar "ya hay otra sincronización en curso ($LOCK); espere o bórrelo si es un candado huérfano"
+fi
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
 # --- cabeza remota (solo lectura) ---
 CABEZA="$(gh api "repos/$DUENO/$REPO/commits?per_page=1" --jq '.[0].sha' 2>/dev/null)" \
   || fallar "no se pudo leer la cabeza remota (¿existe el repo? ¿red?)"
