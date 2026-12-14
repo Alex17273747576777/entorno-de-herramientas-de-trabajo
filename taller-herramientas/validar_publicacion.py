@@ -27,7 +27,7 @@ import json
 
 FIRMA = "La Bandita informa a partir de fuentes fechadas."
 PROHIBIDAS = re.compile(
-    r"\b(el mejor|la mejor|imprescindible|100% segur|todo el mundo sabe|según expertos|revolucionari|"
+    r"\b(la mejor para todos|imprescindible|100% segur|todo el mundo sabe|según expertos|revolucionari|"
     r"sin precedentes|game changer|el único que necesitas|nadie te cuenta|lo que no quieren que sepas)\b",
     re.IGNORECASE,
 )

@@ -1,4 +1,4 @@
-# Inventario del entorno · generado el 2026-12-13
+# Inventario del entorno · generado el 2026-12-14
 
 > Generado por `herramientas/inventario_entorno.py`. **No editar a mano**: se regenera.
 

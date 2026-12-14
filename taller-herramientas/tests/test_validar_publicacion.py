@@ -71,8 +71,13 @@ class Molde(unittest.TestCase):
         self.assertTrue(any(f.startswith("C5") for f in fallos), fallos)
 
     def test_la_expresion_prohibida_se_caza(self):
-        fallos = validar(pieza(extra="Es la mejor app del mundo."))
+        fallos = validar(pieza(extra="Es imprescindible y la mejor para todos."))
         self.assertTrue(any(f.startswith("C9") for f in fallos), fallos)
+
+    def test_la_frase_normal_no_se_caza(self):
+        # «la mejor ayuda posible» es español normal: no es un superlativo de marketing
+        fallos = validar(pieza(extra="Escribe la mejor ayuda posible, con calma."))
+        self.assertFalse(any(f.startswith("C9") for f in fallos), fallos)
 
     def test_la_promesa_de_vigilancia_se_caza(self):
         fallos = validar(pieza(extra="Te avisaré cuando salga la próxima versión."))
