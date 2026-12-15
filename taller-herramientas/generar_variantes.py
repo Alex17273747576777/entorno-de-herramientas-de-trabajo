@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""generar_variantes.py · crea las tres variantes de una publicación, adaptándose a su contenido.
+
+Qué hace : lee una publicación y genera:
+             -META.md    · cero enlaces (política de Meta) + sección de compartir generada con
+                           los nombres de los dominios que ESA pieza citaba, recortada al tope
+                           medido de la plataforma si hace falta (recortar_meta.py).
+             -PRIVADA.md · solo los enlaces de confianza (SEGURO) del clasificador; el resto
+                           se citan por nombre, con nota de cuántos quedaron fuera.
+           La pública es el original: no se toca.
+Qué no hace: no copia una plantilla fija: cada variante se calcula del texto de la pieza.
+           No imprime secretos. No modifica la original.
+Uso: generar_variantes.py PIEZA.md [--forzar]
+"""
+import argparse
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from clasificar_enlaces_meta import clasifica  # noqa: E402
+from recortar_meta import recortar  # noqa: E402
+from validar_publicacion import validar  # noqa: E402
+
+URL = re.compile(r"https?://[^\s)\]>\"'`]+")
+
+
+def nombre(u: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", u).rstrip(".,;:")
+
+
+def seccion_sin_enlaces(dominios: list[str]) -> str:
+    lista = ", ".join(sorted(set(dominios))) if dominios else "ninguno"
+    return f"""## 📤 Compartir sin enlaces
+
+Esta versión no lleva ningún enlace: es la que se publica en Meta (Facebook / Instagram), donde los enlaces externos pueden retirarse.
+
+- Los recursos de esta pieza se citan por su nombre: {lista}. Escríbelo en tu buscador y llegarás a su página oficial.
+- Si un nombre no aparece, es que la pieza no lo citaba.
+- Para la lista completa con enlaces, pídela en el grupo: se comparte en las versiones privadas."""
+
+
+def rehacer_mapa(texto: str) -> str:
+    """Tras recortar, el mapa se regenera con las secciones que de verdad quedan (máx 12)."""
+    titulos = re.findall(r"^## (.+)$", texto, re.M)
+    lineas = ["⚡ En una página"] + [t for t in titulos if "En una página" not in t][:11]
+    arbol = "\n".join(("├── " if i < len(lineas) - 1 else "└── ") + t for i, t in enumerate(lineas))
+    return re.sub(r"🗺️[^\n]*\n.*?\n\n", f"🗺️ Mapa de esta guía\n\n{arbol}\n\n", texto, count=1, flags=re.S)
+
+
+def generar(pieza: pathlib.Path, forzar: bool) -> int:
+    texto = pieza.read_text(encoding="utf-8")
+    urls = sorted({u for u in URL.findall(texto)})
+    categorias = {u: clasifica(u)[0] for u in urls}
+    meta_f = pieza.with_name(pieza.stem + "-META.md")
+    priv_f = pieza.with_name(pieza.stem + "-PRIVADA.md")
+    if (meta_f.exists() or priv_f.exists()) and not forzar:
+        print(f"  {pieza.name}: ya existen variantes (usa --forzar para regenerarlas)")
+        return 0
+
+    # META: quitar todos los enlaces
+    dominios = [nombre(u) for u in urls]
+    meta = URL.sub(lambda m: nombre(m.group(0)), texto)
+    meta = re.sub(r"^## (?:🔗 Enlaces|📤 Compartir sin enlaces)\n.*?(?=\n---)",
+                  seccion_sin_enlaces(dominios), meta, flags=re.S | re.M)
+    meta = meta.replace("└── 🔗 Enlaces", "└── 📤 Compartir sin enlaces")
+    meta = re.sub(r"★(\d[\d.,]*)", r"\1 estrellas", meta)
+    meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.M)
+    meta = meta.replace("# Publicación ", "# Publicación ", 1)
+    meta, quitadas = recortar(meta)
+    if quitadas:
+        meta = rehacer_mapa(meta)
+    meta_f.write_text(meta, encoding="utf-8")
+
+    # PRIVADA: solo confianza
+    def rep(m):
+        u = m.group(0)
+        return u if categorias.get(u) == "SEGURO" else nombre(u)
+    fuera = [u for u, c in categorias.items() if c != "SEGURO"]
+    priv = URL.sub(rep, texto)
+    priv += (f"\n\n**Nota de la versión privada (15-dic):** {len(fuera)} enlace(s) se citan por nombre "
+             f"por no ser fuente oficial; la lista completa está en la versión pública.\n")
+    priv_f.write_text(priv, encoding="utf-8")
+
+    # verificación
+    for f, minimo, maximo in ((meta_f, 0, 48000), (priv_f, 40000, 84000)):
+        t = f.read_text(encoding="utf-8")
+        fallos = validar(t, "archivo", minimo=minimo, maximo=maximo) if minimo else validar(t, "archivo", maximo=maximo)
+        n = len(URL.findall(re.sub(r"```.*?```", "", t, flags=re.S)))
+        print(f"  {f.name:48s} {len(t):6d} car. · {n:3d} URLs · "
+              + ("VERDE" if not fallos else "ROJO: " + fallos[0][:60])
+              + (f" · recortadas {len(quitadas)} partes" if quitadas else ""))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pieza")
+    ap.add_argument("--forzar", action="store_true")
+    a = ap.parse_args()
+    return generar(pathlib.Path(a.pieza), a.forzar)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

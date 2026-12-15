@@ -15,7 +15,7 @@ import sys
 
 CAP = 48000
 G = pathlib.Path.home() / "projects" / "guia-bandita" / "publicaciones"
-INICIO_CIERRE = re.compile(r"^## (?:📤 Compartir sin enlaces|❓ Preguntas frecuentes|🔗 Enlaces|🔍 Cómo se verificó|🧪 Lo que se probó)", re.M)
+INICIO_CIERRE = re.compile(r"^## (?:📤 Compartir sin enlaces|❓ Preguntas frecuentes|🔗 Enlaces|🔍 Cómo se verificó|🧾 Lo que se probó|⚖️ Veredicto|🕳️ Huecos declarados|🔁 Actualización)", re.M)
 PARTE = re.compile(r"^# La Bandita \d+ · .*$", re.M)
 
 
