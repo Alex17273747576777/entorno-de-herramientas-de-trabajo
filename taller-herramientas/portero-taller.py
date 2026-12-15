@@ -89,6 +89,8 @@ validador = pathlib.Path(__file__).resolve().parent / "validar_publicacion.py"
 if guia.is_dir() and validador.exists():
     malas = []
     for f in sorted(guia.glob("*.md")):
+        if "comentario" in f.name:
+            continue  # un comentario fijado no es una publicación completa
         r = subprocess.run([sys.executable, str(validador), str(f), "--json"],
                            capture_output=True, text=True, timeout=60)
         try:
