@@ -37,7 +37,7 @@ MESES = r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|
 FECHA = re.compile(r"\b\d{1,2} de " + MESES + r" de \d{4}\b", re.IGNORECASE)
 
 
-def validar(texto: str, plataforma: str = "whatsapp", minimo: int | None = None) -> list[str]:
+def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, maximo: int = 84000) -> list[str]:
     """Devuelve la lista de fallos (vacía = pieza válida)."""
     fallos: list[str] = []
 
@@ -138,15 +138,22 @@ def validar(texto: str, plataforma: str = "whatsapp", minimo: int | None = None)
     elif cuerpo_urls:
         fallos.append("C11: hay URLs pero no hay sección de enlaces")
 
-    # C12 longitud
-    tope = {"whatsapp": 63000, "facebook": 40000}.get(plataforma, 63000)
+    # C12 máximo de la casa · C16 tope de plataforma (solo si se nombra)
     n = len(texto)
-    if n > tope:
-        fallos.append(f"C12: {n} caracteres superan el tope de {plataforma} ({tope})")
+    if n > maximo:
+        fallos.append(f"C12: {n} caracteres superan el máximo de la casa ({maximo})")
+    tope = {"whatsapp": 63000, "facebook": 40000}.get(plataforma)
+    if tope and n > tope:
+        fallos.append(f"C16: {n} caracteres superan el tope de {plataforma} ({tope}): parte la pieza")
 
     # C14 mínimo de la casa (solo si se pide: la regla es de publicación, no de forma)
     if minimo and n < minimo:
         fallos.append(f"C14: {n} caracteres, por debajo del mínimo de la casa ({minimo})")
+
+    # C17 las secciones nuevas obligatorias del molde (2026-12-15)
+    for sec in ("Lo que se probó", "Veredicto", "Huecos declarados", "Actualización"):
+        if not re.search(r"^#{1,6}\s*[^\n]*" + sec, texto, re.MULTILINE | re.IGNORECASE):
+            fallos.append(f"C17: falta la sección obligatoria «{sec}»")
 
     # C13 meta
     m = META.search(texto)
@@ -166,16 +173,21 @@ def validar(texto: str, plataforma: str = "whatsapp", minimo: int | None = None)
 def main(argv: list[str]) -> int:
     as_json = "--json" in argv
     argv = [a for a in argv if a != "--json"]
+    minimo, maximo = 50000, 84000
+    if "--minimo" in argv:
+        i = argv.index("--minimo"); minimo = int(argv[i + 1]); del argv[i:i + 2]
+    if "--maximo" in argv:
+        i = argv.index("--maximo"); maximo = int(argv[i + 1]); del argv[i:i + 2]
     if not argv:
-        print("uso: validar_publicacion.py <pieza.md> [whatsapp|facebook] [--json]")
+        print("uso: validar_publicacion.py <pieza.md> [whatsapp|facebook|archivo] [--minimo N] [--maximo N] [--json]")
         return 2
     ruta = pathlib.Path(argv[0])
     if not ruta.exists():
         print(f"no existe: {ruta}")
         return 2
-    plataforma = argv[1] if len(argv) > 1 else "whatsapp"
+    plataforma = argv[1] if len(argv) > 1 else "archivo"
     texto = ruta.read_text(encoding="utf-8")
-    fallos = validar(texto, plataforma, minimo=40000)
+    fallos = validar(texto, plataforma, minimo=minimo, maximo=maximo)
     if as_json:
         print(json.dumps({"pieza": ruta.name, "caracteres": len(texto), "plataforma": plataforma,
                           "estado": "VERDE" if not fallos else "ROJO", "fallos": fallos},

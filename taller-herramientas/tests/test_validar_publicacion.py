@@ -43,6 +43,22 @@ Esta pieza prueba el molde. Define, da alcance y delimita lo que no cubre.
 
 Datos medidos para la prueba.
 
+# 🧪 Lo que se probó
+
+Esta prueba se ejecuta de verdad.
+
+# ⚖️ Veredicto
+
+Apto: el molde pasa.
+
+# 🕳️ Huecos declarados
+
+Ninguno en la prueba.
+
+# 🔁 Actualización
+
+Se mide al corte del 13-dic.
+
 {extra}
 
 # ❓ Preguntas frecuentes
@@ -93,9 +109,20 @@ class Molde(unittest.TestCase):
 
     def test_el_tope_de_facebook_se_caza(self):
         grande = pieza() + ("relleno " * 6000)
-        self.assertTrue(any(f.startswith("C12") for f in validar(grande, "facebook")))
-        self.assertFalse(any(f.startswith("C12") for f in validar(grande, "whatsapp")),
-                         "no debe pasarse del tope de WhatsApp con ese tamaño")
+        self.assertTrue(any(f.startswith("C16") for f in validar(grande, "facebook")),
+                        "en Facebook el tope de plataforma (40.000) debe señalarse")
+        self.assertFalse(any(f.startswith("C16") for f in validar(grande, "archivo")),
+                         "sin plataforma con tope no se aplica C16")
+
+    def test_el_maximo_de_la_casa_se_caza(self):
+        # nuevo máximo obligatorio: 84.000 caracteres
+        enorme = pieza() + ("x" * 84000)
+        self.assertTrue(any(f.startswith("C12") for f in validar(enorme)), "el máximo de la casa debe morder")
+
+    def test_las_secciones_nuevas_son_obligatorias(self):
+        # C17: Lo que se probó · Veredicto · Huecos declarados · Actualización
+        sin_veredicto = pieza().replace("# ⚖️ Veredicto", "# Otra cosa")
+        self.assertTrue(any(f.startswith("C17") for f in validar(sin_veredicto)), "falta Veredicto y debe fallar")
 
     def test_el_mapa_que_promete_lo_que_no_hay_se_caza(self):
         # nueva comprobación C2b: el mapa no puede prometer secciones inexistentes
