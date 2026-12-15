@@ -102,10 +102,12 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
         if len(resto) < 20:
             fallos.append("C7: falta el remate propio después de la firma")
 
-    # C8 fichas: cada ★N con URL, versión (fecha) y licencia cerca
+    # C8 fichas: cada ★N, en SU MISMA línea, con URL y versión fechada y licencia
     for mstar in re.finditer(r"★\d", texto):
-        ventana = texto[max(0, mstar.start() - 400): mstar.start() + 400]
-        if "http" not in ventana or not re.search(r"\((\d{1,2}[- ][A-Za-z0-9]{2,10}|\d{4}-\d{2}-\d{2})\)", ventana):
+        ini = texto.rfind("\n", 0, mstar.start()) + 1
+        fin = texto.find("\n", mstar.end())
+        ventana = texto[ini: fin if fin != -1 else None]
+        if "http" not in ventana or not re.search(r"\((\d{1,2}[- ][A-Za-z0-9]{2,10})\)|\b\d{4}-\d{2}-\d{2}\b", ventana):
             fallos.append("C8: hay un ★N sin URL o sin versión con fecha en su ficha")
             break
         if not re.search(r"licencia|GPL|MIT|Apache|AGPL|MPL|BSD|propietari|sin licencia", ventana, re.IGNORECASE):
