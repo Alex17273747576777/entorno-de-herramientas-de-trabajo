@@ -68,6 +68,11 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
     meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.M)
     meta = meta.replace("# Publicación ", "# Publicación ", 1)
     meta, quitadas = recortar(meta)
+    while len(meta) > 48000:  # la nota de recorte también ocupa: se recorta hasta caber
+        meta, mas = recortar(meta)
+        quitadas += mas
+        if not mas:
+            break
     if quitadas:
         meta = rehacer_mapa(meta)
     meta_f.write_text(meta, encoding="utf-8")

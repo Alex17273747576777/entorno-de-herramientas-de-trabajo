@@ -12,8 +12,9 @@ Qué no hace: no corta a mitad de frase, no toca las versiones públicas ni priv
 import pathlib
 import re
 import sys
+import os
 
-CAP = 48000
+CAP = int(os.environ.get("META_CAP", "48000"))
 G = pathlib.Path.home() / "projects" / "guia-bandita" / "publicaciones"
 INICIO_CIERRE = re.compile(r"^## (?:📤 Compartir sin enlaces|❓ Preguntas frecuentes|🔗 Enlaces|🔍 Cómo se verificó|🧾 Lo que se probó|⚖️ Veredicto|🕳️ Huecos declarados|🔁 Actualización)", re.M)
 PARTE = re.compile(r"^# La Bandita \d+ · .*$", re.M)
