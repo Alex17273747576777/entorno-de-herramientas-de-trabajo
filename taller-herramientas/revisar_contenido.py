@@ -195,7 +195,20 @@ def tonos(texto: str) -> dict:
             por_seccion[titulo[:50]] = cuenta
             global_.update(cuenta)
     return {"por_seccion": por_seccion, "global": dict(global_),
-            "distintos": len(global_), "una_sola_voz": len(global_) < 3}
+            "distintos": len(global_), "una_sola_voz": len(global_) < 3,
+            "ampliado": _tonos_200(texto)}
+
+
+def _tonos_200(texto: str) -> dict:
+    """Con el léxico de 200 estilos, si está disponible: los que dejan ≥3 marcas, ordenados."""
+    try:
+        from tonos_200 import TONOS_200
+    except ImportError:
+        return {}
+    bajo = texto.lower()
+    cuenta = {t: sum(bajo.count(m) for m in marcas) for t, marcas in TONOS_200.items()}
+    cuenta = {t: n for t, n in cuenta.items() if n >= 3}
+    return dict(sorted(cuenta.items(), key=lambda kv: -kv[1])[:12])
 
 
 # ---------------- emojis ----------------
