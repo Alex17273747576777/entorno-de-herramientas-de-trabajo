@@ -47,41 +47,53 @@ def ficheros(carpeta: pathlib.Path):
     return salida
 
 
-def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str) -> str:
+def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0) -> str:
     """Una subida con reintento: un 422 (rama movida mientras se construía el commit) se reintenta
     una vez leyendo la rama de nuevo; nunca se fuerza el ref (force=False siempre)."""
     try:
-        return _empujar_una_vez(repo, carpeta, destino, mensaje)
+        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote)
     except urllib.error.HTTPError as ex:
         if ex.code != 422:
             raise
         print("  aviso: 422 (la rama cambió mientras se preparaba); se reintenta una vez, sin forzar")
         _CACHE.clear()
-        return _empujar_una_vez(repo, carpeta, destino, mensaje)
+        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote)
 
 
-def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str) -> str:
+def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0) -> str:
+    """Sube la carpeta en commits de hasta `lote` ficheros (0 = todo en uno).
+    Lotes pequeños evitan el error de la API con árboles enormes (medido: 502/400 con 1.075 entradas)."""
     tok = token()
-    rama = api(repo, tok, "GET", "git/ref/heads/main") if _rama(repo, tok) is None else _rama(repo, tok)
-    base_sha = rama["object"]["sha"]
-    base_tree = api(repo, tok, "GET", f"git/commits/{base_sha}")["tree"]["sha"]
-    entradas = []
-    for f in ficheros(carpeta):
-        texto = f.read_text(encoding="utf-8")
-        blob = api(repo, tok, "POST", "git/blobs", {"content": texto, "encoding": "utf-8"})
-        ruta = f"{destino.strip('/')}/{f.relative_to(carpeta).as_posix()}" if destino else f.relative_to(carpeta).as_posix()
-        entradas.append({"path": ruta, "mode": "100755" if f.suffix == ".sh" or f.name.endswith(".py") else "100644",
-                         "type": "blob", "sha": blob["sha"]})
-        print("  blob", ruta)
-    arbol = api(repo, tok, "POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
-    commit = api(repo, tok, "POST", "git/commits", {"message": mensaje, "tree": arbol["sha"], "parents": [base_sha]})
-    api(repo, tok, "PATCH", f"git/refs/heads/{_nombre_rama(repo, tok)}", {"sha": commit["sha"], "force": False})
-    # lectura de vuelta
-    for e in entradas:
+    lista = ficheros(carpeta)
+    tam = lote if lote and lote > 0 else len(lista)
+    hechas = []
+    for i in range(0, len(lista), tam):
+        trozo = lista[i:i + tam]
+        _CACHE.clear()
+        rama = _rama(repo, tok)
+        base_sha = rama["object"]["sha"]
+        base_tree = api(repo, tok, "GET", f"git/commits/{base_sha}")["tree"]["sha"]
+        entradas = []
+        for f in trozo:
+            texto = f.read_text(encoding="utf-8")
+            blob = api(repo, tok, "POST", "git/blobs", {"content": texto, "encoding": "utf-8"})
+            ruta = f"{destino.strip('/')}/{f.relative_to(carpeta).as_posix()}" if destino else f.relative_to(carpeta).as_posix()
+            entradas.append({"path": ruta, "mode": "100755" if f.suffix == ".sh" or f.name.endswith(".py") else "100644",
+                             "type": "blob", "sha": blob["sha"]})
+            print("  blob", ruta)
+        arbol = api(repo, tok, "POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
+        commit = api(repo, tok, "POST", "git/commits", {"message": mensaje if i == 0 else f"{mensaje} ({i + len(trozo)}/{len(lista)})",
+                                                       "tree": arbol["sha"], "parents": [base_sha]})
+        api(repo, tok, "PATCH", f"git/refs/heads/{rama['ref'].split('heads/')[-1]}", {"sha": commit["sha"], "force": False})
+        print(f"  lote {i // tam + 1}: {len(entradas)} ficheros · commit {commit['sha'][:8]}")
+        hechas += entradas
+    # lectura de vuelta (B1)
+    for e in hechas:
         remoto = api(repo, tok, "GET", f"contents/{e['path']}")
-        if remoto.get("size") != len((carpeta / pathlib.Path(e['path']).relative_to(destino.strip('/') or '.')).read_bytes()):
+        local = (carpeta / pathlib.Path(e['path']).relative_to(destino.strip('/') or '.')).read_bytes()
+        if remoto.get("size") != len(local):
             raise SystemExit(f"FALLO: {e['path']} no coincide tras subir")
-    print(f"LEÍDO DE VUELTA: {len(entradas)} ficheros OK · commit {commit['sha']}")
+    print(f"LEÍDO DE VUELTA: {len(hechas)} ficheros OK · último commit {commit['sha']}")
     return commit["sha"]
 
 
@@ -111,6 +123,7 @@ def autoprueba() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo"); ap.add_argument("--carpeta"); ap.add_argument("--destino", default="")
+    ap.add_argument("--lote", type=int, default=0, help="ficheros por commit (0 = todos)")
     ap.add_argument("--mensaje", default="taller: herramientas verificadas del entorno local")
     ap.add_argument("--autoprueba", action="store_true")
     a = ap.parse_args()
@@ -118,7 +131,7 @@ def main() -> int:
         return autoprueba()
     if not (a.repo and a.carpeta):
         ap.error("faltan --repo o --carpeta")
-    empujar(a.repo, pathlib.Path(a.carpeta).resolve(), a.destino, a.mensaje)
+    empujar(a.repo, pathlib.Path(a.carpeta).resolve(), a.destino, a.mensaje, a.lote)
     return 0
 
 
