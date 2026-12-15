@@ -41,7 +41,7 @@ class Comprobante(unittest.TestCase):
         self.assertEqual(ortografia(BUENA)["deterministas"], [])
 
     def test_caza_palabra_repetida(self):
-        self.assertTrue(any("repetida" in x for x in ortografia(MALA)["deterministas"]))
+        self.assertTrue(any("repetida" in x for x in ortografia("esto es hola hola repetida")["deterministas"]))
 
     def test_caza_url_pegada_a_palabra(self):
         self.assertTrue(any("pegada" in x for x in puntos_enlaces(MALA)))

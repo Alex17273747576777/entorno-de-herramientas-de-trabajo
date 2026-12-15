@@ -45,7 +45,7 @@ def recortar(texto: str) -> tuple[str, list[str]]:
             cuerpo = cuerpo[:-3].rstrip()
     nota = ("\n\n**Nota de recorte para Meta (15-dic):** esta versión se recortó al límite medido de la "
             "plataforma (~49.166 caracteres; Meta cortó la entrada ahí). Se omitieron partes del cuerpo: "
-            + " · ".join(quitadas) +
+            + " · ".join(q.strip().rstrip(".:") for q in quitadas) +
             ". El cierre completo (firma, meme, notas) se conserva. La versión íntegra está en la pública "
             "y en la privada.\n") if quitadas else ""
     return cuerpo + "\n\n" + cierre.rstrip() + nota, quitadas

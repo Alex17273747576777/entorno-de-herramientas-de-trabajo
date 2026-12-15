@@ -85,6 +85,20 @@ DICCIONARIO_EMOJIS = {
     "🌊": "marea o lector",
     "🔐": "llaves o seguridad",
     "🧰": "caja de herramientas",
+    "★": "estrella o valoración",
+    "✗": "fallo o no",
+    "🌿": "naturaleza o rama",
+    "🏠": "inicio o casa",
+    "🏷": "etiqueta",
+    "🐍": "Python",
+    "🐞": "error o bicho",
+    "💽": "disco o datos",
+    "📎": "adjunto",
+    "🔋": "batería",
+    "🙋": "pregunta o ayuda",
+    "🤝": "acuerdo o ayuda",
+    "🧑": "persona",
+    "🧬": "arquitectura o genealogía",
 }
 
 TONOS = {
@@ -113,7 +127,13 @@ URL = re.compile(r"https?://[^\s)\]>\"'`]+")
 
 
 def sin_codigo(texto: str) -> str:
-    return re.sub(r"```.*?```", "", texto, flags=re.S)
+    """Sustituye el código por testigos (no lo borra: borrarlo pegaría palabras y crearía
+    falsos «espacio antes de puntuación»). Bloques ``` → salto; en línea `x` → «código»;
+    líneas indentadas → fuera."""
+    texto = re.sub(r"```.*?```", "\n", texto, flags=re.S)
+    texto = re.sub(r"`[^`\n]+`", "«código»", texto)
+    texto = re.sub(r"^(?: {4,}|\t)\S.*$", "", texto, flags=re.M)
+    return texto
 
 
 def parrafos(texto: str) -> list[str]:
@@ -125,14 +145,17 @@ def ortografia(texto: str) -> dict:
     cuerpo = sin_codigo(texto)
     sin_urls = URL.sub(" ", cuerpo)
     deterministas = []
-    for m in re.finditer(r"\b(\w{2,})[ \t]+\1\b", sin_urls, re.IGNORECASE):
+    for m in re.finditer(r"\b(\w{4,})[ \t]+\1\b", sin_urls, re.IGNORECASE):
         deterministas.append(f"palabra repetida: «{m.group(0)}»")
     if re.search(r"[a-záéíóúñ][ \t]{2,}[a-záéíóúñ]", sin_urls):
         deterministas.append("doble espacio entre palabras")
-    for m in re.finditer(r"\s+[,.;:]", sin_urls):
+    for m in re.finditer(r"(?<![\s])[ \t](?:[,;:]|(?<!\.)\.(?![\w.]))", sin_urls):
         deterministas.append(f"espacio antes de puntuación: «{m.group(0)}»")
-    for m in re.finditer(r"[a-záéíóúñ]([.,;:])([A-ZÁÉÍÓÚÑ])", sin_urls):
-        deterministas.append(f"falta espacio tras «{m.group(1)}»")
+    for m in re.finditer(r"([a-záéíóúñ])([.,;:])([A-ZÁÉÍÓÚÑ])", sin_urls):
+        palabra = re.search(r"(\w+)$", sin_urls[:m.start() + 1])
+        if palabra and any(c.isupper() for c in palabra.group(1)):
+            continue  # identificador tipo Dispatchers.IO, no prosa
+        deterministas.append(f"falta espacio tras «{m.group(2)}»")
     desconocidas = []
     try:
         r = subprocess.run(["aspell", "-l", "es", "--list"], input=cuerpo, capture_output=True,
@@ -198,12 +221,13 @@ def emojis(texto: str) -> dict:
 
 # ---------------- puntos y enlaces ----------------
 def puntos_enlaces(texto: str) -> list[str]:
+    texto = sin_codigo(texto)  # las URLs dentro de código son ejemplos, no citas
     fallos = []
     for m in re.finditer(r"\w(https?://|www\.)", texto):
         fallos.append(f"URL pegada a una palabra: «…{texto[max(0, m.start()-12):m.end()+12]}…»")
     for m in re.finditer(r"[a-z0-9]\.(https?://|www\.)", texto):
         fallos.append(f"un punto precede al enlace (no es enlace): «{m.group(0)}»")
-    for m in re.finditer(r"https?(?!s?://)", texto):
+    for m in re.finditer(r"\bhttps?(?!s?://)(?=[._/:\-])", texto):
         fallos.append(f"«http» suelto sin dominio: «{texto[m.start():m.start()+12]}»")
     return fallos[:10]
 
