@@ -251,7 +251,10 @@ class Repo:
 
 RE_FONDO = re.compile(r"fondo|background|bg|base|canvas", re.I)
 RE_SUPERFICIE = re.compile(r"superficie|surface|card|tarjeta|elevad|panel|container", re.I)
-RE_TEXTO = re.compile(r"texto|text|foreground|letra|on[A-Z]|titulo|title|label|rotulo", re.I)
+# RK --> el `on[A-Z]` va sin `re.I` y en su propia alternativa: con la bandera de mayúsculas
+# insensible, `on[A-Z]` casaba dentro de «f**on**doArriba» y un FONDO entraba como texto. La
+# alternativa `(?-i:on[A-Z])` apaga la bandera sólo para esa rama; el resto sigue sin distinguir.
+RE_TEXTO = re.compile(r"texto|text|foreground|letra|(?-i:on[A-Z])|titulo|title|label|rotulo", re.I)
 RE_ACENTO = re.compile(r"marca|accent|primary|principal|verde|ambar|amber|rojo|red|error|warning|"
                        r"exito|success|green|info|secundar|secondary|tertiary", re.I)
 
@@ -263,14 +266,24 @@ def clasificar(paleta: dict[str, dict]) -> dict[str, list[str]]:
     for nombre, v in paleta.items():
         r, g, b = v["rgb"]
         oscuro = luminosidad((r, g, b)) < 0.30
-        if RE_TEXTO.search(nombre) and not oscuro:
+        # RK --> un rol se decide por el NOMBRE; el brillo sólo desempata.
+        #
+        # Antes, `RE_TEXTO` exigía `not oscuro`: un color llamado `texto` con luminosidad < 0.30
+        # no entraba en `texto`, pero tampoco en `superficie` ni en `fondo` (su nombre no encaja),
+        # así que DESAPARECÍA de la clasificación. Si todos los textos eran oscuros —el caso de
+        # un tema oscuro mal hecho, justo el que hay que cazar—, la regla de contraste no medía
+        # ningún par y decía NO_MEDIBLE en vez de rojo. Un texto de #2A2A2A sobre fondo #121212
+        # da 1,31:1 y salía como «no se puede medir». Un nombre de rol pesa más que un umbral de
+        # brillo: si se llama `texto`, es texto, y si no contrasta, es un incumplimiento.
+        if RE_TEXTO.search(nombre):
             roles["texto"].append(nombre)
         elif RE_ACENTO.search(nombre):
             roles["acento"].append(nombre)
-        elif RE_SUPERFICIE.search(nombre) and oscuro:
+        elif RE_SUPERFICIE.search(nombre):
             roles["superficie"].append(nombre)
         elif RE_FONDO.search(nombre) and oscuro:
             roles["fondo"].append(nombre)
+        # RK <--
     return roles
 
 

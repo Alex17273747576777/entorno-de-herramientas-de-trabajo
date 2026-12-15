@@ -71,9 +71,22 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     SUCIO=$(git status --porcelain | wc -l)
     [ "$SUCIO" -eq 0 ] && bien "regla 12 · sin cambios sin subir" \
       || fallo "regla 12 · hay $SUCIO cambios sin subir"
-    ATRAS=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)
-    [ "$ATRAS" -eq 0 ] && bien "regla 12 · al día con el repositorio" \
-      || fallo "regla 12 · faltan $ATRAS commits del repositorio en el disco"
+    # RK --> la comprobación sólo tiene sentido en el clon de una persona, no en el de la CI.
+    #
+    # `actions/checkout` trae el árbol de UN commit y sin `--unshallow` no hay historia contra la
+    # que comparar: en una rama, `HEAD..origin/main` cuenta los commits de main que la rama no
+    # tiene —que es lo normal en una rama— y en main cuenta los que el clon recortado no trajo.
+    # El 2026-11-29 la CI de este repositorio se puso roja por eso con 23 commits «que faltaban»
+    # en un árbol que estaba perfectamente al día: la regla medía la profundidad del clon, no el
+    # disco. Se declara como no comprobado en vez de inventarse un rojo.
+    if [ -n "${CI:-}" ] || [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+      no_comprobado "regla 12 · clon recortado (CI): no hay historia contra la que comparar"
+    else
+      ATRAS=$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)
+      [ "$ATRAS" -eq 0 ] && bien "regla 12 · al día con el repositorio" \
+        || fallo "regla 12 · faltan $ATRAS commits del repositorio en el disco"
+    fi
+    # RK <--
   fi
   MALOS=$(git diff --summary | grep -c "mode change 100755 => 100644" || true)
   [ "$MALOS" -eq 0 ] && bien "permisos de los scripts como en el repositorio" \

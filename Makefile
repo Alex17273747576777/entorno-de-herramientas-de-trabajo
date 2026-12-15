@@ -46,9 +46,14 @@ manual-tests:
 		python3 -B "$$f" || exit 1; \
 	done
 
+# La prueba del guardián de equipo/habilidades es de pytest y nadie la ejecutaba
+# (pruebas-descubiertas la señalaba). Se le da su destino y entra en `todo`.
+guard-tests:
+	@python3 -m pytest -q equipo/habilidades/test_guard.py
+
 # Y una comprobación de que no queda ninguna prueba fuera: si aparece un test_*.py que ni
 # `prueba` ni `manual-tests` ejecutan, esto lo dice en vez de dejarlo criando polvo.
 pruebas-descubiertas:
 	@python3 -B bin/pruebas-descubiertas.py
 
-todo: prueba copias-estrictas copias-tests manual-tests pruebas-descubiertas
+todo: prueba copias-estrictas copias-tests manual-tests guard-tests pruebas-descubiertas
