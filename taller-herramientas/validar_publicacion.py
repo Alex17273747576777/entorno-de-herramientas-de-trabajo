@@ -138,13 +138,16 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
     elif cuerpo_urls:
         fallos.append("C11: hay URLs pero no hay sección de enlaces")
 
-    # C12 máximo de la casa · C16 tope de plataforma (solo si se nombra)
+    # C12 máximo de la casa · C16 rango de plataforma (solo si se nombra)
     n = len(texto)
     if n > maximo:
         fallos.append(f"C12: {n} caracteres superan el máximo de la casa ({maximo})")
-    tope = {"whatsapp": 63000, "facebook": 40000}.get(plataforma)
-    if tope and n > tope:
-        fallos.append(f"C16: {n} caracteres superan el tope de {plataforma} ({tope}): parte la pieza")
+    tramo = {"whatsapp": (50000, 84000), "facebook": (50000, 65000)}.get(plataforma)
+    if tramo:
+        if n > tramo[1]:
+            fallos.append(f"C16: {n} caracteres superan el máximo de {plataforma} ({tramo[1]}): parte la pieza")
+        elif n < tramo[0]:
+            fallos.append(f"C16: {n} caracteres no llegan al mínimo de {plataforma} ({tramo[0]})")
 
     # C14 mínimo de la casa (solo si se pide: la regla es de publicación, no de forma)
     if minimo and n < minimo:

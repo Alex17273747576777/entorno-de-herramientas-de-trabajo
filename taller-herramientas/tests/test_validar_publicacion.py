@@ -107,12 +107,16 @@ class Molde(unittest.TestCase):
         fallos = validar(pieza().replace("Publicación 07", "Publicación 7"))
         self.assertTrue(any(f.startswith("C1") for f in fallos), fallos)
 
-    def test_el_tope_de_facebook_se_caza(self):
-        grande = pieza() + ("relleno " * 6000)
-        self.assertTrue(any(f.startswith("C16") for f in validar(grande, "facebook")),
-                        "en Facebook el tope de plataforma (40.000) debe señalarse")
-        self.assertFalse(any(f.startswith("C16") for f in validar(grande, "archivo")),
-                         "sin plataforma con tope no se aplica C16")
+    def test_el_rango_de_facebook_se_caza(self):
+        # Facebook: 50.000–65.000. 70k se pasa; 55k entra.
+        pasado = pieza() + ("relleno " * 9000)
+        self.assertTrue(any(f.startswith("C16") for f in validar(pasado, "facebook")),
+                        "en Facebook, pasar de 65.000 debe señalarse")
+        vale = pieza() + ("x " * 27000)  # ~55.000 caracteres
+        self.assertFalse(any(f.startswith("C16") for f in validar(vale, "facebook")),
+                         "una pieza de ~55.000 no debe señalarse en Facebook")
+        self.assertFalse(any(f.startswith("C16") for f in validar(pasado, "archivo")),
+                         "sin plataforma no se aplica C16")
 
     def test_el_maximo_de_la_casa_se_caza(self):
         # nuevo máximo obligatorio: 84.000 caracteres
