@@ -160,6 +160,14 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
         if not re.search(r"^#{1,6}\s*[^\n]*" + sec, texto, re.MULTILINE | re.IGNORECASE):
             fallos.append(f"C17: falta la sección obligatoria «{sec}»")
 
+    # C22 versiones Meta (llevan «Compartir sin enlaces»): ningún token con forma de dominio,
+    # porque Meta puede convertirlo en enlace y retirar la entrada.
+    if "Compartir sin enlaces" in texto:
+        m = re.search(r"\b\w+(?:\.\w+)*\.(?:io|com|org|net|dev|app|moe|wiki|xyz|store|gg|tv|me|co)\b",
+                      texto, re.IGNORECASE)
+        if m:
+            fallos.append(f"C22: token con forma de dominio en versión Meta: «{m.group(0)}»")
+
     # C13 meta
     m = META.search(texto)
     if m:

@@ -128,6 +128,13 @@ class Molde(unittest.TestCase):
         sin_veredicto = pieza().replace("# ⚖️ Veredicto", "# Otra cosa")
         self.assertTrue(any(f.startswith("C17") for f in validar(sin_veredicto)), "falta Veredicto y debe fallar")
 
+    def test_la_version_meta_no_puede_llevar_dominios(self):
+        # C22: en Meta (lleva «Compartir sin enlaces»), ni Dispatchers.IO ni f-droid.org
+        meta = "# T\n\n## 📤 Compartir sin enlaces\n\nSe cita Dispatchers.IO y f-droid.org.\n"
+        self.assertTrue(any(f.startswith("C22") for f in validar(meta)), validar(meta))
+        limpia = "# T\n\n## 📤 Compartir sin enlaces\n\nSe cita el hilo de entrada/salida y F-Droid.\n"
+        self.assertFalse(any(f.startswith("C22") for f in validar(limpia)), "sin dominios no debe fallar")
+
     def test_el_mapa_que_promete_lo_que_no_hay_se_caza(self):
         # nueva comprobación C2b: el mapa no puede prometer secciones inexistentes
         rota = pieza().replace("├── 📊 Datos", "├── 🧪 Sección fantasma")

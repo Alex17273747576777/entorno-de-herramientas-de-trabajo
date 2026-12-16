@@ -40,6 +40,41 @@ Esta versión no lleva ningún enlace: es la que se publica en Meta (Facebook / 
 - Para la lista completa con enlaces, pídela en el grupo: se comparte en las versiones privadas."""
 
 
+NOMBRES_DOMINIO = {
+    "github.io": "GitHub Pages", "github.com": "GitHub", "gitlab.com": "GitLab", "codeberg.org": "Codeberg",
+    "f-droid.org": "F-Droid", "wikidata.org": "Wikidata", "musicbrainz.org": "MusicBrainz",
+    "developer.mozilla.org": "MDN", "python.org": "Python", "fmhy.net": "FMHY",
+    "dispatchers.io": "el hilo de entrada/salida", "dispatchers.main": "el hilo principal",
+    "android.com": "Android", "google.com": "Google", "youtube.com": "YouTube",
+    "reddit.com": "Reddit", "discord.gg": "Discord", "discord.com": "Discord",
+    "theindex.moe": "The Index", "wotaku.wiki": "Wotaku", "everythingmoe.com": "EverythingMoe",
+    "privateers.wiki": "Privateers", "thewiki.moe": "The Wiki", "rentry.org": "Rentry", "rentry.co": "Rentry",
+    "itch.io": "Itch", "archive.org": "Internet Archive", "kagi.com": "Kagi",
+    "api.github.com": "la API de GitHub",
+    "ooh.directory": "Ooh Directory", "indieblog.page": "IndieBlog", "theindex.fyi": "The Index",
+    "forumdirectory.com": "Forum Directory", "ibiblio.org": "ibiblio", "deletedcity.net": "Deleted City",
+    "href.cool": "href.cool", "ossinsight.io": "OSS Insight", "libhunt.com": "LibHunt", "bestofjs.org": "Best of JS",
+    "opensustain.tech": "OpenSustain", "git.news": "Git News", "disroot.org": "Disroot", "riseup.net": "Riseup",
+    "tchncs.de": "Tchncs", "systemli.org": "Systemli", "nolog.cz": "Nolog", "sr.ht": "sourcehut",
+    "fluffy-dollop-x5grwqr.github.dev": "el espacio de GitHub",
+}
+
+
+def neutraliza_dominios(texto: str) -> str:
+    """En las versiones Meta, ningún token con forma de dominio (aunque no lleve https://):
+    Meta puede convertirlos en enlace y retirarlos. Se sustituyen por su nombre llano."""
+    texto = texto.replace("Dispatchers.IO", "el hilo de entrada/salida").replace("Dispatchers.Main", "el hilo principal")
+    patron = re.compile(r"\b(\w+(?:\.\w+)*)\.(?:io|com|org|net|dev|app|moe|wiki|xyz|store|gg|tv|me|co)\b", re.IGNORECASE)
+
+    def rep(m):
+        completo = m.group(0).lower()
+        if completo in NOMBRES_DOMINIO:
+            return NOMBRES_DOMINIO[completo]
+        etiqueta = completo.split(".")[0]
+        return etiqueta[:1].upper() + etiqueta[1:]
+    return patron.sub(rep, texto)
+
+
 def rehacer_mapa(texto: str) -> str:
     """Tras recortar, el mapa se regenera con las secciones que de verdad quedan (máx 12)."""
     titulos = re.findall(r"^## (.+)$", texto, re.M)
@@ -58,13 +93,15 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
         print(f"  {pieza.name}: ya existen variantes (usa --forzar para regenerarlas)")
         return 0
 
-    # META: quitar todos los enlaces
+    # META: quitar todos los enlaces y neutralizar tokens con forma de dominio
     dominios = [nombre(u) for u in urls]
     meta = URL.sub(lambda m: nombre(m.group(0)), texto)
+    meta = neutraliza_dominios(meta)
     meta = re.sub(r"^## (?:🔗 Enlaces|📤 Compartir sin enlaces)\n.*?(?=\n---)",
                   seccion_sin_enlaces(dominios), meta, flags=re.S | re.M)
     meta = meta.replace("└── 🔗 Enlaces", "└── 📤 Compartir sin enlaces")
     meta = re.sub(r"★(\d[\d.,]*)", r"\1 estrellas", meta)
+    meta = neutraliza_dominios(meta)  # pasada final: la sección de compartir también
     meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.M)
     meta = meta.replace("# Publicación ", "# Publicación ", 1)
     meta, quitadas = recortar(meta)
