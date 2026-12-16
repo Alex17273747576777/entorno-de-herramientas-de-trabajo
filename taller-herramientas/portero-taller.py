@@ -103,5 +103,12 @@ if guia.is_dir() and validador.exists():
             malas.append(f"{f.name}: {otros[0]}")
     ok("publicaciones sin fallos del molde", not malas, "; ".join(malas[:2]))
 
+# 9 · reloj del sistema: la hora y la fecha, contrastadas con una fuente externa
+reloj = pathlib.Path(__file__).resolve().parent / "hora_mundial.py"
+if reloj.exists():
+    r = subprocess.run([sys.executable, str(reloj), "--comprobar"], capture_output=True, timeout=120)
+    ok("reloj y fecha verificados", r.returncode in (0, 2),
+       "sin red (no medido)" if r.returncode == 2 else ("DERIVA" if r.returncode == 1 else "coincide con fuente externa"))
+
 print(f"\nVEREDICTO: {'LISTO' if not fallos else f'{len(fallos)} fallo(s)'} · taller {TALLER}")
 sys.exit(0 if not fallos else 1)
