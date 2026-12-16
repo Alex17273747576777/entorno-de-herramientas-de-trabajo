@@ -47,20 +47,20 @@ def ficheros(carpeta: pathlib.Path):
     return salida
 
 
-def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0) -> str:
+def empujar(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0, podar: bool = False) -> str:
     """Una subida con reintento: un 422 (rama movida mientras se construía el commit) se reintenta
     una vez leyendo la rama de nuevo; nunca se fuerza el ref (force=False siempre)."""
     try:
-        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote)
+        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote, podar)
     except urllib.error.HTTPError as ex:
         if ex.code != 422:
             raise
         print("  aviso: 422 (la rama cambió mientras se preparaba); se reintenta una vez, sin forzar")
         _CACHE.clear()
-        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote)
+        return _empujar_una_vez(repo, carpeta, destino, mensaje, lote, podar)
 
 
-def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0) -> str:
+def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: str, lote: int = 0, podar: bool = False) -> str:
     """Sube la carpeta en commits de hasta `lote` ficheros (0 = todo en uno).
     Lotes pequeños evitan el error de la API con árboles enormes (medido: 502/400 con 1.075 entradas)."""
     tok = token()
@@ -94,6 +94,31 @@ def _empujar_una_vez(repo: str, carpeta: pathlib.Path, destino: str, mensaje: st
         if remoto.get("size") != len(local):
             raise SystemExit(f"FALLO: {e['path']} no coincide tras subir")
     print(f"LEÍDO DE VUELTA: {len(hechas)} ficheros OK · último commit {commit['sha']}")
+
+    if podar:
+        # Poda: elimina del remoto, SOLO bajo `destino`, los ficheros que ya no existen en local.
+        # Nunca poda la raíz del repositorio (destino vacío): sería borrar todo.
+        if not destino.strip("/"):
+            raise SystemExit("FALLO: --podar exige --destino (no se poda la raíz del repositorio)")
+        _CACHE.clear()
+        rama = _rama(repo, tok)
+        base_sha = rama["object"]["sha"]
+        base_tree = api(repo, tok, "GET", f"git/commits/{base_sha}")["tree"]["sha"]
+        arbol = api(repo, tok, "GET", f"git/trees/{base_tree}?recursive=1")
+        pref = destino.strip("/") + "/"
+        locales = {f"{pref}{f.relative_to(carpeta).as_posix()}" for f in lista}
+        sobran = [e["path"] for e in arbol["tree"] if e["type"] == "blob"
+                  and e["path"].startswith(pref) and e["path"] not in locales]
+        if sobran:
+            entradas = [{"path": p, "mode": "100644", "type": "blob", "sha": None} for p in sobran]
+            arbol2 = api(repo, tok, "POST", "git/trees", {"base_tree": base_tree, "tree": entradas})
+            c2 = api(repo, tok, "POST", "git/commits", {"message": f"poda: {len(sobran)} ficheros fuera de lugar en {pref}", "tree": arbol2["sha"], "parents": [base_sha]})
+            api(repo, tok, "PATCH", f"git/refs/heads/{rama['ref'].split('heads/')[-1]}", {"sha": c2["sha"], "force": False})
+            print(f"PODA: {len(sobran)} ficheros retirados del remoto · commit {c2['sha'][:8]}")
+            for p in sobran[:10]:
+                print("  -", p)
+        else:
+            print("PODA: nada que retirar (remoto y local coinciden bajo la ruta)")
     return commit["sha"]
 
 
@@ -124,6 +149,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo"); ap.add_argument("--carpeta"); ap.add_argument("--destino", default="")
     ap.add_argument("--lote", type=int, default=0, help="ficheros por commit (0 = todos)")
+    ap.add_argument("--podar", action="store_true", help="retira del remoto lo que ya no está en local (solo bajo --destino)")
     ap.add_argument("--mensaje", default="taller: herramientas verificadas del entorno local")
     ap.add_argument("--autoprueba", action="store_true")
     a = ap.parse_args()
@@ -131,7 +157,7 @@ def main() -> int:
         return autoprueba()
     if not (a.repo and a.carpeta):
         ap.error("faltan --repo o --carpeta")
-    empujar(a.repo, pathlib.Path(a.carpeta).resolve(), a.destino, a.mensaje, a.lote)
+    empujar(a.repo, pathlib.Path(a.carpeta).resolve(), a.destino, a.mensaje, a.lote, a.podar)
     return 0
 
 
