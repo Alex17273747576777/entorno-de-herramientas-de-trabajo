@@ -28,7 +28,7 @@ echo "  → $ENTORNO"
 echo "== 2 · publicaciones, en paralelo =="
 if [ -d "$GUIA/publicaciones" ]; then
   ls "$GUIA"/publicaciones/*.md 2>/dev/null | grep -v comentario | \
-    xargs -P 6 -n 1 sh -c 'r=$(python3 "$0" "$1" 2>&1 | grep -E "VERDE|ROJO" | head -1); echo "$(basename "$1"): $r"' "$H/validar_publicacion.py" | sort > "$TALLER/_trabajo/publicaciones-ultimo.txt"
+    xargs -P 6 -n 1 sh -c 'f="$1"; case "$f" in *META*) A="--minimo 0 --maximo 48000";; *PRIVADA*) A="--minimo 50000 --maximo 84000";; *) A="--minimo 50000 --maximo 84000";; esac; r=$(python3 "$0" "$f" $A 2>&1 | grep -E "VERDE|ROJO" | head -1); echo "$(basename "$f"): $r"' "$H/validar_publicacion.py" | sort > "$TALLER/_trabajo/publicaciones-ultimo.txt"
   sed 's/^/  /' "$TALLER/_trabajo/publicaciones-ultimo.txt"
 else
   echo "  (no hay carpeta de publicaciones)"

@@ -16,7 +16,7 @@ import os
 
 CAP = int(os.environ.get("META_CAP", "48000"))
 G = pathlib.Path.home() / "projects" / "guia-bandita" / "publicaciones"
-INICIO_CIERRE = re.compile(r"^## (?:📤 Compartir sin enlaces|❓ Preguntas frecuentes|🔗 Enlaces|🔍 Cómo se verificó|🧾 Lo que se probó|⚖️ Veredicto|🕳️ Huecos declarados|🔁 Actualización)", re.M)
+INICIO_CIERRE = re.compile(r"^## .*(?:Compartir sin enlaces|Preguntas frecuentes|🔗 Enlaces|Cómo se verificó|Lo que se probó|Veredicto|Huecos declarados|Actualización)", re.M)
 PARTE = re.compile(r"^# La Bandita \d+ · .*$", re.M)
 
 
@@ -35,9 +35,12 @@ def recortar(texto: str) -> tuple[str, list[str]]:
             quitadas.append(ultima.group(0)[:60])
             cuerpo = cuerpo[:ultima.start()].rstrip()
         else:
-            # respaldo: piezas con encabezados «## …» (no «# La Bandita»)
-            secciones = list(re.finditer(r"^## .*$", cuerpo, re.M))
-            if len(secciones) <= 2:
+            # respaldo: piezas con encabezados «## …» (no «# La Bandita»).
+            # NUNCA se toca lo anterior a la primera parte: la cabecera (mapa, en una página) se queda.
+            primera_parte = cuerpo.find("\n# La Bandita")
+            secciones = [m for m in re.finditer(r"^## .*$", cuerpo, re.M)
+                         if primera_parte == -1 or m.start() > primera_parte]
+            if len(secciones) <= 1:
                 break
             ultima = secciones[-1]
             quitadas.append(ultima.group(0)[:60])
