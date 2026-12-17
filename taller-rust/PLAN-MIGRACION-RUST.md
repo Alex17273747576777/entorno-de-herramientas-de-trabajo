@@ -107,8 +107,9 @@ Corpus: 100.000 líneas JSONL (~7 MB), salida idéntica byte a byte (comparada c
 
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las nueve herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 9 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `doctor`, `portero-taller`; más la biblioteca compartida `comun.rs` (JSON mínimo + clasificador Meta). **41 pruebas únicas** (49 ejecutadas: `comun` corre también dentro de `clasificar_arbol` y `portero-taller`), compiladas con `--edition 2021`.
+- `Makefile`: `make todo` compila las nueve herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 9 herramientas en la raíz: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `doctor`, `portero-taller`; más la biblioteca compartida `comun.rs` (JSON mínimo + clasificador Meta). **41 pruebas únicas** (49 ejecutadas: `comun` corre también dentro de `clasificar_arbol` y `portero-taller`), compiladas con `--edition 2021`.
+- 1 herramienta en `taller-cargo` (proyecto Cargo aparte, para crates externos): `hora_mundial` con `chrono =0.4.46`, `chrono-tz =0.10.4` y `ureq =3.6.0` (rustls). **5 pruebas propias** + las de `comun`; `Cargo.lock` commiteado para builds reproducibles con `--locked`.
 
 ## Lo que se midió hoy (fase 1)
 
