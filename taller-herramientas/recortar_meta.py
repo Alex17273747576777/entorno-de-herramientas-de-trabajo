@@ -47,6 +47,14 @@ def recortar(texto: str) -> tuple[str, list[str]]:
             cuerpo = cuerpo[:ultima.start()].rstrip()
         if cuerpo.endswith("---"):
             cuerpo = cuerpo[:-3].rstrip()
+    if len(cuerpo) + len(cierre) > CAP:
+        # último recurso: corta en un borde de párrafo (nunca a mitad de frase)
+        limite = CAP - len(cierre) - 1
+        if 0 < limite < len(cuerpo):
+            corte = cuerpo.rfind("\n\n", 0, limite)
+            if corte > 0:
+                quitadas.append("…" + cuerpo[corte:].strip()[:50])
+                cuerpo = cuerpo[:corte].rstrip()
     nota = ("\n\n**Nota de recorte para Meta (15-dic):** esta versión se recortó al límite medido de la "
             "plataforma (~49.166 caracteres; Meta cortó la entrada ahí). Se omitieron partes del cuerpo: "
             + " · ".join(q.strip().rstrip(".:") for q in quitadas) +

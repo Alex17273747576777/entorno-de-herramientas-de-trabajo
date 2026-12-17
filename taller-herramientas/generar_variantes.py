@@ -31,13 +31,10 @@ def nombre(u: str) -> str:
 
 def seccion_sin_enlaces(dominios: list[str]) -> str:
     lista = ", ".join(sorted(set(dominios))) if dominios else "ninguno"
-    return f"""## 📤 Compartir sin enlaces
+    return (f"## 📤 Compartir sin enlaces\n\n"
+            f"Versión sin enlaces para Meta. Recursos por nombre: {lista}. "
+            f"Búscalos en tu buscador; la lista completa está en las versiones privada y pública.")
 
-Esta versión no lleva ningún enlace: es la que se publica en Meta (Facebook / Instagram), donde los enlaces externos pueden retirarse.
-
-- Los recursos de esta pieza se citan por su nombre: {lista}. Escríbelo en tu buscador y llegarás a su página oficial.
-- Si un nombre no aparece, es que la pieza no lo citaba.
-- Para la lista completa con enlaces, pídela en el grupo: se comparte en las versiones privadas."""
 
 
 NOMBRES_DOMINIO = {
@@ -49,14 +46,12 @@ NOMBRES_DOMINIO = {
     "reddit.com": "Reddit", "discord.gg": "Discord", "discord.com": "Discord",
     "theindex.moe": "The Index", "wotaku.wiki": "Wotaku", "everythingmoe.com": "EverythingMoe",
     "privateers.wiki": "Privateers", "thewiki.moe": "The Wiki", "rentry.org": "Rentry", "rentry.co": "Rentry",
-    "itch.io": "Itch", "archive.org": "Internet Archive", "kagi.com": "Kagi",
-    "api.github.com": "la API de GitHub",
+    "itch.io": "Itch", "archive.org": "Internet Archive", "kagi.com": "Kagi", "api.github.com": "la API de GitHub",
     "ooh.directory": "Ooh Directory", "indieblog.page": "IndieBlog", "theindex.fyi": "The Index",
     "forumdirectory.com": "Forum Directory", "ibiblio.org": "ibiblio", "deletedcity.net": "Deleted City",
     "href.cool": "href.cool", "ossinsight.io": "OSS Insight", "libhunt.com": "LibHunt", "bestofjs.org": "Best of JS",
     "opensustain.tech": "OpenSustain", "git.news": "Git News", "disroot.org": "Disroot", "riseup.net": "Riseup",
     "tchncs.de": "Tchncs", "systemli.org": "Systemli", "nolog.cz": "Nolog", "sr.ht": "sourcehut",
-    "fluffy-dollop-x5grwqr.github.dev": "el espacio de GitHub",
 }
 
 
@@ -73,6 +68,49 @@ def neutraliza_dominios(texto: str) -> str:
         etiqueta = completo.split(".")[0]
         return etiqueta[:1].upper() + etiqueta[1:]
     return patron.sub(rep, texto)
+
+
+def tiempo_lectura(texto: str) -> str:
+    """Línea de tiempo de lectura atenta: ~200 palabras/min español, ~5,8 car/palabra."""
+    palabras = max(1, len(texto) // 6)
+    minutos = max(1, round(palabras / 200))
+    return f"⏱️ Tiempo estimado de lectura atenta: {minutos}–{minutos + 3} minutos"
+
+
+def anotar_tiempo(texto: str) -> str:
+    """Pone (o actualiza) la línea de tiempo de lectura justo debajo del título."""
+    linea = tiempo_lectura(texto)
+    if re.search(r"^⏱️ Tiempo estimado de lectura atenta:.*$", texto, re.M):
+        return re.sub(r"^⏱️ Tiempo estimado de lectura atenta:.*$", linea, texto, count=1, flags=re.M)
+    m = re.search(r"^# .+\n", texto, re.M)
+    if not m:
+        return texto
+    return texto[:m.end()] + "\n" + linea + "\n" + texto[m.end():]
+
+
+PALABRAS_VACIAS = {"una", "un", "el", "la", "los", "las", "de", "del", "y", "o", "en", "para", "por",
+                   "que", "con", "sin", "al", "lo", "su", "sus", "más", "como", "es", "son", "tu"}
+
+
+def hashtags(texto: str) -> str:
+    """Hashtags dinámicos de la pieza: del título (palabras útiles) + los de la casa."""
+    import unicodedata
+    m = re.search(r"^# .+$", texto, re.M)
+    titulo = m.group(0) if m else texto[:200]
+    palabras = re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]{4,}", titulo)
+    etiquetas = ["#LaBandita", "#SoftwareLibre"]
+    vistos = {e.lower() for e in etiquetas}
+    for w in palabras:
+        w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
+        if w in PALABRAS_VACIAS or len(w) < 5:
+            continue
+        tag = "#" + w
+        if tag not in vistos:
+            etiquetas.append(tag)
+            vistos.add(tag)
+        if len(etiquetas) >= 8:
+            break
+    return " ".join(etiquetas)
 
 
 def rehacer_mapa(texto: str) -> str:
@@ -97,11 +135,12 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
     dominios = [nombre(u) for u in urls]
     meta = URL.sub(lambda m: nombre(m.group(0)), texto)
     meta = neutraliza_dominios(meta)
-    meta = re.sub(r"^## (?:🔗 Enlaces|📤 Compartir sin enlaces)\n.*?(?=\n---)",
+    meta = re.sub(r"^## (?:🔗 Enlaces|📤 Compartir sin enlaces)\n.*?(?=^## |\n---|\Z)",
                   seccion_sin_enlaces(dominios), meta, flags=re.S | re.M)
     meta = meta.replace("└── 🔗 Enlaces", "└── 📤 Compartir sin enlaces")
     meta = re.sub(r"★(\d[\d.,]*)", r"\1 estrellas", meta)
     meta = neutraliza_dominios(meta)  # pasada final: la sección de compartir también
+    meta = meta.rstrip() + "\n\n" + hashtags(texto) + "\n"
     meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.M)
     meta = meta.replace("# Publicación ", "# Publicación ", 1)
     meta, quitadas = recortar(meta)
