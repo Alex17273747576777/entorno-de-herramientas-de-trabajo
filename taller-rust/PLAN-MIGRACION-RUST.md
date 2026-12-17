@@ -79,10 +79,23 @@ Corpus: pieza sintética de 87.108 caracteres (12 partes + cierre) repetida hast
 
 **Resultado: ~4,5× más rápido en Rust.** El tiempo de Python es en proceso; el de Rust incluye arranque y escritura del fichero.
 
+## Benchmark 5 (2026-12-17): anotador de emojis
+
+Corpus: 2.399.000 bytes. Salida equivalente a la de Python en las 12 piezas reales, con una diferencia intencional declarada: la línea de procedencia cita `anotar_emojis` (Rust) en vez de `anotar_emojis.py`.
+
+| Pasada | Rust (`rustc -O`) | Python |
+|---|---:|---:|
+| 1 | 153 ms | 1.260 ms |
+| 2 | 162 ms | 1.074 ms |
+| 3 | 147 ms | 1.215 ms |
+| **Mediana** | **153 ms** | **1.215 ms** |
+
+**Resultado: ~7,9× más rápido en Rust.**
+
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las cinco herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 5 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`; **24 pruebas unitarias** en total (2+2+2+14+4), compiladas con `--edition 2021`.
+- `Makefile`: `make todo` compila las seis herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 6 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`; **30 pruebas unitarias** en total (2+2+2+14+4+6), compiladas con `--edition 2021`.
 
 ## Lo que se midió hoy (fase 1)
 
