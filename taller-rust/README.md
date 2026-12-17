@@ -36,6 +36,7 @@ taller-rust/
 | `inventario_entorno` | inventario real de comandos y paquetes | raíz |
 | `generar_variantes` | variantes META y PRIVADA de una publicación | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
+| `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 
 ## Ejemplos de uso
 
