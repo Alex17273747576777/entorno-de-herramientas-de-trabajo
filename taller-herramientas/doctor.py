@@ -9,7 +9,6 @@ Qué no hace: no arregla nada. Diagnosticar y arreglar en el mismo gesto es lo
 Uso: python3 doctor.py [--raiz RUTA] [--autoprueba]
 """
 import argparse
-import os
 import pathlib
 import shutil
 import stat

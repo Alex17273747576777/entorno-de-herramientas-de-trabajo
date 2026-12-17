@@ -27,10 +27,10 @@ TOLERANCIA_S = 120
 
 def zona_sistema() -> str:
     try:
-        r = subprocess.run(["getprop", "persist.sys.timezone"], capture_output=True, text=True, timeout=10)
+        r = subprocess.run(["getprop", "persist.sys.timezone"], capture_output=True, text=True, timeout=10, check=False)
         if r.stdout.strip():
             return r.stdout.strip()
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110
         pass
     return datetime.datetime.now().astimezone().tzinfo.tzname(None) or "?"
 

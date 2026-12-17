@@ -9,15 +9,15 @@ Qué hace : quita PARTES ENTERAS del cuerpo (desde la última hacia atrás) hast
            una nota declarando qué partes se omitieron.
 Qué no hace: no corta a mitad de frase, no toca las versiones públicas ni privadas.
 """
+import os
 import pathlib
 import re
 import sys
-import os
 
 CAP = int(os.environ.get("META_CAP", "48000"))
 G = pathlib.Path.home() / "projects" / "guia-bandita" / "publicaciones"
-INICIO_CIERRE = re.compile(r"^## .*(?:Compartir sin enlaces|Preguntas frecuentes|🔗 Enlaces|Cómo se verificó|Lo que se probó|Veredicto|Huecos declarados|Actualización)", re.M)
-PARTE = re.compile(r"^# La Bandita \d+ · .*$", re.M)
+INICIO_CIERRE = re.compile(r"^## .*(?:Compartir sin enlaces|Preguntas frecuentes|🔗 Enlaces|Cómo se verificó|Lo que se probó|Veredicto|Huecos declarados|Actualización)", re.MULTILINE)
+PARTE = re.compile(r"^# La Bandita \d+ · .*$", re.MULTILINE)
 
 
 def recortar(texto: str) -> tuple[str, list[str]]:
@@ -38,7 +38,7 @@ def recortar(texto: str) -> tuple[str, list[str]]:
             # respaldo: piezas con encabezados «## …» (no «# La Bandita»).
             # NUNCA se toca lo anterior a la primera parte: la cabecera (mapa, en una página) se queda.
             primera_parte = cuerpo.find("\n# La Bandita")
-            secciones = [m for m in re.finditer(r"^## .*$", cuerpo, re.M)
+            secciones = [m for m in re.finditer(r"^## .*$", cuerpo, re.MULTILINE)
                          if primera_parte == -1 or m.start() > primera_parte]
             if len(secciones) <= 1:
                 break

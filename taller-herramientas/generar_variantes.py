@@ -18,9 +18,9 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from clasificar_enlaces_meta import clasifica  # noqa: E402
-from recortar_meta import recortar  # noqa: E402
-from validar_publicacion import validar  # noqa: E402
+from clasificar_enlaces_meta import clasifica
+from recortar_meta import recortar
+from validar_publicacion import validar
 
 URL = re.compile(r"https?://[^\s)\]>\"'`]+")
 
@@ -80,9 +80,9 @@ def tiempo_lectura(texto: str) -> str:
 def anotar_tiempo(texto: str) -> str:
     """Pone (o actualiza) la línea de tiempo de lectura justo debajo del título."""
     linea = tiempo_lectura(texto)
-    if re.search(r"^⏱️ Tiempo estimado de lectura atenta:.*$", texto, re.M):
-        return re.sub(r"^⏱️ Tiempo estimado de lectura atenta:.*$", linea, texto, count=1, flags=re.M)
-    m = re.search(r"^# .+\n", texto, re.M)
+    if re.search(r"^⏱️ Tiempo estimado de lectura atenta:.*$", texto, re.MULTILINE):
+        return re.sub(r"^⏱️ Tiempo estimado de lectura atenta:.*$", linea, texto, count=1, flags=re.MULTILINE)
+    m = re.search(r"^# .+\n", texto, re.MULTILINE)
     if not m:
         return texto
     return texto[:m.end()] + "\n" + linea + "\n" + texto[m.end():]
@@ -95,7 +95,7 @@ PALABRAS_VACIAS = {"una", "un", "el", "la", "los", "las", "de", "del", "y", "o",
 def hashtags(texto: str) -> str:
     """Hashtags dinámicos de la pieza: del título (palabras útiles) + los de la casa."""
     import unicodedata
-    m = re.search(r"^# .+$", texto, re.M)
+    m = re.search(r"^# .+$", texto, re.MULTILINE)
     titulo = m.group(0) if m else texto[:200]
     palabras = re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]{4,}", titulo)
     etiquetas = ["#LaBandita", "#SoftwareLibre"]
@@ -115,10 +115,10 @@ def hashtags(texto: str) -> str:
 
 def rehacer_mapa(texto: str) -> str:
     """Tras recortar, el mapa se regenera con las secciones que de verdad quedan (máx 12)."""
-    titulos = re.findall(r"^## (.+)$", texto, re.M)
+    titulos = re.findall(r"^## (.+)$", texto, re.MULTILINE)
     lineas = ["⚡ En una página"] + [t for t in titulos if "En una página" not in t][:11]
     arbol = "\n".join(("├── " if i < len(lineas) - 1 else "└── ") + t for i, t in enumerate(lineas))
-    return re.sub(r"🗺️[^\n]*\n.*?\n\n", f"🗺️ Mapa de esta guía\n\n{arbol}\n\n", texto, count=1, flags=re.S)
+    return re.sub(r"🗺️[^\n]*\n.*?\n\n", f"🗺️ Mapa de esta guía\n\n{arbol}\n\n", texto, count=1, flags=re.DOTALL)
 
 
 def generar(pieza: pathlib.Path, forzar: bool) -> int:
@@ -136,12 +136,12 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
     meta = URL.sub(lambda m: nombre(m.group(0)), texto)
     meta = neutraliza_dominios(meta)
     meta = re.sub(r"^## (?:🔗 Enlaces|📤 Compartir sin enlaces)\n.*?(?=^## |\n---|\Z)",
-                  seccion_sin_enlaces(dominios), meta, flags=re.S | re.M)
+                  seccion_sin_enlaces(dominios), meta, flags=re.DOTALL | re.MULTILINE)
     meta = meta.replace("└── 🔗 Enlaces", "└── 📤 Compartir sin enlaces")
     meta = re.sub(r"★(\d[\d.,]*)", r"\1 estrellas", meta)
     meta = neutraliza_dominios(meta)  # pasada final: la sección de compartir también
     meta = meta.rstrip() + "\n\n" + hashtags(texto) + "\n"
-    meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.M)
+    meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.MULTILINE)
     meta = meta.replace("# Publicación ", "# Publicación ", 1)
     meta, quitadas = recortar(meta)
     while len(meta) > 48000:  # la nota de recorte también ocupa: se recorta hasta caber
@@ -167,7 +167,7 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
     for f, minimo, maximo in ((meta_f, 0, 48000), (priv_f, 40000, 84000)):
         t = f.read_text(encoding="utf-8")
         fallos = validar(t, "archivo", minimo=minimo, maximo=maximo) if minimo else validar(t, "archivo", maximo=maximo)
-        n = len(URL.findall(re.sub(r"```.*?```", "", t, flags=re.S)))
+        n = len(URL.findall(re.sub(r"```.*?```", "", t, flags=re.DOTALL)))
         print(f"  {f.name:48s} {len(t):6d} car. · {n:3d} URLs · "
               + ("VERDE" if not fallos else "ROJO: " + fallos[0][:60])
               + (f" · recortadas {len(quitadas)} partes" if quitadas else ""))

@@ -149,7 +149,7 @@ def main() -> int:
             cmd += d["modificados"] + d["añadidos"]
             if destino:
                 print("     aviso: --destino no se usa al subir con empujar_por_api (rutas relativas a la raíz)")
-            r = subprocess.run(cmd, capture_output=True, text=True)
+            r = subprocess.run(cmd, capture_output=True, text=True, check=False)
             print("     ", (r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr) else "sin salida")
         elif a.sincronizar == "bajar":
             if d["modificados"] and not a.forzar:
