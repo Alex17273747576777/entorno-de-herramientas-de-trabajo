@@ -22,7 +22,7 @@
 | 0 | Plan | este documento | hecho |
 | 1 | Piloto: `contar_herramientas.rs` | compila, 2 pruebas, binario 574 KB | **hecho** |
 | 2 | Texto: `clasificar_enlaces.rs` (+ validador pendiente) | compila, 2 pruebas, **~8,9× más rápido** que Python | **hecho (clasificador)** |
-| 3 | Herramientas de red: espejo y empujador | 2 binarios + pruebas | pendiente |
+| 3 | Red asíncrona: `red-async` (sockets, pool, carga) | compila, 2 pruebas, **10.000 peticiones · 0 errores · ~3.016 pet/s** | **hecho** (bindings pendientes) |
 | 4 | Benchmarks Rust vs Python | informe con tiempo, memoria y estabilidad | **en curso** (ver abajo) |
 | 5 | Integración: `retomar.sh` y el portero usan los binarios Rust | scripts actualizados | pendiente |
 
