@@ -1,6 +1,6 @@
 # Makefile del taller Rust · compila y prueba todas las herramientas.
 BIN := bin
-FUENTES := $(wildcard *.rs)
+FUENTES := $(filter-out comun.rs,$(wildcard *.rs))
 BINARIOS := $(patsubst %.rs,$(BIN)/%,$(FUENTES))
 
 todo: $(BINARIOS)
@@ -12,7 +12,7 @@ $(BIN)/%: %.rs
 
 pruebas:
 	@mkdir -p $(BIN)
-	@for f in $(FUENTES); do \
+	@for f in $(wildcard *.rs); do \
 	  n=$$(basename $$f .rs); \
 	  echo "== pruebas de $$n"; \
 	  rustc --edition 2021 --test $$f -o $(BIN)/test-$$n && $(BIN)/test-$$n | grep 'test result'; \

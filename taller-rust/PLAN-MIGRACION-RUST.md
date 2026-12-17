@@ -92,10 +92,23 @@ Corpus: 2.399.000 bytes. Salida equivalente a la de Python en las 12 piezas real
 
 **Resultado: ~7,9× más rápido en Rust.**
 
+## Benchmark 6 (2026-12-17): clasificador de árbol
+
+Corpus: 100.000 líneas JSONL (~7 MB), salida idéntica byte a byte (comparada con `cmp`).
+
+| Pasada | Rust (`rustc -O`) | Python |
+|---|---:|---:|
+| 1 | 7.693 ms | 9.562 ms |
+| 2 | 5.615 ms | 19.909 ms |
+| 3 | 4.739 ms | 11.689 ms |
+| **Mediana** | **5.615 ms** | **11.689 ms** |
+
+**Resultado: ~2,1× más rápido en Rust.** Aquí domina la escritura del JSON de salida; la variación entre pasadas es alta (carga del aparato), por eso se dan las tres mediciones.
+
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las seis herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 6 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`; **30 pruebas unitarias** en total (2+2+2+14+4+6), compiladas con `--edition 2021`.
+- `Makefile`: `make todo` compila las siete herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 7 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`; más la biblioteca compartida `comun.rs` (JSON mínimo + clasificador Meta). **36 pruebas únicas** (40 ejecutadas: `comun` corre también dentro de `clasificar_arbol`), compiladas con `--edition 2021`.
 
 ## Lo que se midió hoy (fase 1)
 
