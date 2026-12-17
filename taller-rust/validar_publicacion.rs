@@ -102,7 +102,7 @@ fn es_titulo_espacio(linea: &str) -> bool {
 }
 
 /// Extrae las URLs igual que `https?://[^\s)\]>\"'\`]+`.
-fn extraer_urls(texto: &str) -> Vec<String> {
+pub fn extraer_urls(texto: &str) -> Vec<String> {
     let mut salida = Vec::new();
     let mut i = 0;
     while i < texto.len() {
@@ -132,7 +132,7 @@ fn extraer_urls(texto: &str) -> Vec<String> {
 }
 
 /// Quita los bloques ```…``` (no codicioso, también en varias líneas).
-fn quitar_bloques_codigo(texto: &str) -> String {
+pub fn quitar_bloques_codigo(texto: &str) -> String {
     let mut salida = String::new();
     let mut resto = texto;
     loop {

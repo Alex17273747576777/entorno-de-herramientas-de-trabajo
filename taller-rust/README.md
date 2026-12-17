@@ -1,0 +1,99 @@
+# taller-rust · migración del taller a Rust
+
+Herramientas Rust del taller de La Bandita, con equivalencia demostrada frente a sus originales en Python.
+
+## Estructura
+
+```
+taller-rust/
+├── comun.rs                  biblioteca compartida (JSON, clasificador Meta, sistema)
+├── Makefile                  compila y prueba todas las herramientas de la raíz
+├── *.rs                      herramientas std-only (rustc a pelo, sin crates)
+├── taller-cargo/             proyecto Cargo aparte, solo para herramientas con crates
+│   ├── Cargo.toml            dependencias fijadas exactas
+│   ├── Cargo.lock            build reproducible (--locked)
+│   └── src/bin/hora_mundial.rs
+└── PLAN-MIGRACION-RUST.md    plan, fases y benchmarks medidos
+```
+
+- **Raíz**: solo biblioteca estándar, compiladas con `rustc --edition 2021`.
+- **`taller-cargo`**: crates externos aislados; si uno se rompe, no afecta al núcleo.
+- **Regla**: ninguna versión Python se retira hasta que su equivalente Rust pase las mismas pruebas con la misma salida.
+
+## Herramientas migradas
+
+| Herramienta | Qué hace | Dónde |
+|---|---|---|
+| `contar_herramientas` | cuenta programas y módulos del taller | raíz |
+| `clasificar_enlaces` | categoría de riesgo de cada URL | raíz |
+| `revisar_texto` | ortografía determinista, emojis y dominios | raíz |
+| `validar_publicacion` | el molde de La Bandita (C1–C22) | raíz |
+| `recortar_meta` | recorta versiones Meta conservando el cierre | raíz |
+| `anotar_emojis` | índice de emojis de cada pieza | raíz |
+| `clasificar_arbol` | árbol de índices: actuales / anteriores / beta | raíz |
+| `doctor` | diagnóstico del entorno del taller | raíz |
+| `portero-taller` | precondiciones antes de trabajar | raíz |
+| `inventario_entorno` | inventario real de comandos y paquetes | raíz |
+| `generar_variantes` | variantes META y PRIVADA de una publicación | raíz |
+| `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
+
+## Ejemplos de uso
+
+```bash
+# Compilar y probar las herramientas de la raíz
+cd taller-rust && make todo && make pruebas
+
+# Validar una publicación (0 = verde · 1 = rojo · 2 = uso)
+./bin/validar_publicacion ~/projects/guia-bandita/publicaciones/01-empezar-aqui.md whatsapp
+
+# Generar sus variantes Meta y privada (no toca la original)
+./bin/generar_variantes ~/projects/guia-bandita/publicaciones/01-empezar-aqui.md --forzar
+
+# Diagnóstico del entorno y del taller
+./bin/doctor --raiz "$HOME/projects/entorno-de-herramientas-de-trabajo"
+./bin/portero-taller
+
+# Inventario del entorno (se genera, no se recuerda)
+./bin/inventario_entorno --salida INVENTARIO-ENTORNO.md
+
+# Hora del mundo y comprobación del reloj (proyecto Cargo)
+cd taller-cargo && cargo run --locked --bin hora_mundial -- --comprobar
+```
+
+## Diagrama de flujo · `generar_variantes`
+
+```
+PIEZA.md (pública, no se toca)
+   │
+   ├─► extraer URLs ──► clasifica() de comun ──► SEGURO / REVISAR / ALTO RIESGO
+   │
+   ├─► META: cada URL ──► su nombre de dominio
+   │         neutraliza_dominios()  (dos pasadas)
+   │         reemplazar sección de enlaces ──► «📤 Compartir sin enlaces»
+   │         hashtags() ──► recortar_meta::recortar() hasta 48.000
+   │         ──► PIEZA-META.md ──► validar_publicacion::validar()
+   │
+   └─► PRIVADA: solo se conservan las URLs SEGURO; el resto, por nombre
+             ──► PIEZA-PRIVADA.md ──► validar_publicacion::validar()
+```
+
+## API de `comun.rs`
+
+| Símbolo | Firma | Para qué |
+|---|---|---|
+| `Json` | `enum` con `parse(&str)`, `to_pretty()`, `get(clave)`, `as_str()`, `as_i64()` | JSON mínimo, misma salida que `json.dumps(indent=1)` |
+| `Json::obj` / `Json::str` / `Json::int` | constructores | armar informes |
+| `clasifica` | `(&str) -> (&'static str, &'static str)` | categoría Meta de una URL y su motivo |
+| `cual` | `(&str) -> Option<PathBuf>` | buscar en PATH (`shutil.which`) |
+| `permisos` | `(&Path) -> u32` | permisos octales (0o600…) |
+| `libre_kb` | `(&Path) -> u64` | espacio libre en KB (`df -k`) |
+| `corre` | `(&str, &[&str]) -> (bool, Vec<String>)` | ejecutar y capturar la primera línea |
+
+`comun` es la única fuente de estas utilidades; cada herramienta lo incluye con `mod comun;` (o `#[path]` desde `taller-cargo`). Sus propias pruebas corren dentro de cada herramienta que lo incluye.
+
+## Convenciones
+
+- Edición 2021. En la raíz, cero dependencias externas.
+- Cada herramienta: pruebas unitarias, equivalencia con Python y benchmark medido antes de darla por migrada.
+- Los binarios no se suben: `make limpiar` los regenera.
+- Lo no medido se declara: nunca se aprueba por silencio.
