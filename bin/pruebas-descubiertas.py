@@ -19,6 +19,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 # Carpetas cuyas pruebas las ejecuta un destino del Makefile, con el destino que las cubre.
 CUBIERTAS = {
     "tests": "prueba",
+    "taller-herramientas/tests": "taller-tests",
     "proyectos/gltools-reborn/herramientas": "copias-tests",
     "proyectos/la-bandita/manual-v0.0.1": "manual-tests",
 }

@@ -1,4 +1,4 @@
-.PHONY: prueba medir manual-tests pruebas-descubiertas limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
+.PHONY: prueba medir manual-tests taller-tests pruebas-descubiertas limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
 
 prueba:
 	python3 tests/pruebas.py
@@ -51,9 +51,15 @@ manual-tests:
 guard-tests:
 	@python3 -m pytest -q equipo/habilidades/test_guard.py
 
+# Las pruebas de taller-herramientas tampoco tenían destino (pruebas-descubiertas
+# las señalaba) y además importaban un paquete `herramientas` que no existe: el
+# módulo vive en taller-herramientas/, que ya está en sys.path.
+taller-tests:
+	@python3 -B -m unittest discover -s taller-herramientas/tests -p "test_*.py" -v
+
 # Y una comprobación de que no queda ninguna prueba fuera: si aparece un test_*.py que ni
 # `prueba` ni `manual-tests` ejecutan, esto lo dice en vez de dejarlo criando polvo.
 pruebas-descubiertas:
 	@python3 -B bin/pruebas-descubiertas.py
 
-todo: prueba copias-estrictas copias-tests manual-tests guard-tests pruebas-descubiertas
+todo: prueba copias-estrictas copias-tests manual-tests guard-tests taller-tests pruebas-descubiertas

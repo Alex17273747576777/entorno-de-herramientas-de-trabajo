@@ -13,7 +13,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from herramientas.validar_publicacion import validar  # noqa: E402
+from validar_publicacion import validar  # noqa: E402
 
 
 def pieza(extra: str = "", firma=True, url="https://ejemplo.org/app") -> str:

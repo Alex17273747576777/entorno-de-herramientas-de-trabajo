@@ -8,7 +8,7 @@ import unittest
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from herramientas.revisar_contenido import (  # noqa: E402
+from revisar_contenido import (  # noqa: E402
     densidad, emojis, ortografia, puntos_enlaces, tonos)
 
 BUENA = """# Pieza de prueba
