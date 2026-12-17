@@ -66,10 +66,23 @@ Corpus: las 12 piezas de `guia-bandita` repetidas hasta **2.399.000 bytes**. Mis
 
 **Resultado: ~4,9× más rápido en Rust** (medianas), con salida idéntica. El corpus pequeño (47.980 bytes) da ~7× por el arranque de Python; en 2,4 MB la ventaja se estabiliza en ~4–5×.
 
+## Benchmark 4 (2026-12-17): recortador Meta
+
+Corpus: pieza sintética de 87.108 caracteres (12 partes + cierre) repetida hasta **2.613.240 bytes**. Salida idéntica byte a byte en la pieza de 87k (87.108 → 45.389, 5 partes omitidas).
+
+| Pasada | Rust (`rustc -O`) | Python |
+|---|---:|---:|
+| 1 | 130 ms | 570 ms |
+| 2 | 115 ms | 579 ms |
+| 3 | 127 ms | 552 ms |
+| **Mediana** | **127 ms** | **570 ms** |
+
+**Resultado: ~4,5× más rápido en Rust.** El tiempo de Python es en proceso; el de Rust incluye arranque y escritura del fichero.
+
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las cuatro herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 4 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`; **20 pruebas unitarias** en total (2+2+2+14), compiladas con `--edition 2021`.
+- `Makefile`: `make todo` compila las cinco herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 5 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`; **24 pruebas unitarias** en total (2+2+2+14+4), compiladas con `--edition 2021`.
 
 ## Lo que se midió hoy (fase 1)
 
