@@ -40,6 +40,24 @@ Corpus: todas las publicaciones concatenadas, **2.211.600 bytes**. Mismo fichero
 **Resultado: ~8,9× más rápido en Rust**, con **salida idéntica** (88 URLs · ALTO RIESGO 6 · REVISAR 52 · SEGURO 30).
 Lo que no se midió: memoria máxima (el entorno no tiene `/usr/bin/time -v`); se declara y se medirá con `dumpsys meminfo` si hace falta. La estabilidad: 3 pasadas sin errores.
 
+## Benchmark 2 (2026-12-17): revisor de texto
+
+Corpus: el mismo, **2.153.764 caracteres**. Rust (`revisar_texto.rs`) contra Python (`revisar_contenido.py`, que incluye aspell).
+
+| Pasada | Rust | Python |
+|---|---:|---:|
+| 1 | 467 ms | 24.105 ms |
+| 2 | 564 ms | 22.510 ms |
+| 3 | 371 ms | 22.750 ms |
+| **Mediana** | **467 ms** | **22.750 ms** |
+
+**Resultado: ~48,7× más rápido en Rust.** Rust encontró 323 incidencias de puntuación, 6 palabras repetidas, 7 emojis sin declarar y 123 dominios. La diferencia tan grande se explica: Python lanza aspell como subproceso por cada pasada; Rust hace solo las comprobaciones deterministas en memoria. (No se compara lo mismo al 100 %: se declara.)
+
+## El taller Rust
+
+- `Makefile`: `make todo` compila las tres herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 3 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`; 6 pruebas unitarias en total.
+
 ## Lo que se midió hoy (fase 1)
 
 - Compilador: `rustc 1.100.1`.
