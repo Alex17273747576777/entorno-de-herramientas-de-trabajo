@@ -99,6 +99,14 @@ DICCIONARIO_EMOJIS = {
     "🤝": "acuerdo o ayuda",
     "🧑": "persona",
     "🧬": "arquitectura o genealogía",
+    "⚔": "conflicto o lucha",
+    "⛓": "cadena o esclavitud",
+    "🌤": "esperanza o clima",
+    "🌾": "cosecha o abundancia",
+    "🐜": "trabajo pequeño o constancia",
+    "💰": "dinero",
+    "🕊": "paz o libertad",
+    "🚶": "camino o paso",
 }
 
 TONOS = {
