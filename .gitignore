@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .tmp-prueba.md
 .venv/
+taller-rust/bin/
 
 # Credenciales y llaves: jamás viajan al remoto (mandato del dueño).
 .cerox-keys/

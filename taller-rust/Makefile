@@ -8,14 +8,14 @@ todo: $(BINARIOS)
 $(BIN)/%: %.rs
 	@mkdir -p $(BIN)
 	@echo "  rustc -O $<"
-	@rustc -O $< -o $@
+	@rustc --edition 2021 -O $< -o $@
 
 pruebas:
 	@mkdir -p $(BIN)
 	@for f in $(FUENTES); do \
 	  n=$$(basename $$f .rs); \
 	  echo "== pruebas de $$n"; \
-	  rustc --test $$f -o $(BIN)/test-$$n && $(BIN)/test-$$n | tail -1; \
+	  rustc --edition 2021 --test $$f -o $(BIN)/test-$$n && $(BIN)/test-$$n | grep 'test result'; \
 	done
 
 limpiar:

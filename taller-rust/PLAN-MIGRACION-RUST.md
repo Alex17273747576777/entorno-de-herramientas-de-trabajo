@@ -21,7 +21,7 @@
 |---|---|---|---|
 | 0 | Plan | este documento | hecho |
 | 1 | Piloto: `contar_herramientas.rs` | compila, 2 pruebas, binario 574 KB | **hecho** |
-| 2 | Texto: `clasificar_enlaces.rs` (+ validador pendiente) | compila, 2 pruebas, **~8,9× más rápido** que Python | **hecho (clasificador)** |
+| 2 | Texto: `clasificar_enlaces.rs` + `validar_publicacion.rs` | compilan, 16 pruebas, **~8,9×** (clasificador) y **~4,9×** (validador) más rápidos que Python | **hecho** |
 | 3 | Red asíncrona: `red-async` (sockets, pool, carga) | compila, 2 pruebas, **10.000 peticiones · 0 errores · ~3.016 pet/s** | **hecho** (bindings pendientes) |
 | 4 | Benchmarks Rust vs Python | informe con tiempo, memoria y estabilidad | **en curso** (ver abajo) |
 | 5 | Integración: `retomar.sh` y el portero usan los binarios Rust | scripts actualizados | pendiente |
@@ -53,10 +53,23 @@ Corpus: el mismo, **2.153.764 caracteres**. Rust (`revisar_texto.rs`) contra Pyt
 
 **Resultado: ~48,7× más rápido en Rust.** Rust encontró 323 incidencias de puntuación, 6 palabras repetidas, 7 emojis sin declarar y 123 dominios. La diferencia tan grande se explica: Python lanza aspell como subproceso por cada pasada; Rust hace solo las comprobaciones deterministas en memoria. (No se compara lo mismo al 100 %: se declara.)
 
+## Benchmark 3 (2026-12-17): validador de publicación
+
+Corpus: las 12 piezas de `guia-bandita` repetidas hasta **2.399.000 bytes**. Misma salida en los 12 ficheros originales (comparada línea a línea).
+
+| Pasada | Rust (`rustc -O`) | Python |
+|---|---:|---:|
+| 1 | 1.183 ms | 5.845 ms |
+| 2 | 1.217 ms | 5.877 ms |
+| 3 | 1.080 ms | 3.531 ms |
+| **Mediana** | **1.183 ms** | **5.845 ms** |
+
+**Resultado: ~4,9× más rápido en Rust** (medianas), con salida idéntica. El corpus pequeño (47.980 bytes) da ~7× por el arranque de Python; en 2,4 MB la ventaja se estabiliza en ~4–5×.
+
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las tres herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 3 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`; 6 pruebas unitarias en total.
+- `Makefile`: `make todo` compila las cuatro herramientas; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 4 herramientas: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`; **20 pruebas unitarias** en total (2+2+2+14), compiladas con `--edition 2021`.
 
 ## Lo que se midió hoy (fase 1)
 
