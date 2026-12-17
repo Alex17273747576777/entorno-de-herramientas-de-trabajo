@@ -117,13 +117,7 @@ TONOS = {
     "exhortativo": ["debes", "haz ", "no uses", "prueba ", "escribe ", "revisa"],
     "humor": ["meme", "broma", "jeje", "😄", "chiste"],
 }
-TERMINOS_TECNICOS = set("""gradle json kotlin android androidx apk apksigner aapt aapt2 adb shizuku termux
-sqlite jsonl json sha sha256 head commit repo readme issue issues pr ci sdk jvm aar jar xml md yaml
-github gitlab codeberg fdroid f-droid webdav nostr protobuf hls dash mpv ssiv coil okhttp sq sqm pid
-uid ip dns vpn tls https http url api cli ui ux ram oom gc anr png jpg webp gif pdf html css js ts kt
-go rust python bash shell script toolchain rootfs proot chroot daemon blocker r8 agp gms saf uri
-imei mac gpu cpu soc selinux vulkan opengl ndk cmake ninja jansi weblate spdx cc0 cc-by gpl mit
-""".split())
+TERMINOS_TECNICOS = {"gradle", "json", "kotlin", "android", "androidx", "apk", "apksigner", "aapt", "aapt2", "adb", "shizuku", "termux", "sqlite", "jsonl", "sha", "sha256", "head", "commit", "repo", "readme", "issue", "issues", "pr", "ci", "sdk", "jvm", "aar", "jar", "xml", "md", "yaml", "github", "gitlab", "codeberg", "fdroid", "f-droid", "webdav", "nostr", "protobuf", "hls", "dash", "mpv", "ssiv", "coil", "okhttp", "sq", "sqm", "pid", "uid", "ip", "dns", "vpn", "tls", "https", "http", "url", "api", "cli", "ui", "ux", "ram", "oom", "gc", "anr", "png", "jpg", "webp", "gif", "pdf", "html", "css", "js", "ts", "kt", "go", "rust", "python", "bash", "shell", "script", "toolchain", "rootfs", "proot", "chroot", "daemon", "blocker", "r8", "agp", "gms", "saf", "uri", "imei", "mac", "gpu", "cpu", "soc", "selinux", "vulkan", "opengl", "ndk", "cmake", "ninja", "jansi", "weblate", "spdx", "cc0", "cc-by", "gpl", "mit"}
 
 EMOJI = re.compile("[" 
     "\U0001F300-\U0001FAFF"
@@ -138,9 +132,9 @@ def sin_codigo(texto: str) -> str:
     """Sustituye el código por testigos (no lo borra: borrarlo pegaría palabras y crearía
     falsos «espacio antes de puntuación»). Bloques ``` → salto; en línea `x` → «código»;
     líneas indentadas → fuera."""
-    texto = re.sub(r"```.*?```", "\n", texto, flags=re.S)
+    texto = re.sub(r"```.*?```", "\n", texto, flags=re.DOTALL)
     texto = re.sub(r"`[^`\n]+`", "«código»", texto)
-    texto = re.sub(r"^(?: {4,}|\t)\S.*$", "", texto, flags=re.M)
+    texto = re.sub(r"^(?: {4,}|\t)\S.*$", "", texto, flags=re.MULTILINE)
     return texto
 
 
@@ -167,7 +161,7 @@ def ortografia(texto: str) -> dict:
     desconocidas = []
     try:
         r = subprocess.run(["aspell", "-l", "es", "--list"], input=cuerpo, capture_output=True,
-                           text=True, timeout=120)
+                           text=True, timeout=120, check=False)
         for w in r.stdout.split():
             base = w.lower().strip(".,;:()«»\"'")
             if len(base) < 3 or any(c.isdigit() for c in base) or "_" in base:
@@ -185,7 +179,7 @@ def ortografia(texto: str) -> dict:
 
 # ---------------- tonos ----------------
 def secciones(texto: str) -> list[tuple[str, str]]:
-    trozos = re.split(r"^#{1,6}\s*(.+)$", texto, flags=re.M)
+    trozos = re.split(r"^#{1,6}\s*(.+)$", texto, flags=re.MULTILINE)
     salida = []
     for i in range(1, len(trozos) - 1, 2):
         salida.append((trozos[i].strip(), trozos[i + 1]))

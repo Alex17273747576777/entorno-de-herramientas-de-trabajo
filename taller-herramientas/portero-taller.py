@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: N999
 """portero-taller.py · impide trabajar en un taller que no está en condiciones.
 
 Qué hace : comprueba las precondiciones REALES antes de cualquier trabajo pesado y
@@ -36,7 +37,7 @@ def ok(nombre, bien, detalle=""):
 
 def corre(cmd):
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False)
         return r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[:1]
     except Exception as e:  # noqa: BLE001
         return False, [str(e)[:60]]
@@ -92,7 +93,7 @@ if guia.is_dir() and validador.exists():
         if "comentario" in f.name:
             continue  # un comentario fijado no es una publicación completa
         r = subprocess.run([sys.executable, str(validador), str(f), "--json"],
-                           capture_output=True, text=True, timeout=60)
+                           capture_output=True, text=True, timeout=60, check=False)
         try:
             datos = json.loads(r.stdout)
         except Exception:  # noqa: BLE001
@@ -106,7 +107,7 @@ if guia.is_dir() and validador.exists():
 # 9 · reloj del sistema: la hora y la fecha, contrastadas con una fuente externa
 reloj = pathlib.Path(__file__).resolve().parent / "hora_mundial.py"
 if reloj.exists():
-    r = subprocess.run([sys.executable, str(reloj), "--comprobar"], capture_output=True, timeout=120)
+    r = subprocess.run([sys.executable, str(reloj), "--comprobar"], capture_output=True, timeout=120, check=False)
     ok("reloj y fecha verificados", r.returncode in (0, 2),
        "sin red (no medido)" if r.returncode == 2 else ("DERIVA" if r.returncode == 1 else "coincide con fuente externa"))
 

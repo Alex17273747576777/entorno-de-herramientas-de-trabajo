@@ -5,7 +5,10 @@ Este módulo nació de un caso real: diez publicaciones (31 a 40) que declaraban
 Un archivo largo no es una pieza larga.
 """
 from __future__ import annotations
-import collections, re
+
+import collections
+import re
+
 from . import medicion
 
 RELLENO_TOLERADO = 8.0   # % de caracteres repetidos que se acepta (recap legítimo)
@@ -40,7 +43,7 @@ def prosa_unica(ruta: str) -> int:
 def frase_repetida(ruta: str, n: int = 6) -> str | None:
     """Detecta muletillas de plantilla: la misma frase inicial n veces o más."""
     texto = medicion.leer(ruta)
-    frases = re.findall(r"^[^.\n]{60,140}\.", texto, flags=re.M)
+    frases = re.findall(r"^[^.\n]{60,140}\.", texto, flags=re.MULTILINE)
     cuenta = collections.Counter(re.sub(r"\s+", " ", f).strip() for f in frases)
     for frase, c in cuenta.most_common(1):
         if c >= n:

@@ -4,7 +4,8 @@ Regla de oro: medir el CUERPO, no el archivo. Un encabezado de 200 caracteres
 y siete párrafos repetidos no son una pieza de 46.000 caracteres.
 """
 from __future__ import annotations
-import re, unicodedata
+
+import re
 
 MIN_FACEBOOK = 45_000   # mínimo declarado en CIMIENTOS
 MAX_SANO     = 62_000   # por encima de esto, casi siempre es relleno
@@ -26,7 +27,7 @@ def leer(ruta: str) -> str:
 
 def sin_encabezado(texto: str) -> str:
     """Quita líneas de título markdown (#) que no son prosa."""
-    return re.sub(r"^#{1,6} .*$", "", texto, flags=re.M)
+    return re.sub(r"^#{1,6} .*$", "", texto, flags=re.MULTILINE)
 
 
 def parrafos(texto: str, minimo: int = 120) -> list[str]:

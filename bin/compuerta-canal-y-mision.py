@@ -14,7 +14,11 @@ Uso:
     compuerta-canal-y-mision.py RUTA_PUBLICACIONES [--json]
 Sale 1 si alguna pieza falla G18 o G19 (es una vara, no un adorno).
 """
-import argparse, json, pathlib, re, sys
+import argparse
+import json
+import pathlib
+import re
+import sys
 
 # Una pieza de misión mide repositorios de código abierto. La señal robusta NO es el slug pelado
 # owner/repo (que caza ruido: EntityData/Q193835.json de Wikidata y docs/MEDICION-P37.json internos,

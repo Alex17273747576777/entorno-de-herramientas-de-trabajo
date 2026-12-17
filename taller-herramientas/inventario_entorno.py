@@ -41,7 +41,7 @@ def version(cmd):
         return None, None
     args = COMANDOS[cmd]
     try:
-        r = subprocess.run(args, capture_output=True, text=True, timeout=20)
+        r = subprocess.run(args, capture_output=True, text=True, timeout=20, check=False)
         texto = (r.stdout or r.stderr).strip().splitlines()
         return ruta, (texto[0] if texto else "?")
     except Exception as e:  # noqa: BLE001

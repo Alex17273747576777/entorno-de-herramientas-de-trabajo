@@ -13,7 +13,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from revisar_contenido import emojis  # noqa: E402
+from revisar_contenido import emojis
 
 MARCA = "## 📇 Índice de emojis"
 

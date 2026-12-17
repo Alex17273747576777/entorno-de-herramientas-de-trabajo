@@ -34,7 +34,7 @@ def semillas():
     if not WIKI.exists():
         return []
     texto = WIKI.read_text(encoding="utf-8", errors="replace")
-    m = re.search(r"^# ► Indexes(.*?)^# ►", texto, re.S | re.M)
+    m = re.search(r"^# ► Indexes(.*?)^# ►", texto, re.DOTALL | re.MULTILINE)
     bloque = m.group(1) if m else texto
     return re.findall(r"\((https?://[^)\s]+)\)", bloque)
 
@@ -74,7 +74,7 @@ def main():
         for linea in ESTADO.read_text(encoding="utf-8").splitlines():
             try:
                 ya_vistos.add(json.loads(linea)["url"])
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001, S112
                 continue
     cola = [(u, 0) for u in semillas()]
     vistos = set(ya_vistos)

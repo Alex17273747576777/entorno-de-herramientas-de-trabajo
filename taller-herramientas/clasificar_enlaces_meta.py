@@ -69,7 +69,7 @@ def extrae(texto: str) -> set[str]:
 def vivo(url: str) -> str:
     try:
         r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "12",
-                            "-L", "-A", "Mozilla/5.0 Marea", url], capture_output=True, text=True, timeout=20)
+                            "-L", "-A", "Mozilla/5.0 Marea", url], capture_output=True, text=True, timeout=20, check=False)
         return r.stdout or "000"
     except Exception:  # noqa: BLE001
         return "000"

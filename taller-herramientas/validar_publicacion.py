@@ -20,10 +20,10 @@ Comprobaciones (cada una se mide, no se supone):
   C12 longitud dentro del tope de la plataforma (WhatsApp 63.000 por defecto).
   C13 sin meta-comentarios del proceso («aquí va un dato importante»).
 """
+import json
 import pathlib
 import re
 import sys
-import json
 
 FIRMA = "La Bandita informa a partir de fuentes fechadas."
 PROHIBIDAS = re.compile(
@@ -51,7 +51,7 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
         fallos.append("C1: falta la fecha de corte en palabras en la cabecera")
 
     # C2 mapa
-    mapa = re.search(r"🗺️[^\n]*\n(.*?)(?:\n\n|\Z)", texto, re.S)
+    mapa = re.search(r"🗺️[^\n]*\n(.*?)(?:\n\n|\Z)", texto, re.DOTALL)
     if not mapa:
         fallos.append("C2: falta el mapa de la guía (🗺️)")
     else:
@@ -76,7 +76,7 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
         fallos.append("C3: falta la sección «En una página»")
 
     # C4 FAQ (solo la sección de preguntas frecuentes, no el documento entero)
-    sec_faq = re.search(r"^#{1,6}[^\n]*[Pp]reguntas frecuentes[^\n]*\n(.*?)(?=^#{1,6} |\Z)", texto, re.S | re.M)
+    sec_faq = re.search(r"^#{1,6}[^\n]*[Pp]reguntas frecuentes[^\n]*\n(.*?)(?=^#{1,6} |\Z)", texto, re.DOTALL | re.MULTILINE)
     if not sec_faq:
         fallos.append("C4: falta la sección de preguntas frecuentes")
     else:
@@ -126,9 +126,9 @@ def validar(texto: str, plataforma: str = "archivo", minimo: int | None = None, 
 
     # C11 enlaces: cuerpo vs sección (se busca el ENCABEZADO, no el «🔗 Enlaces» del mapa).
     # Las URLs dentro de bloques de código son ejemplos, no citas: no cuentan.
-    texto_sin_codigo = re.sub(r"```.*?```", "", texto, flags=re.S)
+    texto_sin_codigo = re.sub(r"```.*?```", "", texto, flags=re.DOTALL)
     cuerpo_urls = set(re.findall(r"https?://[^\s)\]>\"'`]+", texto_sin_codigo))
-    seccion = re.search(r"^#{1,6}[^\n]*Enlaces[^\n]*\n(.*)", texto, re.S | re.M)
+    seccion = re.search(r"^#{1,6}[^\n]*Enlaces[^\n]*\n(.*)", texto, re.DOTALL | re.MULTILINE)
     if seccion:
         enlaces_urls = set(re.findall(r"https?://[^\s)\]>\"'`]+", seccion.group(1)))
         en_cuerpo = {u.rstrip(".,;:") for u in cuerpo_urls}

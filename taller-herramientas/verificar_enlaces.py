@@ -8,7 +8,6 @@
 """
 import glob
 import json
-import os
 import pathlib
 import subprocess
 import time
@@ -16,7 +15,7 @@ import urllib.error
 import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1] / "la-bandita-archivo"
-TOKEN = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
+TOKEN = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=False).stdout.strip()
 
 
 def api(url):
@@ -65,7 +64,8 @@ def main():
             urls.add(o)
 
     for f in fichas:
-        d = json.load(open(f, encoding="utf-8"))
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
         if d.get("repo"):
             repos.add(d["repo"])
         rec(d)
