@@ -14,7 +14,7 @@
 
 mod comun;
 
-use comun::Json;
+use comun::{corre, libre_kb, Json};
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -39,25 +39,6 @@ impl Estado {
     }
 }
 
-fn corre(cmd: &str, args: &[&str]) -> (bool, Vec<String>) {
-    match Command::new(cmd).args(args).output() {
-        Ok(r) => {
-            let mut texto = String::from_utf8_lossy(&r.stdout).to_string();
-            texto.push_str(&String::from_utf8_lossy(&r.stderr));
-            let lineas: Vec<String> = texto.lines().take(1).map(str::to_string).collect();
-            (r.status.success(), lineas)
-        }
-        Err(e) => {
-            let msg = if e.kind() == std::io::ErrorKind::NotFound {
-                format!("[Errno 2] No such file or directory: '{cmd}'")
-            } else {
-                e.to_string()
-            };
-            (false, vec![msg.chars().take(60).collect()])
-        }
-    }
-}
-
 fn es_zip(p: &Path) -> bool {
     let Ok(mut f) = fs::File::open(p) else { return false };
     let mut cab = [0u8; 4];
@@ -78,19 +59,6 @@ fn recorrer(dir: &Path, pred: &dyn Fn(&Path) -> bool, salida: &mut Vec<PathBuf>)
             recorrer(&p, pred, salida);
         }
     }
-}
-
-fn libre_kb(p: &Path) -> u64 {
-    Command::new("df")
-        .arg("-k")
-        .arg(p)
-        .output()
-        .ok()
-        .and_then(|o| {
-            let t = String::from_utf8_lossy(&o.stdout).to_string();
-            t.lines().nth(1)?.split_whitespace().nth(3)?.parse().ok()
-        })
-        .unwrap_or(0)
 }
 
 fn main() -> ExitCode {

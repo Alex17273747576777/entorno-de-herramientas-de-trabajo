@@ -7,11 +7,12 @@
 //!            que rompe los archivos: aquí solo se dice qué falta.
 //! Uso: doctor [--raiz RUTA] [--autoprueba]
 
+mod comun;
+
+use comun::{cual, libre_kb, permisos};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
-#[cfg(unix)]
-use std::os::unix::fs::PermissionsExt;
 
 const MIN_LIBRE_MB: u64 = 500;
 
@@ -23,39 +24,6 @@ fn raiz_por_defecto() -> PathBuf {
         .and_then(|p| p.parent().map(Path::to_path_buf))
         .and_then(|p| p.parent().map(Path::to_path_buf))
         .unwrap_or_else(|| PathBuf::from("."))
-}
-
-fn permisos(p: &Path) -> u32 {
-    fs::metadata(p).map(|m| m.permissions().mode() & 0o777).unwrap_or(0)
-}
-
-/// Busca un ejecutable en PATH (equivalente a shutil.which).
-fn cual(cmd: &str) -> Option<PathBuf> {
-    let path = std::env::var_os("PATH")?;
-    for dir in std::env::split_paths(&path) {
-        let cand = dir.join(cmd);
-        if let Ok(m) = fs::metadata(&cand) {
-            if m.is_file() && m.permissions().mode() & 0o111 != 0 {
-                return Some(cand);
-            }
-        }
-    }
-    None
-}
-
-fn libre_mb(raiz: &Path) -> u64 {
-    // std no trae statvfs: se mide con df, que es lo mismo que consulta Python.
-    Command::new("df")
-        .arg("-k")
-        .arg(raiz)
-        .output()
-        .ok()
-        .and_then(|o| {
-            let t = String::from_utf8_lossy(&o.stdout).to_string();
-            let ultima = t.lines().nth(1)?.split_whitespace().nth(3)?.parse::<u64>().ok()?;
-            Some(ultima / 1024)
-        })
-        .unwrap_or(0)
 }
 
 /// Devuelve (líneas, avisos, errores). Puro: no imprime, para poder probarlo.
@@ -138,7 +106,7 @@ pub fn bloques(raiz: &Path) -> (Vec<String>, Vec<String>, Vec<String>) {
     lineas.push(format!("  ok   {repos} repos con contenido en el taller · {sync} con estado de espejo"));
 
     lineas.push("== 5. Disco ==".into());
-    let libre = libre_mb(raiz);
+    let libre = libre_kb(raiz) / 1024;
     if libre >= MIN_LIBRE_MB {
         lineas.push(format!("  ok   {libre} MB libres (mínimo {MIN_LIBRE_MB})"));
     } else {

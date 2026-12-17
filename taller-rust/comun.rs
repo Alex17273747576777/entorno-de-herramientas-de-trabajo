@@ -12,6 +12,8 @@
 #![allow(dead_code)]
 
 use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
 // ---------------- JSON ----------------
 
@@ -299,6 +301,70 @@ impl Parser {
                 }
                 _ => return None,
             }
+        }
+    }
+}
+
+// ---------------- utilidades del sistema ----------------
+
+/// Busca un ejecutable en PATH (equivalente a `shutil.which`).
+pub fn cual(cmd: &str) -> Option<PathBuf> {
+    let path = std::env::var_os("PATH")?;
+    for dir in std::env::split_paths(&path) {
+        let cand = dir.join(cmd);
+        if let Ok(m) = std::fs::metadata(&cand) {
+            if m.is_file() && permisos(&cand) & 0o111 != 0 {
+                return Some(cand);
+            }
+        }
+    }
+    None
+}
+
+/// Permisos en octal (los tres bits de siempre), 0 si no se puede leer.
+pub fn permisos(p: &Path) -> u32 {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::metadata(p).map(|m| m.permissions().mode() & 0o777).unwrap_or(0)
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = p;
+        0
+    }
+}
+
+/// KB libres en la ruta (std no trae statvfs: se mide con `df -k`).
+pub fn libre_kb(p: &Path) -> u64 {
+    Command::new("df")
+        .arg("-k")
+        .arg(p)
+        .output()
+        .ok()
+        .and_then(|o| {
+            let t = String::from_utf8_lossy(&o.stdout).to_string();
+            t.lines().nth(1)?.split_whitespace().nth(3)?.parse().ok()
+        })
+        .unwrap_or(0)
+}
+
+/// Ejecuta un comando y devuelve (éxito, primera línea de su salida).
+pub fn corre(cmd: &str, args: &[&str]) -> (bool, Vec<String>) {
+    match Command::new(cmd).args(args).output() {
+        Ok(r) => {
+            let mut texto = String::from_utf8_lossy(&r.stdout).to_string();
+            texto.push_str(&String::from_utf8_lossy(&r.stderr));
+            let lineas: Vec<String> = texto.lines().take(1).map(str::to_string).collect();
+            (r.status.success(), lineas)
+        }
+        Err(e) => {
+            let msg = if e.kind() == std::io::ErrorKind::NotFound {
+                format!("[Errno 2] No such file or directory: '{cmd}'")
+            } else {
+                e.to_string()
+            };
+            (false, vec![msg.chars().take(60).collect()])
         }
     }
 }
