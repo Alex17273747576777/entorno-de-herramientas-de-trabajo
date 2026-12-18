@@ -105,10 +105,23 @@ Corpus: 100.000 líneas JSONL (~7 MB), salida idéntica byte a byte (comparada c
 
 **Resultado: ~2,1× más rápido en Rust.** Aquí domina la escritura del JSON de salida; la variación entre pasadas es alta (carga del aparato), por eso se dan las tres mediciones.
 
+## Benchmark 7 (2026-12-18): comprobante de contenido
+
+Corpus: 2.399.000 bytes. Salida JSON idéntica en las 12 piezas reales (comparada con `cmp`).
+
+| Pasada | Rust (`rustc -O`) | Python |
+|---|---:|---:|
+| 1 | 6.962 ms | 13.226 ms |
+| 2 | 6.955 ms | 12.642 ms |
+| 3 | 6.329 ms | 14.805 ms |
+| **Mediana** | **6.955 ms** | **13.226 ms** |
+
+**Resultado: ~1,9× más rápido en Rust.** El comprobante hace muchas pasadas sobre el texto y la regex de Python está en C; la ventaja es honesta, no espectacular.
+
 ## El taller Rust
 
-- `Makefile`: `make todo` compila las diecisiete herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
-- 17 herramientas en la raíz: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `doctor`, `portero-taller`, `inventario_entorno`, `generar_variantes`, `escanear_linaje`, `orquestar`, `clasificar_enlaces_meta`, `tonos_200`, `paleta`, `manifiesto`; más la biblioteca compartida `comun.rs` (JSON mínimo, clasificador Meta, SHA-256 y utilidades del sistema: `cual`, `permisos`, `libre_kb`, `corre`). **86 pruebas únicas** (164 ejecuciones porque los módulos incluidos repiten sus pruebas), compiladas con `--edition 2021`.
+- `Makefile`: `make todo` compila las dieciocho herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
+- 18 herramientas en la raíz: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `doctor`, `portero-taller`, `inventario_entorno`, `generar_variantes`, `escanear_linaje`, `orquestar`, `clasificar_enlaces_meta`, `tonos_200`, `paleta`, `manifiesto`, `revisar_contenido`; más la biblioteca compartida `comun.rs` (JSON mínimo, clasificador Meta, SHA-256 y utilidades del sistema: `cual`, `permisos`, `libre_kb`, `corre`). **94 pruebas únicas** (192 ejecuciones porque los módulos incluidos repiten sus pruebas), compiladas con `--edition 2021`.
 - 9 herramientas en `taller-cargo` (proyecto Cargo aparte, para crates externos): `hora_mundial`, `verificar_enlaces`, `ojo_indices`, `empujar_por_api`, `comparar`, `empujar_carpeta`, `consultar_forja`, `retomar` y `sincronizar`, con `chrono =0.4.46`, `chrono-tz =0.10.4`, `ureq =3.6.0` (rustls) y `regex =1.10.4`. La API compartida vive en `src/lib.rs` y `comun` se incluye una sola vez allí. **51 ejecuciones de prueba**; `Cargo.lock` commiteado para builds reproducibles con `--locked`.
 
 ## Lo que se midió hoy (fase 1)

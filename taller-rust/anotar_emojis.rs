@@ -94,17 +94,17 @@ const DICCIONARIO: &[(&str, &str)] = &[
     ("🚶", "camino o paso"),
 ];
 
-fn significado(clave: &str) -> Option<&'static str> {
+pub fn significado(clave: &str) -> Option<&'static str> {
     DICCIONARIO.iter().find(|(e, _)| *e == clave).map(|(_, s)| *s)
 }
 
 /// El mismo conjunto de caracteres que el patrón `EMOJI` de la casa.
-fn es_emoji(c: char) -> bool {
+pub fn es_emoji(c: char) -> bool {
     matches!(c as u32, 0x1F300..=0x1FAFF | 0x2600..=0x27BF | 0x1F000..=0x1F2FF | 0xFE0F)
 }
 
 /// Secciones como `secciones()` en Python: (título, cuerpo) por cada encabezado.
-fn secciones(texto: &str) -> Vec<(String, String)> {
+pub fn secciones(texto: &str) -> Vec<(String, String)> {
     let mut salida: Vec<(String, String)> = Vec::new();
     let mut titulo_actual: Option<String> = None;
     let mut cuerpo = String::new();
@@ -129,7 +129,7 @@ fn secciones(texto: &str) -> Vec<(String, String)> {
 }
 
 /// (clave, significado, veces, primera sección), en orden de aparición, y los no declarados.
-fn indice(texto: &str) -> (Vec<(String, String, usize, String)>, Vec<String>) {
+pub fn indice(texto: &str) -> (Vec<(String, String, usize, String)>, Vec<String>) {
     let mut usados: Vec<(char, usize)> = Vec::new();
     for c in texto.chars() {
         if c != '\u{fe0f}' && es_emoji(c) {
