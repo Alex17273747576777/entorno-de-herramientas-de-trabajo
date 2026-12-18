@@ -174,6 +174,99 @@ fn indice(texto: &str) -> (Vec<(String, String, usize, String)>, Vec<String>) {
     (salida, no_declarados)
 }
 
+/// Un emoji usado dentro de una sección, con su encaje y alternativas.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Revision {
+    pub emoji: String,
+    pub significado: String,
+    pub veces_en_pieza: usize,
+    pub seccion: String,
+    pub encaja: bool,
+    pub alternativas: Vec<(String, String)>,
+}
+
+fn palabras_de(s: &str) -> Vec<String> {
+    const VACIAS: &[&str] = &[
+        "de", "la", "el", "los", "las", "o", "y", "en", "con", "para", "por", "un", "una", "del", "al", "lo",
+        "su", "sus", "que", "se", "no", "mas", "como", "es", "son", "tu", "te", "da",
+    ];
+    s.to_lowercase()
+        .chars()
+        .map(|c| match c {
+            'á' | 'à' | 'ä' | 'â' => 'a',
+            'é' | 'è' | 'ë' | 'ê' => 'e',
+            'í' | 'ì' | 'ï' | 'î' => 'i',
+            'ó' | 'ò' | 'ö' | 'ô' => 'o',
+            'ú' | 'ù' | 'ü' | 'û' => 'u',
+            'ñ' => 'n',
+            c => c,
+        })
+        .collect::<String>()
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|p| p.chars().count() >= 3 && !VACIAS.contains(p))
+        .map(str::to_string)
+        .collect()
+}
+
+fn se_solapan(a: &str, b: &str) -> usize {
+    let pb = palabras_de(b);
+    palabras_de(a).iter().filter(|p| pb.contains(p)).count()
+}
+
+/// Emojis usados en un texto, agrupados por su clave del diccionario (con selector).
+fn usados(texto: &str) -> Vec<(String, usize)> {
+    let mut v: Vec<(String, usize)> = Vec::new();
+    for c in texto.chars() {
+        if c == '\u{fe0f}' || !es_emoji(c) {
+            continue;
+        }
+        let s = c.to_string();
+        let clave = if significado(&s).is_some() {
+            s
+        } else if significado(&format!("{s}\u{fe0f}")).is_some() {
+            format!("{s}\u{fe0f}")
+        } else {
+            s
+        };
+        match v.iter_mut().find(|(e, _)| *e == clave) {
+            Some((_, n)) => *n += 1,
+            None => v.push((clave, 1)),
+        }
+    }
+    v
+}
+
+/// Revisa el uso de emojis: repetición y encaje con el título de su sección.
+pub fn revisar(texto: &str) -> Vec<Revision> {
+    let totales = usados(texto);
+    let mut salida = Vec::new();
+    for (titulo, cuerpo) in secciones(texto) {
+        let en_seccion = usados(&format!("{titulo}\n{cuerpo}"));
+        for (emoji, _) in &en_seccion {
+            let Some(sig) = significado(emoji) else { continue };
+            let veces_en_pieza = totales.iter().find(|(e, _)| e == emoji).map(|(_, n)| *n).unwrap_or(0);
+            let encaja = se_solapan(sig, &titulo) > 0;
+            let mut alternativas: Vec<(String, String, usize)> = DICCIONARIO
+                .iter()
+                .filter(|(e, _)| *e != emoji && !en_seccion.iter().any(|(usado, _)| usado == e))
+                .map(|(e, s)| (*e, *s, se_solapan(s, &titulo)))
+                .filter(|(_, _, n)| *n > 0)
+                .map(|(e, s, n)| (e.to_string(), s.to_string(), n))
+                .collect();
+            alternativas.sort_by(|a, b| b.2.cmp(&a.2));
+            salida.push(Revision {
+                emoji: emoji.clone(),
+                significado: sig.to_string(),
+                veces_en_pieza,
+                seccion: titulo.clone(),
+                encaja,
+                alternativas: alternativas.into_iter().take(3).map(|(e, s, _)| (e, s)).collect(),
+            });
+        }
+    }
+    salida
+}
+
 /// Devuelve el texto anotado, o `None` si no procede (ya tiene el índice o no hay emojis).
 pub fn anotar_texto(t: &str) -> Option<String> {
     if t.contains(MARCA) {
@@ -199,13 +292,49 @@ pub fn anotar_texto(t: &str) -> Option<String> {
 }
 
 fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let modo_revisar = args.iter().any(|a| a == "--revisar");
+    let rutas: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
+    if modo_revisar {
+        for ruta in rutas {
+            let Ok(t) = fs::read_to_string(ruta) else { continue };
+            let nombre = std::path::Path::new(ruta)
+                .file_name()
+                .map(|n| n.to_string_lossy().to_string())
+                .unwrap_or_default();
+            println!("  {nombre}:");
+            let rev = revisar(&t);
+            let mut repetidos: Vec<(String, usize)> = Vec::new();
+            for r in &rev {
+                match repetidos.iter_mut().find(|(e, _)| *e == r.emoji) {
+                    Some((_, n)) => *n = (*n).max(r.veces_en_pieza),
+                    None => repetidos.push((r.emoji.clone(), r.veces_en_pieza)),
+                }
+                println!(
+                    "    {:<3} {:3} vez/veces · {:32} sección «{}» · {}",
+                    r.emoji,
+                    r.veces_en_pieza,
+                    r.significado,
+                    r.seccion,
+                    if r.encaja { "encaja" } else { "NO encaja" }
+                );
+                if !r.encaja && !r.alternativas.is_empty() {
+                    let alts: Vec<String> = r.alternativas.iter().map(|(e, s)| format!("{e} ({s})")).collect();
+                    println!("        alternativas: {}", alts.join(" · "));
+                }
+            }
+            let reps: Vec<String> = repetidos.iter().filter(|(_, n)| *n > 1).map(|(e, n)| format!("{e}({n})")).collect();
+            println!("    repetidos: {}", if reps.is_empty() { "ninguno".to_string() } else { reps.join(" ") });
+        }
+        return ExitCode::from(0);
+    }
     let mut cambiadas = 0;
-    for ruta in std::env::args().skip(1) {
-        let Ok(t) = fs::read_to_string(&ruta) else { continue };
+    for ruta in rutas {
+        let Ok(t) = fs::read_to_string(ruta) else { continue };
         if let Some(nuevo) = anotar_texto(&t) {
-            if fs::write(&ruta, nuevo).is_ok() {
+            if fs::write(ruta, nuevo).is_ok() {
                 cambiadas += 1;
-                let nombre = std::path::Path::new(&ruta)
+                let nombre = std::path::Path::new(ruta)
                     .file_name()
                     .map(|n| n.to_string_lossy().to_string())
                     .unwrap_or_default();
@@ -264,5 +393,26 @@ mod tests {
         let (entradas, _) = indice("# Título\n\nTexto.\n\n## 🧪 Prueba\n\n⚡ aquí.\n");
         let e = entradas.iter().find(|(e, _, _, _)| e == "⚡").unwrap();
         assert_eq!(e.3, "🧪 Prueba");
+    }
+
+    #[test]
+    fn revisar_cuenta_repeticiones() {
+        let r = revisar("# T\n\n## Datos\n\n📊 uno y 📊 dos.\n");
+        let fila = r.iter().find(|x| x.emoji == "📊").unwrap();
+        assert_eq!(fila.veces_en_pieza, 2);
+        assert!(fila.encaja, "📊 debe encajar con la sección «Datos»");
+    }
+
+    #[test]
+    fn revisar_detecta_desencaje_y_sugiere() {
+        let r = revisar("## Seguridad práctica\n\n🎮 juguemos.\n");
+        let fila = r.iter().find(|x| x.emoji == "🎮").unwrap();
+        assert!(!fila.encaja);
+        assert_eq!(fila.alternativas.first().map(|(e, _)| e.as_str()), Some("🛡️"), "{:?}", fila.alternativas);
+    }
+
+    #[test]
+    fn revisar_ignora_lo_no_declarado() {
+        assert!(revisar("## T\n\n🦄 nada.\n").is_empty());
     }
 }
