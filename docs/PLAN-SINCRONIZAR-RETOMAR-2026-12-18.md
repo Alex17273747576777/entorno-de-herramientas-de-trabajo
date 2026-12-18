@@ -1,6 +1,6 @@
 # Plan de reintegración de `sincronizar` y `retomar`
 
-**Fecha:** 2026-12-18 · **Estado:** ambos guiones ya migrados a Rust (`retomar` 94e053f, `sincronizar` 3c9a1f6); este documento conserva el plan, los flujos y los casos de prueba.
+**Fecha:** 2026-12-18 · **Estado:** ambos guiones ya migrados a Rust (`retomar` 94e053f, `sincronizar` 4713667); este documento conserva el plan, los flujos y los casos de prueba.
 **Fuentes:** `taller-herramientas/sincronizar.sh` (93 líneas) y `taller-herramientas/retomar.sh` (70 líneas), leídos íntegros.
 
 ## 1. Qué hacen hoy (inventario real)
