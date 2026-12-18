@@ -20,6 +20,13 @@ fn es_palabra(c: char) -> bool {
     c.is_alphanumeric() || c == '_'
 }
 
+/// Límite de palabra real (`\b`): hay transición entre palabra y no-palabra.
+fn hay_limite(cs: &[char], pos: usize) -> bool {
+    let antes = pos.checked_sub(1).and_then(|p| cs.get(p)).map(|c| es_palabra(*c)).unwrap_or(false);
+    let despues = cs.get(pos).map(|c| es_palabra(*c)).unwrap_or(false);
+    antes != despues
+}
+
 /// Cuenta ocurrencias de `palabra` con límites de palabra (como `\bp\b`, sensible a mayúsculas).
 fn cuenta_palabra(texto: &str, palabra: &str) -> usize {
     let mut n = 0;
@@ -121,9 +128,47 @@ pub fn urls_repo(texto: &str) -> Vec<String> {
     v
 }
 
-const LICENCIAS: &[&str] = &[
-    "Apache-2.0", "GPL-2.0", "GPL-3.0", "MIT", "MPL-2.0", "BSD-2-Clause", "BSD-3-Clause", "UPL", "NOASSERTION",
-];
+
+/// Identificadores SPDX únicos, con la misma semántica que el regex de la casa:
+/// alternativas en orden (AGPL antes que GPL por el prefijo compartido) y límites de palabra.
+pub fn licencias(texto: &str) -> Vec<String> {
+    let cs: Vec<char> = texto.chars().collect();
+    let mut salida: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < cs.len() {
+        if i > 0 && es_palabra(cs[i - 1]) {
+            i += 1;
+            continue;
+        }
+        let resto: String = cs[i..].iter().collect();
+        let mut hallado: Option<String> = None;
+        for l in ["Apache-2.0", "GPL-2.0", "GPL-3.0", "AGPL-", "MIT", "MPL-2.0", "BSD-2-Clause", "BSD-3-Clause", "UPL", "NOASSERTION"] {
+            if resto.starts_with(l) {
+                if l == "AGPL-" {
+                    let n = resto[l.len()..].chars().take_while(|c| *c == '3' || *c == '.').count();
+                    if n > 0 {
+                        hallado = Some(format!("AGPL-{}", &resto[l.len()..l.len() + n]));
+                    }
+                } else {
+                    hallado = Some(l.to_string());
+                }
+                break;
+            }
+        }
+        if let Some(h) = hallado {
+            let n = h.chars().count();
+            if hay_limite(&cs, i + n) {
+                if !salida.contains(&h) {
+                    salida.push(h);
+                }
+                i += n;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    salida
+}
 
 /// G19: ¿es pieza de código abierto o derivó a cultura pop?
 pub fn chequear_mision(nombre_canal: &str, texto: &str) -> Option<String> {
@@ -133,45 +178,74 @@ pub fn chequear_mision(nombre_canal: &str, texto: &str) -> Option<String> {
     let estrellas = texto.matches('★').count() + cuenta_palabra(texto, "estrellas");
     let urls = urls_repo(texto).len();
     let repos = cuenta_palabra(texto, "repositorio") + cuenta_palabra(texto, "repositorios") + cuenta_palabra(texto, "repos");
-    let mut licencias: Vec<&str> = LICENCIAS
-        .iter()
-        .filter(|l| cuenta_palabra(texto, l) > 0 || (l.contains('-') && texto.contains(**l)))
-        .copied()
-        .collect();
-    if let Some(resto) = texto.find("AGPL-") {
-        let tras = &texto[resto + 5..];
-        if tras.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
-            licencias.push("AGPL");
-        }
-    }
-    licencias.sort();
-    licencias.dedup();
-    let en_mision = estrellas >= 3 || urls >= 1 || repos >= 3 || licencias.len() >= 2;
+    let lics = licencias(texto).len();
+    let en_mision = estrellas >= 3 || urls >= 1 || repos >= 3 || lics >= 2;
     if en_mision {
         None
     } else {
         Some(format!(
-            "MISIÓN: {estrellas} ★, {urls} URLs de repo, {repos} «repositorio», {} licencias \
-             → no mide código abierto; fuera de la misión (Parte 0-BIS: «no lo popular, lo de moda o lo fácil»)",
-            licencias.len()
+            "MISIÓN: {estrellas} ★, {urls} URLs de repo, {repos} «repositorio», {lics} licencias \
+             → no mide código abierto; fuera de la misión (Parte 0-BIS: «no lo popular, lo de moda o lo fácil»)"
         ))
     }
+}
+
+/// Autoprueba: los casos que muerden, sin red ni disco del usuario.
+pub fn autoprueba() -> (usize, usize) {
+    let mut comprobaciones = 0;
+    let mut fallos = 0;
+    let mut comprobar = |nombre: &str, bien: bool| {
+        comprobaciones += 1;
+        if !bien {
+            println!("  FALLO: {nombre}");
+            fallos += 1;
+        }
+    };
+    let con_valla_y_tabla = "```\nx\n```\n\n| a | b |\n| 1 | 2 |\n";
+    comprobar("facebook caza valla y tabla", chequear_canal("facebook-dominicano-ES", con_valla_y_tabla).len() == 2);
+    comprobar("otro canal no tiene esa regla", chequear_canal("whatsapp-dominicano-ES", con_valla_y_tabla).is_empty());
+    comprobar("cultura pop fuera de misión", chequear_mision("facebook-dominicano-ES", "Kung Fu Panda y El Quijote").is_some());
+    comprobar("3 estrellas son misión", chequear_mision("facebook-dominicano-ES", "★ ★ ★ apps libres").is_none());
+    comprobar("un slug de repo es misión", chequear_mision("facebook-dominicano-ES", "github.com/a/b").is_none());
+    comprobar("2 licencias son misión", chequear_mision("facebook-dominicano-ES", "MIT y Apache-2.0").is_none());
+    comprobar("canal ajeno no se juzga", chequear_mision("POSTS-COMUNIDAD", "pop").is_none());
+    comprobar("AGPL no se cuenta dos veces", licencias("AGPL-3.0-only") == vec!["AGPL-3.".to_string()]);
+    (comprobaciones, fallos)
 }
 
 fn main() -> ExitCode {
     let mut argv = std::env::args().skip(1);
     let mut ruta: Option<String> = None;
     let mut como_json = false;
+    let mut solo: Option<String> = None;
+    let mut canal_filtro: Option<String> = None;
+    let mut salida: Option<String> = None;
+    let mut con_autoprueba = false;
     while let Some(a) = argv.next() {
         match a.as_str() {
             "--json" => como_json = true,
+            "--solo" => solo = argv.next(),
+            "--canal" => canal_filtro = argv.next(),
+            "--salida" => salida = argv.next(),
+            "--autoprueba" => con_autoprueba = true,
             otro => ruta = Some(otro.to_string()),
         }
     }
+    if con_autoprueba {
+        let (n, fallos) = autoprueba();
+        println!("  autoprueba compuerta: {n} comprobaciones, {fallos} fallos");
+        return ExitCode::from(if fallos > 0 { 1 } else { 0 });
+    }
     let Some(ruta) = ruta else {
-        println!("uso: compuerta_canal RUTA_PUBLICACIONES [--json]");
+        println!("uso: compuerta_canal RUTA_PUBLICACIONES [--json] [--solo g18|g19] [--canal NOMBRE] [--salida F] [--autoprueba]");
         return ExitCode::from(2);
     };
+    if let Some(s) = &solo {
+        if s != "g18" && s != "g19" {
+            eprintln!("--solo acepta g18 o g19 (recibido: {s})");
+            return ExitCode::from(2);
+        }
+    }
     let raiz = Path::new(&ruta);
     if !raiz.is_dir() {
         eprintln!("ERROR no existe la carpeta: {ruta}");
@@ -181,48 +255,72 @@ fn main() -> ExitCode {
     let mut rojas: Vec<(String, String, Vec<String>)> = Vec::new();
     let mut total = 0;
     for (canal, ficheros) in &canales {
+        if let Some(f) = &canal_filtro {
+            if canal != f {
+                continue;
+            }
+        }
         for f in ficheros {
             total += 1;
-            let texto = std::fs::read(f).map(|b| String::from_utf8_lossy(&b).to_string()).unwrap_or_default();
-            let mut fallos = chequear_canal(canal, &texto);
-            if let Some(m) = chequear_mision(canal, &texto) {
-                fallos.push(m);
+            let mut fallos = Vec::new();
+            match std::fs::read(f) {
+                Ok(b) => {
+                    let texto = String::from_utf8_lossy(&b).to_string();
+                    if solo.as_deref() != Some("g19") {
+                        fallos.extend(chequear_canal(canal, &texto));
+                    }
+                    if solo.as_deref() != Some("g18") {
+                        if let Some(m) = chequear_mision(canal, &texto) {
+                            fallos.push(m);
+                        }
+                    }
+                }
+                Err(e) => fallos.push(format!("no se pudo leer el fichero: {e}")),
             }
             if !fallos.is_empty() {
                 rojas.push((canal.clone(), f.file_name().unwrap_or_default().to_string_lossy().to_string(), fallos));
             }
         }
     }
-    let g18 = rojas.iter().filter(|(_, _, fs)| fs.iter().any(|x| x.contains("valla") || x.contains("tabla"))).count();
+    let g18 = rojas.iter().filter(|(_, _, fs)| fs.iter().any(|x| x.contains("valla") || x.contains("tabla") || x.contains("leer"))).count();
     let g19 = rojas.iter().filter(|(_, _, fs)| fs.iter().any(|x| x.starts_with("MISIÓN"))).count();
+    let doc = Json::obj(vec![
+        (
+            "resumen",
+            Json::obj(vec![
+                ("piezas_examinadas", Json::int(total as i64)),
+                ("piezas_en_rojo", Json::int(rojas.len() as i64)),
+                ("g18_formato_canal", Json::int(g18 as i64)),
+                ("g19_mision", Json::int(g19 as i64)),
+            ]),
+        ),
+        (
+            "rojas",
+            Json::Arr(
+                rojas
+                    .iter()
+                    .map(|(c, p, fs)| {
+                        Json::obj(vec![
+                            ("canal", Json::str(c.clone())),
+                            ("pieza", Json::str(p.clone())),
+                            ("fallos", Json::Arr(fs.iter().cloned().map(Json::str).collect())),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ),
+    ]);
     if como_json {
-        let doc = Json::obj(vec![
-            (
-                "resumen",
-                Json::obj(vec![
-                    ("piezas_examinadas", Json::int(total as i64)),
-                    ("piezas_en_rojo", Json::int(rojas.len() as i64)),
-                    ("g18_formato_canal", Json::int(g18 as i64)),
-                    ("g19_mision", Json::int(g19 as i64)),
-                ]),
-            ),
-            (
-                "rojas",
-                Json::Arr(
-                    rojas
-                        .iter()
-                        .map(|(c, p, fs)| {
-                            Json::obj(vec![
-                                ("canal", Json::str(c.clone())),
-                                ("pieza", Json::str(p.clone())),
-                                ("fallos", Json::Arr(fs.iter().cloned().map(Json::str).collect())),
-                            ])
-                        })
-                        .collect(),
-                ),
-            ),
-        ]);
-        println!("{}", doc.to_pretty());
+        match &salida {
+            Some(r) => {
+                if let Err(e) = std::fs::write(r, doc.to_pretty()) {
+                    eprintln!("no se pudo escribir {r}: {e}");
+                    return ExitCode::from(2);
+                }
+                println!("  JSON: {r}");
+            }
+            None => println!("{}", doc.to_pretty()),
+        }
     } else {
         println!("COMPUERTA CANAL (G18) + MISIÓN (G19) · las dos que le faltan a la vara");
         println!("  piezas examinadas : {total}");
@@ -265,6 +363,21 @@ mod tests {
         assert!(f[0].contains("valla"));
         assert!(f[1].contains("tabla Markdown | (3 filas)"), "{f:?}");
         assert!(chequear_canal("whatsapp-dominicano-ES", t).is_empty());
+    }
+
+    #[test]
+    fn los_conteos_de_mision_son_los_de_la_casa() {
+        let estrellas = |t: &str| t.matches('★').count() + cuenta_palabra(t, "estrellas");
+        assert_eq!(estrellas("★ ★ y estrellas"), 3);
+        assert_eq!(urls_repo("github.com/a/b y github.com/a/b y github.com/c/d").len(), 2);
+        assert_eq!(cuenta_palabra("repos, repositorio y repositorios", "repos")
+            + cuenta_palabra("repos, repositorio y repositorios", "repositorio")
+            + cuenta_palabra("repos, repositorio y repositorios", "repositorios"), 3);
+        assert_eq!(licencias("MIT, GPL-3.0, AGPL-3.0-only, BSD-2-Clause").len(), 4);
+        // el prefijo compartido no duplica: AGPL-3.0 también contiene GPL-3.0
+        // fiel al regex original: AGPL-[3.]+ captura «AGPL-3.» (el 0 no está en la clase)
+        assert_eq!(licencias("AGPL-3.0"), vec!["AGPL-3.".to_string()]);
+        assert_eq!(licencias("GPL-3.0"), vec!["GPL-3.0".to_string()]);
     }
 
     #[test]
