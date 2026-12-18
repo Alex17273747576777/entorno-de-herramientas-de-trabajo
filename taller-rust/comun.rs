@@ -451,6 +451,28 @@ pub fn libre_kb(p: &Path) -> u64 {
         .unwrap_or(0)
 }
 
+/// Recorre un árbol en profundidad (entradas ordenadas) devolviendo directorios y ficheros.
+/// `saltar` decide qué entradas no se visitan (ni ellas ni su contenido).
+pub fn recorrer(dir: &Path, saltar: &dyn Fn(&Path) -> bool) -> Vec<PathBuf> {
+    fn rec(dir: &Path, saltar: &dyn Fn(&Path) -> bool, out: &mut Vec<PathBuf>) {
+        let Ok(rd) = std::fs::read_dir(dir) else { return };
+        let mut entradas: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
+        entradas.sort();
+        for p in entradas {
+            if saltar(&p) {
+                continue;
+            }
+            out.push(p.clone());
+            if p.is_dir() {
+                rec(&p, saltar, out);
+            }
+        }
+    }
+    let mut salida = Vec::new();
+    rec(dir, saltar, &mut salida);
+    salida
+}
+
 /// Ejecuta un comando y devuelve (éxito, primera línea de su salida).
 pub fn corre(cmd: &str, args: &[&str]) -> (bool, Vec<String>) {
     match Command::new(cmd).args(args).output() {
@@ -603,6 +625,23 @@ mod tests {
     fn sha1_con_vectores_conocidos() {
         assert_eq!(sha1(b""), "da39a3ee5e6b4b0d3255bfef95601890afd80709");
         assert_eq!(sha1(b"abc"), "a9993e364706816aba3e25717850c26c9cd0d89d");
+    }
+
+    #[test]
+    fn el_recorrido_es_recursivo_y_respeta_lo_que_se_salta() {
+        let base = std::env::temp_dir().join(format!("comun-rec-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        std::fs::create_dir_all(base.join("a/b")).unwrap();
+        std::fs::create_dir_all(base.join("no")).unwrap();
+        std::fs::write(base.join("a/uno.txt"), "x").unwrap();
+        std::fs::write(base.join("a/b/dos.txt"), "x").unwrap();
+        std::fs::write(base.join("no/tres.txt"), "x").unwrap();
+        let v = recorrer(&base, &|p: &Path| p.file_name().map(|n| n == "no").unwrap_or(false));
+        let nombres: Vec<String> = v.iter().map(|p| p.file_name().unwrap().to_string_lossy().to_string()).collect();
+        assert!(nombres.contains(&"uno.txt".to_string()), "{nombres:?}");
+        assert!(nombres.contains(&"dos.txt".to_string()), "{nombres:?}");
+        assert!(!nombres.contains(&"tres.txt".to_string()), "{nombres:?}");
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

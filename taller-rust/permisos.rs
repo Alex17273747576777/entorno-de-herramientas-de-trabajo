@@ -11,7 +11,7 @@ mod comun;
 
 use comun::{permisos, Json};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::ExitCode;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -21,24 +21,10 @@ pub struct Hallazgo {
     pub tipo: &'static str, // «directorio» o «fichero»
 }
 
-fn recorre(dir: &Path, salida: &mut Vec<PathBuf>) {
-    let Ok(rd) = fs::read_dir(dir) else { return };
-    let mut entradas: Vec<PathBuf> = rd.flatten().map(|e| e.path()).collect();
-    entradas.sort();
-    for p in entradas {
-        if p.is_dir() {
-            salida.push(p.clone());
-            recorre(&p, salida);
-        } else if p.is_file() {
-            salida.push(p);
-        }
-    }
-}
-
 /// Lo que puede leer/escribir alguien que no es el dueño (bits 0o077).
 pub fn escanear(raiz: &Path) -> Vec<Hallazgo> {
     let mut rutas = vec![raiz.to_path_buf()];
-    recorre(raiz, &mut rutas);
+    rutas.extend(comun::recorrer(raiz, &|_| false));
     rutas
         .into_iter()
         .filter_map(|p| {
@@ -141,7 +127,7 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
 
-    fn arbol(nombre: &str) -> PathBuf {
+    fn arbol(nombre: &str) -> std::path::PathBuf {
         let base = std::env::temp_dir().join(format!("{nombre}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         fs::create_dir_all(&base).unwrap();
