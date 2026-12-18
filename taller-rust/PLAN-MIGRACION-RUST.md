@@ -109,7 +109,7 @@ Corpus: 100.000 líneas JSONL (~7 MB), salida idéntica byte a byte (comparada c
 
 - `Makefile`: `make todo` compila las diecisiete herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
 - 17 herramientas en la raíz: `contar_herramientas`, `clasificar_enlaces`, `revisar_texto`, `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `doctor`, `portero-taller`, `inventario_entorno`, `generar_variantes`, `escanear_linaje`, `orquestar`, `clasificar_enlaces_meta`, `tonos_200`, `paleta`, `manifiesto`; más la biblioteca compartida `comun.rs` (JSON mínimo, clasificador Meta, SHA-256 y utilidades del sistema: `cual`, `permisos`, `libre_kb`, `corre`). **86 pruebas únicas** (164 ejecuciones porque los módulos incluidos repiten sus pruebas), compiladas con `--edition 2021`.
-- 5 herramientas en `taller-cargo` (proyecto Cargo aparte, para crates externos): `hora_mundial`, `verificar_enlaces`, `ojo_indices`, `empujar_por_api` y `comparar`, con `chrono =0.4.46`, `chrono-tz =0.10.4`, `ureq =3.6.0` (rustls) y `regex =1.10.4`. **54 ejecuciones de prueba** (cada binario incluye las de `comun`); `Cargo.lock` commiteado para builds reproducibles con `--locked`.
+- 6 herramientas en `taller-cargo` (proyecto Cargo aparte, para crates externos): `hora_mundial`, `verificar_enlaces`, `ojo_indices`, `empujar_por_api`, `comparar` y `empujar_carpeta`, con `chrono =0.4.46`, `chrono-tz =0.10.4`, `ureq =3.6.0` (rustls) y `regex =1.10.4`. **63 ejecuciones de prueba** (cada binario incluye las de `comun`); `Cargo.lock` commiteado para builds reproducibles con `--locked`.
 
 ## Lo que se midió hoy (fase 1)
 
