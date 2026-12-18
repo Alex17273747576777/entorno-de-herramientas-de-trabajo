@@ -1,5 +1,14 @@
 # Registro de cambios · taller-cargo
 
+## 0.3.0 · 2026-12-18
+
+- **NUEVAS herramientas**: `consultar_forja` (GitLab/Codeberg: buscar, ficha y fichero con
+  sha256 + registro), `retomar` (portero + validación paralela + checkpoint) y
+  `sincronizar` (espejo de solo lectura con candado, extracción aparte y estado reanudable).
+- `sincronizar`: el temporal es único por llamada (un contador atómico evita carreras entre
+  pruebas en paralelo).
+- Verificado: `cargo test --locked` y `cargo build --locked` sin avisos.
+
 ## 0.2.0 · 2026-12-18
 
 - **NUEVO `lib.rs`**: API compartida del taller (`Api`, `ApiRemota`, `FalloApi`,
