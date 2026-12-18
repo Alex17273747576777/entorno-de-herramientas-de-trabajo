@@ -44,6 +44,7 @@ taller-rust/
 | `revisar_contenido` | comprobante completo: ortografía, tonos, emojis, puntos y densidad | raíz |
 | `medir_pieza` | medición real de una pieza y auditoría de relleno | raíz |
 | `ojo` | censo de issues: sellar, ver cambios y avisar de hilos pendientes | raíz |
+| `compuerta_canal` | G18 (renderizado por canal) + G19 (misión de código abierto) | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
