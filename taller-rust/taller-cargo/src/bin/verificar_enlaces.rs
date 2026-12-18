@@ -10,8 +10,7 @@
 //! Uso: verificar_enlaces [CARPETA_DE_FICHAS] [--salida INFORME.json]
 //!   por defecto: la-bandita-archivo/guia-maestra/datos/apps → _informes/enlaces.json
 
-#[path = "../../../comun.rs"]
-mod comun;
+use taller_cargo::comun;
 
 use comun::Json;
 use std::collections::{BTreeMap, BTreeSet};

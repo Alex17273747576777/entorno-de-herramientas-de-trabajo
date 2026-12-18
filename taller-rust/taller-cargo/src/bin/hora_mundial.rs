@@ -10,8 +10,7 @@
 //! Uso: hora_mundial [--json] [--comprobar]
 //!      --comprobar: 0 si el reloj es fiable, 1 si hay deriva, 2 si no se pudo verificar.
 
-#[path = "../../../comun.rs"]
-mod comun;
+use taller_cargo::comun;
 
 use chrono::{DateTime, Local, Utc};
 use chrono_tz::Tz;

@@ -15,8 +15,8 @@
 //! Uso: comparar --repo OWNER/REPO --carpeta DIR [--destino SUB] [--detalle] [--json]
 //!               [--sincronizar subir|bajar] [--forzar]
 
-#[path = "../../../comun.rs"]
-mod comun;
+use taller_cargo::comun;
+use taller_cargo::{ApiRemota, ClienteApi, FalloApi};
 
 use comun::{sha1, Json};
 use std::collections::BTreeMap;
@@ -26,58 +26,6 @@ use std::process::{Command, ExitCode};
 
 pub const EXCLUIR: [&str; 4] = ["__pycache__", ".git", ".pytest_cache", ".sync"];
 pub const SUFIJOS_FUERA: [&str; 2] = [".pyc", ".log"];
-
-#[derive(Debug, Clone, PartialEq)]
-pub enum FalloApi {
-    Codigo(u16),
-    Otro(String),
-}
-
-impl std::fmt::Display for FalloApi {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            FalloApi::Codigo(c) => write!(f, "la API devolvió {c}"),
-            FalloApi::Otro(e) => write!(f, "error de la API: {e}"),
-        }
-    }
-}
-
-pub trait ApiRemota {
-    fn json(&self, ruta: &str) -> Result<Json, FalloApi>;
-    fn crudo(&self, url: &str) -> Result<Vec<u8>, FalloApi>;
-}
-
-pub struct ClienteReal {
-    pub repo: String,
-    pub token: String,
-}
-
-impl ClienteReal {
-    fn peticion(&self, url: &str, aceptar: &str) -> Result<Vec<u8>, FalloApi> {
-        let mut resp = ureq::get(url)
-            .header("Authorization", &format!("Bearer {}", self.token))
-            .header("Accept", aceptar)
-            .header("User-Agent", "Marea-AntiGem")
-            .call()
-            .map_err(|e| match e {
-                ureq::Error::StatusCode(c) => FalloApi::Codigo(c),
-                otro => FalloApi::Otro(otro.to_string()),
-            })?;
-        resp.body_mut().read_to_vec().map_err(|e| FalloApi::Otro(e.to_string()))
-    }
-}
-
-impl ApiRemota for ClienteReal {
-    fn json(&self, ruta: &str) -> Result<Json, FalloApi> {
-        let url = format!("https://api.github.com/repos/{}/{}", self.repo, ruta);
-        let datos = self.peticion(&url, "application/vnd.github+json")?;
-        Json::parse(&String::from_utf8_lossy(&datos)).ok_or(FalloApi::Otro("JSON inválido".into()))
-    }
-
-    fn crudo(&self, url: &str) -> Result<Vec<u8>, FalloApi> {
-        self.peticion(url, "application/vnd.github.raw")
-    }
-}
 
 /// sha de blob de git: sha1("blob <n>\0" + datos).
 pub fn sha_blob(datos: &[u8]) -> String {
@@ -310,15 +258,6 @@ pub fn imprime(repo: &str, d: &Diferencia, detalle: bool) {
     }
 }
 
-fn token() -> String {
-    Command::new("gh")
-        .args(["auth", "token"])
-        .output()
-        .ok()
-        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
-        .unwrap_or_default()
-}
-
 fn main() -> ExitCode {
     let mut argv = std::env::args().skip(1);
     let mut repo: Option<String> = None;
@@ -346,7 +285,7 @@ fn main() -> ExitCode {
             _ => {}
         }
     }
-    let tok = token();
+    let tok = taller_cargo::token();
     let trabajos: Vec<(String, PathBuf, String)> = if todos {
         fs::read_to_string("repos.txt")
             .unwrap_or_default()
@@ -360,10 +299,10 @@ fn main() -> ExitCode {
         println!("usa --todos o --repo + --carpeta");
         return ExitCode::from(2);
     };
-    let cliente = ClienteReal { repo: String::new(), token: tok };
+    let cliente = ClienteApi { repo: String::new(), token: tok };
     let mut resultados = Vec::new();
     for (r, c, dest) in trabajos {
-        let api = ClienteReal { repo: r.clone(), token: cliente.token.clone() };
+        let api = ClienteApi { repo: r.clone(), token: cliente.token.clone() };
         let (rama, d) = match comparar_con(&api, &c, &dest, !sin_ignore) {
             Ok(x) => x,
             Err(e) => {

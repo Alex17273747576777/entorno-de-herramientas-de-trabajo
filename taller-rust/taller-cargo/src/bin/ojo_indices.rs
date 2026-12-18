@@ -12,8 +12,7 @@
 //!
 //! Uso: ojo_indices [CARPETA] [--profundidad N] [--tope N] [--wiki RUTA] [--estado RUTA] [--informe RUTA]
 
-#[path = "../../../comun.rs"]
-mod comun;
+use taller_cargo::comun;
 
 use comun::Json;
 use std::collections::{BTreeMap, HashSet, VecDeque};

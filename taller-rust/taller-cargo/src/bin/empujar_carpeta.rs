@@ -13,65 +13,17 @@
 //! Deuda declarada: el cliente de API se repite en varios binarios de taller-cargo;
 //! consolidarlo en `src/lib.rs` es la siguiente refactorización estructural.
 
-#[path = "../../../comun.rs"]
-mod comun;
+use taller_cargo::comun;
+use taller_cargo::{Api, ClienteApi, FalloApi};
 
 use comun::Json;
 #[cfg(test)]
 use std::cell::RefCell;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode};
+use std::process::ExitCode;
 
 pub const EXCLUIR: [&str; 3] = ["__pycache__", ".git", ".pytest_cache"];
-
-#[derive(Debug, Clone, PartialEq)]
-pub enum FalloApi {
-    Codigo(u16),
-    Otro(String),
-}
-
-pub trait Api {
-    fn pide(&self, metodo: &str, ruta: &str, datos: Option<&Json>) -> Result<Json, FalloApi>;
-}
-
-pub struct ClienteApi {
-    pub repo: String,
-    pub token: String,
-}
-
-impl Api for ClienteApi {
-    fn pide(&self, metodo: &str, ruta: &str, datos: Option<&Json>) -> Result<Json, FalloApi> {
-        let url = format!("https://api.github.com/repos/{}/{}", self.repo, ruta);
-        let autorizacion = format!("Bearer {}", self.token);
-        let r = match metodo {
-            "POST" | "PATCH" => {
-                let req = if metodo == "POST" { ureq::post(&url) } else { ureq::patch(&url) };
-                let req = req
-                    .header("Authorization", &autorizacion)
-                    .header("Accept", "application/vnd.github+json")
-                    .header("User-Agent", "Marea-AntiGem");
-                match datos {
-                    Some(d) => req.header("Content-Type", "application/json").send(d.to_pretty()),
-                    None => req.send_empty(),
-                }
-            }
-            _ => ureq::get(&url)
-                .header("Authorization", &autorizacion)
-                .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "Marea-AntiGem")
-                .call(),
-        };
-        match r {
-            Ok(mut resp) => {
-                let t = resp.body_mut().read_to_string().map_err(|e| FalloApi::Otro(e.to_string()))?;
-                Json::parse(&t).ok_or(FalloApi::Otro("JSON inválido".into()))
-            }
-            Err(ureq::Error::StatusCode(c)) => Err(FalloApi::Codigo(c)),
-            Err(e) => Err(FalloApi::Otro(e.to_string())),
-        }
-    }
-}
 
 /// Solo ficheros de texto legibles y no excluidos, ordenados.
 pub fn ficheros(carpeta: &Path) -> Vec<PathBuf> {
@@ -272,15 +224,6 @@ pub fn empujar(api: &dyn Api, carpeta: &Path, destino: &str, mensaje: &str, lote
     }
 }
 
-fn token() -> String {
-    Command::new("gh")
-        .args(["auth", "token"])
-        .output()
-        .ok()
-        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
-        .unwrap_or_default()
-}
-
 fn main() -> ExitCode {
     let mut argv = std::env::args().skip(1);
     let mut repo = String::new();
@@ -304,7 +247,7 @@ fn main() -> ExitCode {
         println!("uso: empujar_carpeta --repo OWNER/REPO --carpeta RUTA [--destino DIR] [--mensaje M] [--lote N] [--podar]");
         return ExitCode::from(2);
     }
-    let tok = token();
+    let tok = taller_cargo::token();
     if tok.is_empty() {
         println!("no hay token: ejecuta gh auth login");
         return ExitCode::from(2);
