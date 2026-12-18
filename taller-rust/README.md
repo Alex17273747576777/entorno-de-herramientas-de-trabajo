@@ -35,8 +35,22 @@ taller-rust/
 | `portero-taller` | precondiciones antes de trabajar | raíz |
 | `inventario_entorno` | inventario real de comandos y paquetes | raíz |
 | `generar_variantes` | variantes META y PRIVADA de una publicación | raíz |
+| `escanear_linaje` | anti-patrones y ficheros idénticos entre clones | raíz |
+| `orquestar` | plan de tareas con dependencias, paralelo, reintentos y métricas | raíz |
+| `clasificar_enlaces_meta` | CLI del clasificador de riesgo (con `--vivo`) | raíz |
+| `tonos_200` | léxico de 200 estilos de habla y su conteo | raíz |
+| `paleta` | escala de tonos, tokens de tema y contraste WCAG | raíz |
+| `manifiesto` | tipo real, SHA-256 y media (ffprobe) para transiciones | raíz |
+| `revisar_contenido` | comprobante completo: ortografía, tonos, emojis, puntos y densidad | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
+| `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
+| `empujar_por_api` | sube ficheros con un commit por la API de git + lectura de vuelta | taller-cargo |
+| `comparar` | compara local con el remoto (sha de blob), respeta `.gitignore`, sincroniza | taller-cargo |
+| `empujar_carpeta` | sube una carpeta por lotes + lectura de vuelta + poda protegida | taller-cargo |
+| `consultar_forja` | busca, ficha y baja ficheros de GitLab/Codeberg con sha256 | taller-cargo |
+| `retomar` | portero + publicaciones en paralelo + checkpoint | taller-cargo |
+| `sincronizar` | espejo de solo lectura con candado y estado reanudable | taller-cargo |
 
 ## Instalación (Termux / Android)
 
