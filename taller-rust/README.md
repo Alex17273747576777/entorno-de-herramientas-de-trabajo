@@ -38,6 +38,14 @@ taller-rust/
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 
+## Instalación (Termux / Android)
+
+```bash
+pkg install rust git make        # rustc + cargo (los binarios de la raíz no necesitan más)
+cd taller-rust && make todo      # compila las 17 herramientas std-only
+cd taller-cargo && cargo build --locked   # las 7 de red, con crates fijados
+```
+
 ## Ejemplos de uso
 
 ```bash
