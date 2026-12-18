@@ -98,7 +98,89 @@ fn recorre(dir: &Path, salida: &mut Vec<PathBuf>) {
     }
 }
 
+/// Reglas de un .gitignore: (patrón, es_negación), en orden.
+pub fn reglas_ignore(texto: &str) -> Vec<(String, bool)> {
+    texto
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|l| match l.strip_prefix('!') {
+            Some(resto) => (resto.to_string(), true),
+            None => (l.to_string(), false),
+        })
+        .collect()
+}
+
+/// Glob sencillo de gitignore: `*` no cruza `/`, `**` sí, `?` un carácter.
+fn glob(patron: &str, texto: &str) -> bool {
+    fn rec(p: &[char], t: &[char]) -> bool {
+        if p.is_empty() {
+            return t.is_empty();
+        }
+        match p[0] {
+            '*' => {
+                if p.get(1) == Some(&'*') {
+                    (0..=t.len()).any(|i| rec(&p[2..], &t[i..]))
+                } else {
+                    for i in 0..=t.len() {
+                        if t[..i].contains(&'/') {
+                            break;
+                        }
+                        if rec(&p[1..], &t[i..]) {
+                            return true;
+                        }
+                    }
+                    false
+                }
+            }
+            '?' => !t.is_empty() && t[0] != '/' && rec(&p[1..], &t[1..]),
+            c => !t.is_empty() && t[0] == c && rec(&p[1..], &t[1..]),
+        }
+    }
+    let p: Vec<char> = patron.chars().collect();
+    let t: Vec<char> = texto.chars().collect();
+    rec(&p, &t)
+}
+
+fn coincide(rel: &str, patron: &str) -> bool {
+    let p = patron.trim_start_matches('/');
+    let es_dir = p.ends_with('/');
+    let p = p.trim_end_matches('/');
+    if p.contains('/') {
+        // anclado a la raíz: se compara con cada prefijo de la ruta
+        let comps: Vec<&str> = rel.split('/').collect();
+        (1..=comps.len()).any(|k| {
+            let pref = comps[..k].join("/");
+            glob(p, &pref) && (es_dir || k == comps.len())
+        })
+    } else {
+        // sin barra: casa con cualquier componente de la ruta
+        rel.split('/').any(|comp| glob(p, comp))
+    }
+}
+
+/// ¿La ruta relativa queda fuera según las reglas? (la última regla que casa decide)
+pub fn excluido(rel: &str, reglas: &[(String, bool)]) -> bool {
+    let mut fuera = false;
+    for (patron, negada) in reglas {
+        if coincide(rel, patron) {
+            fuera = !negada;
+        }
+    }
+    fuera
+}
+
+/// Ficheros de la carpeta con su sha de blob, excluyendo cachés y lo que diga el .gitignore.
 pub fn ficheros_locales(carpeta: &Path) -> BTreeMap<String, String> {
+    ficheros_locales_con(carpeta, true)
+}
+
+pub fn ficheros_locales_con(carpeta: &Path, usar_ignore: bool) -> BTreeMap<String, String> {
+    let reglas = if usar_ignore {
+        fs::read_to_string(carpeta.join(".gitignore")).map(|t| reglas_ignore(&t)).unwrap_or_default()
+    } else {
+        Vec::new()
+    };
     let mut todos = Vec::new();
     recorre(carpeta, &mut todos);
     todos.sort();
@@ -111,8 +193,11 @@ pub fn ficheros_locales(carpeta: &Path) -> BTreeMap<String, String> {
         if SUFIJOS_FUERA.contains(&ext.as_str()) {
             continue;
         }
-        let Ok(d) = fs::read(&f) else { continue };
         let rel = f.strip_prefix(carpeta).unwrap_or(&f).to_string_lossy().to_string();
+        if excluido(&rel, &reglas) {
+            continue;
+        }
+        let Ok(d) = fs::read(&f) else { continue };
         salida.insert(rel, sha_blob(&d));
     }
     salida
@@ -175,9 +260,18 @@ impl Diferencia {
 }
 
 pub fn comparar(api: &dyn ApiRemota, carpeta: &Path, destino: &str) -> Result<(String, Diferencia), String> {
+    comparar_con(api, carpeta, destino, true)
+}
+
+pub fn comparar_con(
+    api: &dyn ApiRemota,
+    carpeta: &Path,
+    destino: &str,
+    usar_ignore: bool,
+) -> Result<(String, Diferencia), String> {
     let rama = rama(api).map_err(|e| e.to_string())?;
     let remoto = arbol_remoto(api, &rama, destino).map_err(|e| e.to_string())?;
-    let local = ficheros_locales(carpeta);
+    let local = ficheros_locales_con(carpeta, usar_ignore);
     let mut d = Diferencia::default();
     for (k, v) in &local {
         match remoto.get(k) {
@@ -236,6 +330,7 @@ fn main() -> ExitCode {
     let mut sincronizar: Option<String> = None;
     let mut forzar = false;
     let mut owner = "Alex17273747576777".to_string();
+    let mut sin_ignore = false;
     while let Some(a) = argv.next() {
         match a.as_str() {
             "--repo" => repo = argv.next(),
@@ -246,6 +341,7 @@ fn main() -> ExitCode {
             "--detalle" => detalle = true,
             "--json" => como_json = true,
             "--forzar" => forzar = true,
+            "--sin-ignore" => sin_ignore = true,
             "--sincronizar" => sincronizar = argv.next(),
             _ => {}
         }
@@ -268,7 +364,7 @@ fn main() -> ExitCode {
     let mut resultados = Vec::new();
     for (r, c, dest) in trabajos {
         let api = ClienteReal { repo: r.clone(), token: cliente.token.clone() };
-        let (rama, d) = match comparar(&api, &c, &dest) {
+        let (rama, d) = match comparar_con(&api, &c, &dest, !sin_ignore) {
             Ok(x) => x,
             Err(e) => {
                 println!("  {r}: {e}");
@@ -431,6 +527,33 @@ mod tests {
         assert_eq!(d.anadidos, vec!["solo-local.txt".to_string()]);
         assert_eq!(d.borrados, vec!["solo-remoto.txt".to_string()]);
         let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn el_gitignore_excluye_target_y_reincluye_lo_negado() {
+        let base = arbol("comparar-ignore");
+        fs::create_dir_all(base.join("target/debug")).unwrap();
+        fs::write(base.join("target/debug/x.bin"), "binario").unwrap();
+        fs::write(base.join("a.tmp"), "temporal").unwrap();
+        fs::write(base.join("importante.tmp"), "se conserva").unwrap();
+        fs::write(base.join(".gitignore"), "target/\n*.tmp\n!importante.tmp\n").unwrap();
+        let f = ficheros_locales(&base);
+        assert!(!f.keys().any(|k| k.starts_with("target/")), "{:?}", f.keys().collect::<Vec<_>>());
+        assert!(!f.contains_key("a.tmp"));
+        assert!(f.contains_key("importante.tmp"));
+        assert!(f.contains_key(".gitignore"));
+        let sin = ficheros_locales_con(&base, false);
+        assert!(sin.keys().any(|k| k.starts_with("target/")));
+        assert!(sin.contains_key("a.tmp"));
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn el_patron_anclado_casa_solo_su_ruta() {
+        let reglas = reglas_ignore("taller-rust/taller-cargo/target/\n");
+        assert!(excluido("taller-rust/taller-cargo/target/debug/x", &reglas));
+        assert!(!excluido("taller-rust/otro/target/x", &reglas));
+        assert!(!excluido("taller-rust/taller-cargo/src/lib.rs", &reglas));
     }
 
     #[test]

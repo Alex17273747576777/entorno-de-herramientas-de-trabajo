@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.ruff_cache/
 .tmp-prueba.md
 .venv/
 taller-rust/bin/
