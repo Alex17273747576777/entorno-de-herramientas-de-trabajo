@@ -122,7 +122,9 @@ pub fn extraer_urls(texto: &str) -> Vec<String> {
                 }
                 j += c.len_utf8();
             }
-            salida.push(texto[i..j].to_string());
+            if j > inicio.unwrap() {
+                salida.push(texto[i..j].to_string());
+            }
             i = j;
         } else {
             i += texto[i..].chars().next().unwrap().len_utf8();
