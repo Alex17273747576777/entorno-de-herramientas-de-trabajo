@@ -46,6 +46,7 @@ taller-rust/
 | `ojo` | censo de issues: sellar, ver cambios y avisar de hilos pendientes | raíz |
 | `compuerta_canal` | G18 (renderizado por canal) + G19 (misión de código abierto) | raíz |
 | `trasladar_issues` | traslada issues del clon al original, con dedupe y borrado protegido | raíz |
+| `permisos` | audita permisos abiertos de un árbol y los corrige a 600/700 si se pide | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
