@@ -1,0 +1,15 @@
+{
+ "trabajadores": 2,
+ "tareas": {
+  "cargo": {
+   "estado": "OK",
+   "intentos": 1,
+   "ms": 7285
+  },
+  "raiz": {
+   "estado": "OK",
+   "intentos": 1,
+   "ms": 215097
+  }
+ }
+}

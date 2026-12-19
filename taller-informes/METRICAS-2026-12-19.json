@@ -1,0 +1,13 @@
+{
+ "fecha": "2026-12-19",
+ "herramientas_raiz": 25,
+ "herramientas_cargo": 10,
+ "pruebas_declaradas_raiz": 134,
+ "pruebas_declaradas_cargo": 45,
+ "lineas_raiz": 8741,
+ "lineas_cargo": 3348,
+ "ficheros_python": 94,
+ "suites_ejecutadas": 0,
+ "pruebas_pasadas": 0,
+ "pruebas_fallidas": 0
+}
