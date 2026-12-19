@@ -422,4 +422,16 @@ mod tests {
         assert_eq!(c[0].1.len(), 1);
         let _ = std::fs::remove_dir_all(&base);
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert!(chequear_canal("facebook", "").is_empty());
+        assert!(chequear_mision("dominicano-ES", "").is_some(), "sin medir nada, fuera de misión");
+        assert!(licencias("").is_empty());
+        assert!(urls_repo("").is_empty());
+        assert!(piezas_carpetas(Path::new("/no/existe")).is_empty());
+        let l = licencias("AGPL-3.0 y GPL-3.0");
+        assert!(l.contains(&"AGPL-3.".to_string()) && l.contains(&"GPL-3.0".to_string()), "{l:?}");
+    }
+
 }

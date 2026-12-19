@@ -415,4 +415,15 @@ mod tests {
     fn revisar_ignora_lo_no_declarado() {
         assert!(revisar("## T\n\n🦄 nada.\n").is_empty());
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert_eq!(anotar_texto(""), None);
+        let muchos: String = std::iter::repeat("📊 ").take(5000).collect();
+        assert!(anotar_texto(&muchos).is_some());
+        let (e, _) = indice("🛡️ 🛡️ 🛡️");
+        assert_eq!(e.len(), 1, "el selector agrupa");
+        assert_eq!(e[0].2, 3);
+    }
+
 }

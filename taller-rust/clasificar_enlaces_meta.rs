@@ -168,4 +168,14 @@ mod tests {
         assert!(extrae("sin enlaces, solo texto").is_empty());
         assert!(extrae("http no es una url").is_empty());
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert!(extrae("").is_empty());
+        assert!(extrae("http://").is_empty(), "un esquema suelto no es una URL");
+        assert!(extrae("https://").is_empty());
+        let enorme = "https://a.org/x ".repeat(10_000);
+        assert_eq!(extrae(&enorme).len(), 1, "se deduplica");
+    }
+
 }

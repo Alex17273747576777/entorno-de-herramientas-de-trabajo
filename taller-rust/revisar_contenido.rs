@@ -708,4 +708,25 @@ mod tests {
             _ => panic!("sin feynman"),
         }
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert_eq!(sin_codigo(""), "");
+        assert!(parrafos("").is_empty());
+        assert!(puntos_enlaces("").is_empty());
+        let (det, _) = ortografia("");
+        assert!(det.is_empty());
+        let d = densidad("", Some("feynman"));
+        assert_eq!(d.get("parrafos").and_then(Json::as_i64), Some(0));
+        let t = tonos("");
+        assert_eq!(t.get("distintos").and_then(Json::as_i64), Some(0));
+        match emojis("").get("indice") {
+            Some(Json::Obj(o)) => assert!(o.is_empty()),
+            _ => panic!("sin índice"),
+        }
+        let enorme = "á 😀 ".repeat(20_000);
+        let _ = ortografia(&enorme);
+        let _ = puntos_enlaces(&enorme);
+    }
+
 }

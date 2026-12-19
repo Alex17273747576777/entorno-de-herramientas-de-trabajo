@@ -219,4 +219,16 @@ mod tests {
         assert!(n_chars(&nuevo) <= 1500, "{} > 1500", n_chars(&nuevo));
         assert!(nuevo.contains("## 🔗 Enlaces"));
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert_eq!(recortar("", 48000), (String::new(), Vec::new()));
+        let mut t = String::from("# La Bandita 01 · X\n\n## ⚡ En una página\n\n");
+        t.push_str(&"é".repeat(60_000));
+        t.push_str("\n\n## 🔗 Enlaces\n\n- https://x.org\n");
+        let (nuevo, _) = recortar(&t, 48000);
+        assert!(nuevo.chars().count() < t.chars().count());
+        assert!(nuevo.contains("## 🔗 Enlaces"), "el cierre se conserva");
+    }
+
 }

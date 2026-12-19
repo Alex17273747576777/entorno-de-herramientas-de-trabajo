@@ -289,4 +289,12 @@ mod tests {
         let texto = TONOS_200.iter().flat_map(|(_, m)| m.iter()).cloned().collect::<Vec<_>>().join(" ");
         assert!(tonos_200(&texto).len() <= 12);
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert!(tonos_200("").is_empty());
+        let enorme = "que gran noticia me encanta vamos con todo ".repeat(2000);
+        assert!(!tonos_200(&enorme).is_empty());
+    }
+
 }

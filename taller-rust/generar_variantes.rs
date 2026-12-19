@@ -564,4 +564,14 @@ mod tests {
         assert!(!privada.contains("https://fmhy.net/y"), "la privada cita por nombre los demás");
         let _ = fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn casos_de_borde_no_panican() {
+        assert_eq!(sustituir_urls("", &|u| nombre(u)), "");
+        assert_eq!(rehacer_mapa("sin mapa"), "sin mapa");
+        assert_eq!(neutraliza_dominios(""), "");
+        let r = neutraliza_dominios("github.com fmhy.net disroot.org");
+        assert!(r.contains("GitHub") && r.contains("FMHY") && r.contains("Disroot"), "{r}");
+    }
+
 }
