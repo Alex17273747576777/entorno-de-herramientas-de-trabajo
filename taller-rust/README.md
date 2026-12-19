@@ -48,6 +48,7 @@ taller-rust/
 | `trasladar_issues` | traslada issues del clon al original, con dedupe y borrado protegido | raíz |
 | `permisos` | audita permisos abiertos de un árbol y los corrige a 600/700 si se pide | raíz |
 | `metricas` | informe del taller: herramientas, pruebas declaradas, líneas y suites reales | raíz |
+| `logs` | consolida logs en una línea de tiempo: niveles, dedupe, filtros y resumen | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
