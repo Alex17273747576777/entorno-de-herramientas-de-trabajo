@@ -64,6 +64,7 @@ taller-rust/
 | `buscar` | búsqueda literal en ficheros o carpetas, con contexto, recuento y JSON | raíz |
 | `unir` | fusiona arrays u objetos JSON (y JSONL), declarando conflictos | raíz |
 | `texto` | normaliza texto: BOM, CRLF, espacios finales y saltos de más | raíz |
+| `contar` | líneas, palabras, caracteres (no bytes), párrafos y totales | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
