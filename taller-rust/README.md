@@ -56,6 +56,7 @@ taller-rust/
 | `regresion` | compara dos informes de ejecución: regresiones, mejoras, nuevas y desaparecidas | raíz |
 | `base64` | codifica/decodifica base64 (RFC 4648) de ficheros o de la entrada estándar | raíz |
 | `jsonl` | valida, deduplica por clave y convierte JSONL a array | raíz |
+| `entropia` | entropía de Shannon por fichero (detecta comprimido/cifrado) | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
