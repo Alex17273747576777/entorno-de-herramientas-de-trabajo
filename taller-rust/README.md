@@ -67,6 +67,7 @@ taller-rust/
 | `contar` | líneas, palabras, caracteres (no bytes), párrafos y totales | raíz |
 | `ordenar` | ordena líneas o JSONL por clave: numérico, reverso y únicos | raíz |
 | `rango` | valida números contra rangos declarados (configuraciones) | raíz |
+| `indice` | genera o inserta el índice de un Markdown con anclas estilo GitHub | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
