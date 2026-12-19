@@ -61,6 +61,7 @@ taller-rust/
 | `tabla` | JSON/JSONL de objetos a tabla Markdown escapada y alineada | raíz |
 | `plantilla` | rellena plantillas `{{clave}}` (y anidadas) con datos JSON | raíz |
 | `fechas` | aritmética ISO: día de la semana, suma de días y diferencia | raíz |
+| `buscar` | búsqueda literal en ficheros o carpetas, con contexto, recuento y JSON | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
