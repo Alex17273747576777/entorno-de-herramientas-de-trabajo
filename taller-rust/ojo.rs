@@ -374,6 +374,12 @@ fn main() -> ExitCode {
             let e = estado_hilo(&h.repo, h.numero, &comentarios, &yo);
             filas.push((k.clone(), e, h.titulo.clone()));
         }
+        let cache = Json::obj(vec![
+            ("sello", Json::str(ahora())),
+            ("hilos", Json::Arr(filas.iter().map(|(_, e, t)| fila_json(e, t)).collect())),
+        ]);
+        let _ = std::fs::create_dir_all(estado_dir());
+        let _ = std::fs::write(estado_dir().join("hilos-cache.json"), cache.to_pretty());
         let me_toca: Vec<&(String, EstadoHilo, String)> = filas.iter().filter(|(_, e, _)| e.me_toca).collect();
         let espero = filas.iter().filter(|(_, e, _)| e.espero).count();
         if como_json {
@@ -425,6 +431,18 @@ fn estado_json(e: &EstadoHilo) -> Json {
         ("ultima_fecha", Json::str(e.ultima_fecha.clone())),
         ("me_toca", Json::Bool(e.me_toca)),
         ("espero", Json::Bool(e.espero)),
+    ])
+}
+
+fn fila_json(e: &EstadoHilo, titulo: &str) -> Json {
+    Json::obj(vec![
+        ("clave", Json::str(e.clave.clone())),
+        ("comentarios", Json::int(e.comentarios as i64)),
+        ("ultimo_autor", e.ultimo_autor.clone().map(Json::str).unwrap_or(Json::Null)),
+        ("ultima_fecha", Json::str(e.ultima_fecha.clone())),
+        ("me_toca", Json::Bool(e.me_toca)),
+        ("espero", Json::Bool(e.espero)),
+        ("titulo", Json::str(titulo.to_string())),
     ])
 }
 
@@ -622,6 +640,15 @@ mod tests {
         assert_eq!(c.len(), 2);
         assert_eq!(c["a/b#7"].titulo, "hola");
         assert_eq!(c["c/d#8"].numero, 8);
+    }
+
+    #[test]
+    fn la_fila_de_cache_lleva_titulo_y_estado() {
+        let e = estado_hilo("a/b", 3, &[], "yo");
+        let j = fila_json(&e, "mi título");
+        assert_eq!(j.get("clave").and_then(Json::as_str), Some("a/b#3"));
+        assert_eq!(j.get("titulo").and_then(Json::as_str), Some("mi título"));
+        assert!(matches!(j.get("me_toca"), Some(Json::Bool(false))));
     }
 
     #[test]
