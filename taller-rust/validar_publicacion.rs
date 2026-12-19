@@ -912,6 +912,32 @@ mod tests {
     }
 
     #[test]
+    fn la_entrada_vacia_no_panica_y_declara_fallos() {
+        let f = validar("", "archivo", None, 84000);
+        assert!(!f.is_empty(), "una pieza vacía no puede salir VERDE");
+    }
+
+    #[test]
+    fn un_texto_enorme_multibyte_no_panica() {
+        // 200.000 caracteres acentuados (400.000 bytes): los índices de bytes del código
+        // no deben confundir bytes con caracteres.
+        let t = "á".repeat(200_000);
+        let f = validar(&t, "whatsapp", None, 84000);
+        assert!(f.iter().any(|x| x.starts_with("C12") || x.starts_with("C16")), "debe avisar de longitud");
+    }
+
+    #[test]
+    fn unicode_en_todas_las_secciones_no_panica() {
+        let t = "# Publicación 07 · 🐳 áéíóú ñ\n\nLa Bandita · 13 de diciembre de 2026\n\n\
+                 🗺️ Mapa de esta guía\n\n├── ⚡ En una página\n├── ❓ Preguntas frecuentes\n└── 🔗 Enlaces\n\n\
+                 # ⚡ En una página\n\nTexto con 😀 emoji y 中文 y Марина.\n\n\
+                 # ❓ Preguntas frecuentes\n\n**¿Pregunta 1?** Sí.\n\n\
+                 # 🔗 Enlaces\n\n- https://ñandú.org/á\n\nMIT, GPL-3.0 y ★12 · AGPL-3.0\n\n\
+                 La Bandita informa a partir de fuentes fechadas.\n\nRemate propio suficientemente largo.\n";
+        let _ = validar(t, "archivo", None, 84000); // el criterio es que no entre en pánico
+    }
+
+    #[test]
     fn la_nota_al_pie_con_fecha_pasa() {
         let f = validar(&format!("{}\n**Nota del corte (14-dic):** algo con fecha.\n", buena()), "archivo", None, 84000);
         assert!(!f.iter().any(|x| x.starts_with("C15")), "{f:?}");
