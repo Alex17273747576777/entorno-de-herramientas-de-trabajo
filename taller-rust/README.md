@@ -53,6 +53,7 @@ taller-rust/
 | `logs` | consolida logs en una línea de tiempo: niveles, dedupe, filtros y resumen | raíz |
 | `duplicados` | ficheros idénticos por SHA-256, espacio recuperable y borrado opcional | raíz |
 | `secretos` | credenciales filtradas con máscara (nunca imprime el secreto) | raíz |
+| `regresion` | compara dos informes de ejecución: regresiones, mejoras, nuevas y desaparecidas | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
