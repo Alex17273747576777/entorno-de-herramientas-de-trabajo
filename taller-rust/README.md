@@ -58,6 +58,7 @@ taller-rust/
 | `jsonl` | valida, deduplica por clave y convierte JSONL a array | raíz |
 | `entropia` | entropía de Shannon por fichero (detecta comprimido/cifrado) | raíz |
 | `csv` | CSV real (RFC 4180) a JSON con cabecera, separador y filas desalineadas declaradas | raíz |
+| `tabla` | JSON/JSONL de objetos a tabla Markdown escapada y alineada | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
