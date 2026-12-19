@@ -34,18 +34,6 @@ pub fn sha_blob(datos: &[u8]) -> String {
     sha1(&v)
 }
 
-fn recorre(dir: &Path, salida: &mut Vec<PathBuf>) {
-    let Ok(rd) = fs::read_dir(dir) else { return };
-    for e in rd.flatten() {
-        let p = e.path();
-        if p.is_dir() {
-            recorre(&p, salida);
-        } else if p.is_file() {
-            salida.push(p);
-        }
-    }
-}
-
 /// Reglas de un .gitignore: (patrón, es_negación), en orden.
 pub fn reglas_ignore(texto: &str) -> Vec<(String, bool)> {
     texto
@@ -129,9 +117,7 @@ pub fn ficheros_locales_con(carpeta: &Path, usar_ignore: bool) -> BTreeMap<Strin
     } else {
         Vec::new()
     };
-    let mut todos = Vec::new();
-    recorre(carpeta, &mut todos);
-    todos.sort();
+    let todos = comun::recorrer(carpeta, &|_| false);
     let mut salida = BTreeMap::new();
     for f in todos {
         if f.components().any(|c| EXCLUIR.contains(&c.as_os_str().to_string_lossy().as_ref())) {

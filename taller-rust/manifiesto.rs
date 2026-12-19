@@ -34,20 +34,6 @@ pub fn tipo_real(datos: &[u8]) -> &'static str {
     else { "desconocido" }
 }
 
-fn recorre(dir: &Path, salida: &mut Vec<PathBuf>) {
-    let Ok(rd) = fs::read_dir(dir) else { return };
-    for e in rd.flatten() {
-        let p = e.path();
-        if p.is_dir() {
-            if p.file_name().map(|n| n != ".git").unwrap_or(true) {
-                recorre(&p, salida);
-            }
-        } else if p.is_file() {
-            salida.push(p);
-        }
-    }
-}
-
 /// (duración, resolución) de un audio/vídeo con ffprobe; None si no se puede medir.
 pub fn media(ruta: &Path) -> Option<(String, String)> {
     let ff = cual("ffprobe")?;
@@ -68,9 +54,7 @@ pub fn media(ruta: &Path) -> Option<(String, String)> {
 }
 
 pub fn manifiesto(carpeta: &Path, con_media: bool) -> Json {
-    let mut ficheros = Vec::new();
-    recorre(carpeta, &mut ficheros);
-    ficheros.sort();
+    let ficheros = comun::recorrer(carpeta, &|p| p.file_name().map(|n| n == ".git").unwrap_or(false));
     let mut entradas = Vec::new();
     let mut por_tipo: BTreeMap<String, i64> = BTreeMap::new();
     let mut total: u64 = 0;
@@ -148,7 +132,7 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
 
-    fn arbol(nombre: &str) -> PathBuf {
+    fn arbol(nombre: &str) -> std::path::PathBuf {
         let base = std::env::temp_dir().join(format!("{nombre}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         fs::create_dir_all(&base).unwrap();

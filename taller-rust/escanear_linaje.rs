@@ -33,26 +33,13 @@ fn es_texto(ext: &str) -> bool {
     TEXTO.contains(&ext)
 }
 
-fn recorre(base: &Path, dir: &Path, salida: &mut Vec<PathBuf>) {
-    let Ok(rd) = fs::read_dir(dir) else { return };
-    for e in rd.flatten() {
-        let p = e.path();
-        if p.is_dir() {
-            if p.file_name().map(|n| n != ".git").unwrap_or(true) {
-                recorre(base, &p, salida);
-            }
-        } else if p.is_file() {
-            salida.push(p);
-        }
-    }
-}
-
 /// extensión → {hash: [rutas]} (solo extensiones de texto conocidas).
 pub fn por_extension(repo: &Path) -> BTreeMap<String, BTreeMap<String, Vec<String>>> {
     let mut d: BTreeMap<String, BTreeMap<String, Vec<String>>> = BTreeMap::new();
-    let mut ficheros = Vec::new();
-    recorre(repo, repo, &mut ficheros);
-    for p in ficheros {
+    for p in comun::recorrer(repo, &|p| p.file_name().map(|n| n == ".git").unwrap_or(false)) {
+        if !p.is_file() {
+            continue;
+        }
         let ext = p.extension().map(|e| format!(".{}", e.to_string_lossy().to_lowercase())).unwrap_or_default();
         if !es_texto(&ext) {
             continue;
@@ -143,8 +130,7 @@ fn main() -> ExitCode {
         tipos.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
         let mut anti: Vec<(String, usize)> = Vec::new();
         if d.contains_key(".kt") {
-            let mut kt = Vec::new();
-            recorre(r, r, &mut kt);
+            let kt = comun::recorrer(r, &|p| p.file_name().map(|n| n == ".git").unwrap_or(false));
             for (nombre_p, pat) in PATRONES_KT {
                 let n = kt
                     .iter()
@@ -218,7 +204,7 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
 
-    fn arbol(nombre: &str) -> PathBuf {
+    fn arbol(nombre: &str) -> std::path::PathBuf {
         let base = std::env::temp_dir().join(format!("{nombre}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         base

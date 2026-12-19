@@ -27,24 +27,16 @@ pub const EXCLUIR: [&str; 3] = ["__pycache__", ".git", ".pytest_cache"];
 
 /// Solo ficheros de texto legibles y no excluidos, ordenados.
 pub fn ficheros(carpeta: &Path) -> Vec<PathBuf> {
-    fn recorre(dir: &Path, salida: &mut Vec<PathBuf>) {
-        let Ok(rd) = fs::read_dir(dir) else { return };
-        for e in rd.flatten() {
-            let p = e.path();
-            if p.is_dir() {
-                if !EXCLUIR.contains(&p.file_name().unwrap_or_default().to_string_lossy().as_ref()) {
-                    recorre(&p, salida);
-                }
-            } else if p.is_file() {
-                let ext = p.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
-                if ext != "pyc" && ext != "log" {
-                    salida.push(p);
-                }
-            }
-        }
-    }
-    let mut v = Vec::new();
-    recorre(carpeta, &mut v);
+        let mut v: Vec<PathBuf> = comun::recorrer(carpeta, &|p| {
+        p.file_name().map(|n| EXCLUIR.contains(&n.to_string_lossy().as_ref())).unwrap_or(false)
+    })
+    .into_iter()
+    .filter(|p| p.is_file())
+    .filter(|p| {
+        let ext = p.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
+        ext != "pyc" && ext != "log"
+    })
+    .collect();
     v.sort();
     v
 }
