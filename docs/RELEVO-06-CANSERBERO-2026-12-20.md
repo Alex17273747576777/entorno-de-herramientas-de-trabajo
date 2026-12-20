@@ -1,6 +1,6 @@
 # Relevo · pieza 06 `06-canserbero` (2026-12-20)
 
-**Estado:** 23.161 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000). El molde no tiene otros errores.
+**Estado:** 23.543 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000). El molde no tiene otros errores.
 **Ubicación:** clon local `~/projects/guia-bandita/publicaciones/06-canserbero.md`, **sin subir**.
 
 ## Lo añadido hoy (todo con fuente)
@@ -17,7 +17,7 @@
 
 ## Qué falta
 
-26.839 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
+26.457 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
 - Discos largos pista a pista por MusicBrainz y duración total por edición.
 - Relaciones del artista (Apa y Can, colaboraciones), con su fuente.
 - Sellos, países y códigos de barras del resto de ediciones (una petición por edición, espaciadas).
