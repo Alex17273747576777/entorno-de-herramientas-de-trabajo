@@ -42,3 +42,12 @@ No se han encontrado más anomalías. No se han borrado ficheros del taller: los
 
 Traslado de los issues de los espejos a sus repositorios originales, con los lotes ya preparados:
 ShinKu (6 + comentarios en duplicados), Kototoro (13) y AniZen (9). `normas-de-diseno` no se toca (no es fork).
+
+## Traslado de issues · lote ShinKu (2026-12-20)
+
+- 6 issues trasladados al original `Harrys-HQ/ShinKu` como **#81–#86** y sus 6 espejos locales borrados.
+- **3 omitidos por posible duplicado** (se conservan en local, con su respaldo JSON):
+  - #5 y #7 → `#70` (ya cerrado upstream).
+  - #8 → `#75` (abierto) y `#69` (cerrado).
+- Respaldo completo previo al borrado: `~/projects/migracion-issues/ShinKu-20261220.json`.
+- Mapa del traslado: `$TMPDIR/issues/ShinKu-traslado.json`.
