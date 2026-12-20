@@ -62,3 +62,8 @@ ShinKu (6 + comentarios en duplicados), Kototoro (13) y AniZen (9). `normas-de-d
   Respaldo previo: `~/projects/migracion-issues/AniZen-20261220.json`.
 - **Estado local**: quedan 4 issues duplicados (3 de ShinKu y 1 de AniZen) y los 3 de
   `normas-de-diseno`, que no se tocan porque ese repo no es un fork.
+
+## Consolidación de `normas-de-diseno`
+
+- **#3 eliminado**: era un duplicado explícito de #1 («el script se ejecutó dos veces con el mismo título»), sin contenido propio.
+- Quedan **#1** (procedimiento `06-auditar-publicado.sh` para auditar una app ya publicada) y **#2** (histórico fechado del censo de Appteka + comando de diferencias): son tareas distintas, no duplicados.
