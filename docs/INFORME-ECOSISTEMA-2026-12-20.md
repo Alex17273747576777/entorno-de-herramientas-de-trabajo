@@ -76,3 +76,32 @@ emojis ~7,9×; comprobante ~1,9×).
   programarse con la herramienta de automatización de la app si se desea.
 - **Sin informe de rendimiento de las apps**: no se pueden ejecutar en este dispositivo.
 - El escaneo de linaje real exige clonar los repos (`escanear_linaje` está listo para ello).
+
+## 7 · Re-medición en vivo (2026-12-20 23:27 UTC · 19:27 AST)
+
+Los mismos campos de la sección 1, consultados de nuevo horas después con `gh api repos/<r>`
+(`open_issues_count` incluye también pull requests, igual que en la tabla original):
+
+| Repositorio | ★ | Licencia | Último push (UTC) | Issues abiertos | Archivado |
+|---|---:|---|---|---:|---|
+| Harrys-HQ/ShinKu | 61 | Apache-2.0 | 2026-12-20 20:33 | 4 | no |
+| salmanbappi/AniZen | 209 | Apache-2.0 | 2026-12-20 09:25 | 45 | no |
+| Kototoro-app/Kototoro | 775 | Apache-2.0 | 2026-12-20 05:11 | 35 | no |
+| miyomiorg/Miyomi | 228 | NOASSERTION | 2026-12-20 18:02 | 3 | no |
+| PineappleTwilight/hyoukan | 68 | Apache-2.0 | 2026-12-20 22:51 | 3 | no |
+| NuvioMedia/NuvioMobile | 5.185 | GPL-3.0 | 2026-12-20 18:34 | 736 | no |
+| ifritraen/kisara | 2 | Apache-2.0 | 2026-10-01 18:21 | 6 | no |
+
+**Qué cambió desde la sección 1** (mismo día, pocas horas):
+- ShinKu: 9 → **4** issues abiertos.
+- Kototoro: 774 → **775** ★ y 41 → **35** issues.
+- hyoukan: 2 → **3** issues.
+- NuvioMobile: 5.183 → **5.185** ★ y 733 → **736** issues.
+- AniZen, Miyomi y kisara: sin cambio en estos campos.
+
+**Lectura honesta:** un número de issues o de estrellas vale con su hora. No existe «tiempo real»
+aquí: cada fila es una medición fechada, y esta lo está. Para la próxima revisión, se vuelve a medir.
+
+**Automatizaciones de este proyecto (medido a las 23:28 UTC con la herramienta de la app):**
+ninguna. La revisión trimestral que se había agendado en la conversación de origen
+(`aut_2939351ed001yHBHP811oW3SEP`) **no existe en este proyecto**; si se quiere, se recrea aquí.
