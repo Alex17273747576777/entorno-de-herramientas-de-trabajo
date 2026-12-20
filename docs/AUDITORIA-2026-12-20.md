@@ -67,3 +67,12 @@ ShinKu (6 + comentarios en duplicados), Kototoro (13) y AniZen (9). `normas-de-d
 
 - **#3 eliminado**: era un duplicado explícito de #1 («el script se ejecutó dos veces con el mismo título»), sin contenido propio.
 - Quedan **#1** (procedimiento `06-auditar-publicado.sh` para auditar una app ya publicada) y **#2** (histórico fechado del censo de Appteka + comando de diferencias): son tareas distintas, no duplicados.
+
+## Cierre de duplicados restantes
+
+Eliminados los 4 duplicados conservados, con su contenido respaldado en `~/projects/migracion-issues/`:
+ShinKu #5 y #7 (→ #70), ShinKu #8 (→ #75/#69) y AniZen #9 (→ #113/#101).
+
+**Estado final de los espejos: 0 issues abiertos o cerrados** en `ShinKu`, `AniZen`, `Kototoro`,
+`kisara` y `entorno-de-herramientas-de-trabajo`. En `normas-de-diseno` quedan #1 y #2, que son
+tareas reales y distintas (no duplicados).
