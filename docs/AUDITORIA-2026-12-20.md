@@ -51,3 +51,14 @@ ShinKu (6 + comentarios en duplicados), Kototoro (13) y AniZen (9). `normas-de-d
   - #8 → `#75` (abierto) y `#69` (cerrado).
 - Respaldo completo previo al borrado: `~/projects/migracion-issues/ShinKu-20261220.json`.
 - Mapa del traslado: `$TMPDIR/issues/ShinKu-traslado.json`.
+
+## Traslado de issues · lotes Kototoro y AniZen (2026-12-20)
+
+- **Kototoro**: 13 de 13 trasladados a `Kototoro-app/Kototoro` como **#1173–#1185** y los 13 locales borrados.
+  Respaldo previo: `~/projects/migracion-issues/Kototoro-20261220.json`.
+  Límite declarado: el original tiene más de 500 issues y la comprobación de duplicados leyó 500.
+- **AniZen**: 8 trasladados a `salmanbappi/AniZen` como **#134–#141** y 8 locales borrados;
+  **#9 omitido** por posible duplicado de **#113** (abierto) y **#101** (cerrado), conservado en local.
+  Respaldo previo: `~/projects/migracion-issues/AniZen-20261220.json`.
+- **Estado local**: quedan 4 issues duplicados (3 de ShinKu y 1 de AniZen) y los 3 de
+  `normas-de-diseno`, que no se tocan porque ese repo no es un fork.
