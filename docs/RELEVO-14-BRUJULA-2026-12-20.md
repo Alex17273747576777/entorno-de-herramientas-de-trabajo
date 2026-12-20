@@ -1,0 +1,44 @@
+# Relevo · pieza 14 `14-la-brujula-tranquila` (2026-12-20)
+
+**Estado:** 25.155 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000; faltan 24.845). El molde no tiene otros errores.
+**Ubicación:** rama `fork/14-brujula` del clon `~/projects/guia-bandita`, subida a `origin`. `main` no se toca; la 06 sigue con cambios del original sin commitear en el mismo clon.
+
+## Lo añadido hoy (todo con fuente)
+
+- Nueva pieza «La Bandita 243 · Las fuentes de la brújula, una a una», con:
+  - **Séneca**, *Epistulae morales* I, 2 §6: «non qui parum habet, sed qui plus cupit, pauper est» y «primus habere quod necesse est, proximus quod sat est» (traducción propia). La misma carta cita a Epicuro, lo que sostiene el vínculo con la tradición sin inventarlo.
+  - **San Agustín**, *Confesiones* I,1: «fecisti nos ad te et inquietum est cor nostrum donec requiescat in te» (cierra el hueco que la 242 declaraba).
+  - **Eisenhower**: la frase la citó él en 1954 atribuyéndola a un «expresidente de universidad» sin nombre; el método se llama así por la cita, no porque lo inventara.
+  - **Pomodoro** (Cirillo, finales de los 80: 25 + 5, pausa larga cada cuatro) y **efecto Zeigarnik** (lo interrumpido se recuerda mejor), como fuentes secundarias declaradas.
+- Mapa de la guía ampliado (12 secciones), «Lo que se probó», «Huecos declarados» (retirado San Agustín), «Actualización» y «Enlaces» sincronizados. Tiempo de lectura recalculado (21–24 min).
+
+## Fuentes verificadas y accesibles
+
+- Séneca latino: `https://la.wikisource.org/wiki/Epistulae_morales_ad_Lucilium/Liber_I` (la página de The Latin Library está perdida: «Pagina amissa»).
+- San Agustín latino: `https://www.thelatinlibrary.com/augustine/conf1.shtml`.
+- Secundarias: Wikipedia es «Técnica Pomodoro» y «Efecto Zeigarnik»; Wikiquote Eisenhower y Wikipedia en «Eisenhower method» (discurso del 1954-08-19).
+
+## Qué falta
+
+24.845 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
+- Cada una de las piezas 235–242 puede ganar su «detalle medido»: por ejemplo, la 237 (Napoleón) con una búsqueda de atribución en fuentes de citas, o la 241 con la distinción entre el efecto Zeigarnik y su uso práctico.
+- Ampliar la 239 con el origen documentado de la matriz y no repetir lo ya dicho.
+- La regla del taller: una sección nueva por ronda, validada antes de seguir.
+
+## Cómo continuar (sin empezar de cero)
+
+```bash
+cd ~/projects/guia-bandita
+git switch fork/14-brujula
+B=~/projects/entorno-de-herramientas-de-trabajo/taller-rust/bin/validar_publicacion
+$B publicaciones/14-la-brujula-tranquila.md --minimo 50000 --maximo 84000
+# añadir una sección medida y volver a validar
+```
+
+Cuando esté VERDE: regenerar sus variantes (`generar_variantes --forzar`) y validar META (0–48.000) y PRIVADA (50.000–84.000).
+
+## Reglas que se respetan
+
+- No se rellena con texto no comprobado («todo junto o no es cierre»).
+- Cada cifra lleva su fuente y su fecha.
+- Lo que no se mide, se declara.
