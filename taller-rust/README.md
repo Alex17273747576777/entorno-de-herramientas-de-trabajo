@@ -13,11 +13,13 @@ taller-rust/
 │   ├── Cargo.toml            dependencias fijadas exactas
 │   ├── Cargo.lock            build reproducible (--locked)
 │   └── src/bin/hora_mundial.rs
+├── red-bindings/             biblioteca C/Python del clasificador (red.h con cbindgen)
 └── PLAN-MIGRACION-RUST.md    plan, fases y benchmarks medidos
 ```
 
 - **Raíz**: solo biblioteca estándar, compiladas con `rustc --edition 2021`.
 - **`taller-cargo`**: crates externos aislados; si uno se rompe, no afecta al núcleo.
+- **`red-bindings`**: expone el clasificador a C y Python (`ctypes`); su cabecera se genera con cbindgen y se verifica en las pruebas.
 - **Regla**: ninguna versión Python se retira hasta que su equivalente Rust pase las mismas pruebas con la misma salida.
 
 ## Herramientas migradas

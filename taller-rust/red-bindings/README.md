@@ -5,6 +5,10 @@ pueden usar C y Python (`ctypes`). No copia la lógica: la incluye con `#[path]`
 
 ## Contrato (`red.h`)
 
+`red.h` **se genera con cbindgen** desde `src/lib.rs` (`make cabecera`). La suite
+comprueba que la cabecera commiteada no derive de lo que cbindgen genera hoy
+(`cabecera-verificada`).
+
 | Función | Devuelve |
 |---|---|
 | `int32_t red_clasificar(const char *url)` | `0` seguro · `1` revisar · `2` alto riesgo · `-1` puntero nulo o no UTF-8 |

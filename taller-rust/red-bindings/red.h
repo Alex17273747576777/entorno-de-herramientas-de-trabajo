@@ -1,28 +1,39 @@
 #ifndef RED_BINDINGS_H
 #define RED_BINDINGS_H
 
-/* red_bindings · clasificación de riesgo de URLs con ABI de C.
- * Contrato de la biblioteca del taller. Si cambia la ABI, se actualiza este fichero. */
-#include <stdint.h>
+/* Generado por cbindgen desde src/lib.rs · no editar a mano */
 
+#include <stdarg.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/* Clasifica una URL.
- * Devuelve 0 (seguro), 1 (revisar), 2 (alto riesgo) o -1 si el puntero es nulo
- * o el texto no es UTF-8 válido. Nunca escribe en `url`. */
+/**
+ * Código numérico de una URL, o -1 si el puntero es nulo o no es UTF-8.
+ *
+ * # Seguridad
+ * `url` debe ser un puntero válido a una cadena C terminada en NUL (o NULL).
+ */
 int32_t red_clasificar(const char *url);
 
-/* Nombre de la categoría: «SEGURO», «REVISAR» o «ALTO RIESGO».
- * Devuelve NULL si el puntero no vale. La cadena es estática: no se libera. */
+/**
+ * Nombre de la categoría, o NULL si el puntero no vale.
+ *
+ * # Seguridad
+ * Igual que `red_clasificar`. La cadena devuelta es estática: no se libera.
+ */
 const char *red_categoria(const char *url);
 
-/* Versión de la biblioteca (p. ej. «1.0.0»). Estática: no se libera. */
+/**
+ * Versión de la biblioteca. Estática: no se libera.
+ */
 const char *red_version(void);
+
+#endif  /* RED_BINDINGS_H */
 
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* RED_BINDINGS_H */

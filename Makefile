@@ -1,4 +1,4 @@
-.PHONY: prueba medir manual-tests taller-tests pruebas-descubiertas limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
+.PHONY: prueba medir manual-tests taller-tests rust-tests pruebas-descubiertas limpiar copias copias-estrictas copias-tests entorno entorno-reporte latido todo
 
 prueba:
 	python3 tests/pruebas.py
@@ -62,4 +62,11 @@ taller-tests:
 pruebas-descubiertas:
 	@python3 -B bin/pruebas-descubiertas.py
 
-todo: prueba copias-estrictas copias-tests manual-tests guard-tests taller-tests pruebas-descubiertas
+# Las suites Rust del taller, del proyecto Cargo y de la biblioteca C/Python.
+# `todo` no las llamaba: el gate canónico se quedaba a medias.
+rust-tests:
+	$(MAKE) -C taller-rust pruebas
+	cd taller-rust/taller-cargo && cargo test --locked
+	$(MAKE) -C taller-rust/red-bindings pruebas
+
+todo: prueba copias-estrictas copias-tests manual-tests guard-tests taller-tests rust-tests pruebas-descubiertas

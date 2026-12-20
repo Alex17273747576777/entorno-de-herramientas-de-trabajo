@@ -24,3 +24,14 @@ jobs:
       - run: ./proyectos/comprobar-copias.sh --estricto-origen
       - run: python3 -B proyectos/gltools-reborn/herramientas/test_censo_apk.py
       - run: python3 -B proyectos/gltools-reborn/herramientas/test_preparar_firma.py
+  # El taller migrado a Rust también se prueba en CI: la raíz (std-only), el
+  # proyecto Cargo con sus crates fijados y la biblioteca C/Python de red-bindings.
+  # Antes no había ningún job de Rust: una regresión ahí no la veía el CI.
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install cbindgen --locked
+      - run: make -C taller-rust pruebas
+      - run: cargo test --locked --manifest-path taller-rust/taller-cargo/Cargo.toml
+      - run: make -C taller-rust/red-bindings pruebas
