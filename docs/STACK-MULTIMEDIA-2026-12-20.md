@@ -33,7 +33,7 @@ cd ~/projects/whisper.cpp
 | Modelo | Audio | Tiempo de proceso | Nota |
 |---|---|---:|---|
 | base | 93,9 s | 2 min 56 s | transcripción completa, con errores en nombres propios |
-| small | 93,9 s | (en curso) | más preciso que base; se mide al terminar |
+| small | 93,9 s | 10 min 17 s | mucho más fiel: corrige nombres propios y frases (p. ej. «Gabriel García Márquez», «nos enseña») |
 
 ## Límites declarados
 
