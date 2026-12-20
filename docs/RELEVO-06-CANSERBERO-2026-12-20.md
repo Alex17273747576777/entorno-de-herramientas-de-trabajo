@@ -1,0 +1,42 @@
+# Relevo · pieza 06 `06-canserbero` (2026-12-20)
+
+**Estado:** 23.161 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000). El molde no tiene otros errores.
+**Ubicación:** clon local `~/projects/guia-bandita/publicaciones/06-canserbero.md`, **sin subir**.
+
+## Lo añadido hoy (todo con fuente)
+
+- Sección «🎼 La obra según MusicBrainz (medida hoy, 20-dic-2026)»: 29 ediciones con fecha e identificador permanente (generadas desde el JSON de la API, no transcritas).
+- 28 grupos de edición declarados para 29 ediciones.
+- Créditos de las dos ediciones principales: `Vida` (Venezuela, 2010, sin sello ni código), `Muerte` (2012, «[no label]», cobertura mundial `XW`, sin código). Los campos vacíos se declaran vacíos.
+
+## Fuentes verificadas y accesibles
+
+- Wikidata: entidad `Q18821745` (Canserbero).
+- MusicBrainz: artista `70a3344d-3f48-4843-ac93-e9e031d86b01` · `Vida` `edd61d92-0daf-45db-89b5-2e8536bef17d` · `Muerte` `81242780-a696-4a69-bdff-8315ce68d65b`.
+- Ritmo de la API: ~1 petición/s; cabecera `User-Agent` identificada obligatoria (si no, responde vacío).
+
+## Qué falta
+
+26.839 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
+- Discos largos pista a pista por MusicBrainz y duración total por edición.
+- Relaciones del artista (Apa y Can, colaboraciones), con su fuente.
+- Sellos, países y códigos de barras del resto de ediciones (una petición por edición, espaciadas).
+- Grabaciones declaradas y su recuento.
+
+## Cómo continuar (sin empezar de cero)
+
+```bash
+cd ~/projects/guia-bandita/publicaciones
+B=~/projects/entorno-de-herramientas-de-trabajo/taller-rust/bin/validar_publicacion
+$B 06-canserbero.md --minimo 50000 --maximo 84000    # estado actual
+# añadir una sección medida, y volver a validar:
+$B 06-canserbero.md --minimo 50000 --maximo 84000
+```
+
+Cuando esté VERDE: replicar en `06-canserbero-PRIVADA.md`, hacer lo mismo con `14-la-brujula-tranquila(.md/-PRIVADA.md)`, regenerar sus META y volver a pasar el validador.
+
+## Reglas que se respetan
+
+- No se rellena con texto no comprobado («todo junto o no es cierre»).
+- Cada cifra lleva su fuente y su fecha.
+- Lo que no se mide, se declara.
