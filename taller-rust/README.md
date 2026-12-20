@@ -70,6 +70,7 @@ taller-rust/
 | `indice` | genera o inserta el índice de un Markdown con anclas estilo GitHub | raíz |
 | `diff` | diferencia unificada de dos textos (LCS por líneas, contexto configurable) | raíz |
 | `linea` | extrae líneas por rango (N..M), con numeración y JSON | raíz |
+| `consulta` | valor de un JSON por ruta `a.b[0].c`, listado o comprobación | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
