@@ -104,4 +104,6 @@ aquí: cada fila es una medición fechada, y esta lo está. Para la próxima rev
 
 **Automatizaciones de este proyecto (medido a las 23:28 UTC con la herramienta de la app):**
 ninguna. La revisión trimestral que se había agendado en la conversación de origen
-(`aut_2939351ed001yHBHP811oW3SEP`) **no existe en este proyecto**; si se quiere, se recrea aquí.
+(`aut_2939351ed001yHBHP811oW3SEP`) **no existe en este proyecto**. A las 23:31 UTC se creó aquí
+`aut_295d6060a001wZ6302L8l2LVOt` («Revisión trimestral del ecosistema», cron `0 9 1 1,4,7,10 *`,
+próxima ejecución 2027-01-01 09:00 -04:00).
