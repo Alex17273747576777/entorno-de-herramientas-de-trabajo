@@ -36,6 +36,9 @@ taller-rust/
 | `inventario_entorno` | inventario real de comandos y paquetes | raíz |
 | `portero-taller` | precondiciones del entorno antes de trabajar | raíz |
 | `tonos_200` | léxico de 200 estilos de habla y su conteo | raíz |
+| `base64` | codifica/decodifica base64 (RFC 4648) | raíz |
+| `portero-taller` | precondiciones del entorno antes de trabajar | raíz |
+| `tonos_200` | léxico de 200 estilos de habla y su conteo | raíz |
 | `generar_variantes` | variantes META y PRIVADA de una publicación | raíz |
 | `escanear_linaje` | anti-patrones y ficheros idénticos entre clones | raíz |
 | `orquestar` | plan de tareas con dependencias, paralelo, reintentos y métricas | raíz |
