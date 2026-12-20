@@ -52,7 +52,7 @@ const MESES: [&str; 12] = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
     "noviembre", "diciembre",
 ];
-const TLDS: [&str; 16] = ["io", "com", "org", "net", "dev", "app", "moe", "wiki", "xyz", "store", "gg", "tv", "me", "co", "sh", "md"];
+const TLDS: [&str; 14] = ["io", "com", "org", "net", "dev", "app", "moe", "wiki", "xyz", "store", "gg", "tv", "me", "co"];
 
 fn es_palabra(c: char) -> bool {
     c.is_alphanumeric() || c == '_'
