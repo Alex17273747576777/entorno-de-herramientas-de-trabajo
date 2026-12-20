@@ -1,0 +1,8 @@
+[package]
+name = "red_bindings"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "red_bindings"
+crate-type = ["cdylib", "staticlib", "rlib"]

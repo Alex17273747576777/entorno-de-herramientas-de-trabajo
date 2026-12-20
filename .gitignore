@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 taller-rust/bin/
 taller-rust/taller-cargo/target/
+taller-rust/red-bindings/target/
 
 # Credenciales y llaves: jamás viajan al remoto (mandato del dueño).
 .cerox-keys/
