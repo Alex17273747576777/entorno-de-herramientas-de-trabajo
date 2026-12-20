@@ -175,6 +175,47 @@ pub fn rango(s: &str) -> i64 {
     }
 }
 
+/// Perfil de riesgo: qué reglas se desactivan y qué severidades se ajustan.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Perfil {
+    pub desactivar: Vec<String>,
+    pub severidad: Vec<(String, String)>,
+}
+
+pub fn lee_perfil(v: &Json) -> Perfil {
+    let mut p = Perfil::default();
+    if let Some(Json::Arr(a)) = v.get("desactivar") {
+        p.desactivar = a.iter().filter_map(Json::as_str).map(str::to_string).collect();
+    }
+    if let Some(Json::Obj(o)) = v.get("severidad") {
+        p.severidad = o
+            .iter()
+            .filter_map(|(k, x)| x.as_str().map(|s| (k.clone(), s.to_string())))
+            .collect();
+    }
+    p
+}
+
+fn severidad_estatica(s: &str) -> &'static str {
+    match s {
+        "critico" | "crítico" => "crítico",
+        "alto" => "alto",
+        "medio" => "medio",
+        _ => "bajo",
+    }
+}
+
+/// La severidad efectiva de una regla según el perfil, o None si se desactiva.
+pub fn severidad_efectiva(id: &str, sev: &'static str, perfil: &Perfil) -> Option<&'static str> {
+    if perfil.desactivar.iter().any(|x| x == id) {
+        return None;
+    }
+    match perfil.severidad.iter().find(|(k, _)| k == id) {
+        Some((_, s)) => Some(severidad_estatica(s)),
+        None => Some(sev),
+    }
+}
+
 pub fn casa(r: &Regla, linea: &str, extension: &str) -> bool {
     if !r.extensiones.is_empty() && !r.extensiones.contains(&extension) {
         return false;
@@ -192,26 +233,36 @@ pub fn casa(r: &Regla, linea: &str, extension: &str) -> bool {
 }
 
 pub fn escanea_texto(ruta: &str, texto: &str) -> Vec<Hallazgo> {
+    escanea_texto_con(ruta, texto, &Perfil::default())
+}
+
+pub fn escanea_texto_con(ruta: &str, texto: &str, perfil: &Perfil) -> Vec<Hallazgo> {
     let extension = Path::new(ruta).extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
     let mut salida = Vec::new();
     for (i, linea) in texto.lines().enumerate() {
         for r in REGLAS {
-            if casa(r, linea, &extension) {
-                salida.push(Hallazgo {
-                    ruta: ruta.to_string(),
-                    linea: i + 1,
-                    id: r.id,
-                    severidad: r.severidad,
-                    descripcion: r.descripcion,
-                    muestra: linea.trim().chars().take(100).collect(),
-                });
+            if !casa(r, linea, &extension) {
+                continue;
             }
+            let Some(sev) = severidad_efectiva(r.id, r.severidad, perfil) else { continue };
+            salida.push(Hallazgo {
+                ruta: ruta.to_string(),
+                linea: i + 1,
+                id: r.id,
+                severidad: sev,
+                descripcion: r.descripcion,
+                muestra: linea.trim().chars().take(100).collect(),
+            });
         }
     }
     salida
 }
 
 pub fn escanea(raiz: &Path) -> Vec<Hallazgo> {
+    escanea_con(raiz, &Perfil::default())
+}
+
+pub fn escanea_con(raiz: &Path, perfil: &Perfil) -> Vec<Hallazgo> {
     let mut salida = Vec::new();
     for f in comun::recorrer(raiz, &|p: &Path| p.file_name().map(|n| n == ".git" || n == "target").unwrap_or(false)) {
         if !f.is_file() {
@@ -222,7 +273,7 @@ pub fn escanea(raiz: &Path) -> Vec<Hallazgo> {
             continue;
         }
         let Ok(texto) = String::from_utf8(bytes) else { continue };
-        salida.extend(escanea_texto(&f.display().to_string(), &texto));
+        salida.extend(escanea_texto_con(&f.display().to_string(), &texto, perfil));
     }
     salida.sort_by(|a, b| rango(&b.severidad).cmp(&rango(&a.severidad)).then(a.ruta.cmp(&b.ruta)).then(a.linea.cmp(&b.linea)));
     salida
@@ -233,15 +284,26 @@ fn main() -> ExitCode {
     let mut ruta: Option<String> = None;
     let mut salida: Option<String> = None;
     let mut minima = "bajo".to_string();
+    let mut perfil = Perfil::default();
     while let Some(a) = argv.next() {
         match a.as_str() {
             "--json" => salida = argv.next(),
+            "--perfil" => {
+                let ruta = argv.next().unwrap_or_default();
+                match std::fs::read_to_string(&ruta).ok().and_then(|x| Json::parse(&x)) {
+                    Some(v) => perfil = lee_perfil(&v),
+                    None => {
+                        eprintln!("no se pudo leer el perfil: {ruta}");
+                        return ExitCode::from(2);
+                    }
+                }
+            }
             "--severidad" => minima = argv.next().unwrap_or(minima),
             otro => ruta = Some(otro.to_string()),
         }
     }
     let Some(ruta) = ruta else {
-        println!("uso: vulnerabilidades RUTA [--json SALIDA] [--severidad critico|alto|medio|bajo]");
+        println!("uso: vulnerabilidades RUTA [--json SALIDA] [--severidad critico|alto|medio|bajo] [--perfil PERFIL.json]");
         return ExitCode::from(2);
     };
     let raiz = PathBuf::from(&ruta);
@@ -249,7 +311,7 @@ fn main() -> ExitCode {
         println!("no es una carpeta: {ruta}");
         return ExitCode::from(2);
     }
-    let todos = escanea(&raiz);
+    let todos = escanea_con(&raiz, &perfil);
     let hallazgos: Vec<&Hallazgo> = todos.iter().filter(|h| rango(h.severidad) >= rango(&minima)).collect();
     let mut por_severidad: BTreeMapCounts = BTreeMapCounts::new();
     for h in &hallazgos {
@@ -387,6 +449,16 @@ mod tests {
         assert_eq!(h[0].severidad, "alto", "lo más grave primero");
         assert!(h.iter().any(|x| x.id == "V10"));
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn el_perfil_desactiva_y_ajusta_severidades() {
+        let p = lee_perfil(&Json::parse(r#"{"desactivar": ["V5"], "severidad": {"V10": "alto"}}"#).unwrap());
+        assert_eq!(severidad_efectiva("V5", "medio", &p), None);
+        assert_eq!(severidad_efectiva("V10", "bajo", &p), Some("alto"));
+        assert_eq!(severidad_efectiva("V1", "alto", &p), Some("alto"));
+        let h = escanea_texto_con("a.md", "http://ejemplo.org\n", &p);
+        assert!(h.is_empty(), "V5 desactivada: {h:?}");
     }
 
     #[test]
