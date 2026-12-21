@@ -3,6 +3,7 @@
 **Versión 2 · revisión senior · 2026-12-21**
 Sustituye a la primera propuesta (`docs/SUGERENCIAS-FEED-SHINKU-2026-12-21.md`), que se conserva como registro.
 **Código base:** `Harrys-HQ/ShinKu` @ `5f13e55` (2.8.12). Todo lo que se afirma de ShinKu se midió en ese árbol y se cita con su fichero.
+**Propuestas publicadas:** Harrys-HQ/ShinKu [#88](https://github.com/Harrys-HQ/ShinKu/issues/88) (perfil), [#89](https://github.com/Harrys-HQ/ShinKu/issues/89) (filtros), [#90](https://github.com/Harrys-HQ/ShinKu/issues/90) (recomendación) y [#93](https://github.com/Harrys-HQ/ShinKu/issues/93) (interfaz).
 
 ---
 
