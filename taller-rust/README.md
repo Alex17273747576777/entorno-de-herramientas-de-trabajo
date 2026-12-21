@@ -14,6 +14,7 @@ taller-rust/
 │   ├── Cargo.lock            build reproducible (--locked)
 │   └── src/bin/hora_mundial.rs
 ├── red-bindings/             biblioteca C/Python del clasificador (red.h con cbindgen)
+├── PLUGINS.md                API de plugins v1: manifiesto, CLI, tutorial y límites
 └── PLAN-MIGRACION-RUST.md    plan, fases y benchmarks medidos
 ```
 
@@ -78,6 +79,7 @@ taller-rust/
 | `consulta` | valor de un JSON por ruta `a.b[0].c`, listado o comprobación | raíz |
 | `historial` | mide un repo git: commits, autores y ficheros con más movimiento | raíz |
 | `vulnerabilidades` | escáner estático de patrones inseguros por severidad | raíz |
+| `plugins` | núcleo de plugins: registro, dependencias, ejecución aislada y métricas | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
