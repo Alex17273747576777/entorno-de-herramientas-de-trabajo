@@ -18,7 +18,17 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1] / "la-bandita-archivo"
 TOKEN = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=False).stdout.strip()
 
 
+ESQUEMAS_PERMITIDOS = ("http://", "https://")
+
+
+def _permitida(url: str) -> bool:
+    """Solo http(s): una URL que venga de una ficha no puede colarse como file:// u otro esquema."""
+    return url.startswith(ESQUEMAS_PERMITIDOS)
+
+
 def api(url):
+    if not _permitida(url):
+        raise ValueError(f"esquema no permitido: {url[:40]}")
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {TOKEN}",
         "Accept": "application/vnd.github+json",
@@ -30,6 +40,8 @@ def api(url):
 
 def http(url):
     """Código HTTP, con dos intentos. Un 403/429/451 no es «muerto»: es «no me dejó mirar»."""
+    if not _permitida(url):
+        return "esquema no permitido"
     ultimo = "error"
     for _ in range(2):
         for metodo in ("HEAD", "GET"):

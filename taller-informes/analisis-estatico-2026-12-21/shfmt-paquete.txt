@@ -1,0 +1,6 @@
+Package: shfmt
+Installed-Size: 3828
+Version: 3.15.0
+SHA256: a95953128275d1b87ed1b7e17e15f3d1866a9f8889637155bb6325c2dcb34fa3
+shellcheck Version: 0.12.0
+shellcheck SHA256: 6c14567b50162a8fafa9c63bdbb47ab987ea48a3e9d3f11a278fe5dfe9d87b61

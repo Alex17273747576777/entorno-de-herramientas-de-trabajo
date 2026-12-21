@@ -1,0 +1,10 @@
+# yamllint · reglas para los YAML del repositorio (workflows de GitHub incluidos).
+# Los workflows son YAML de GitHub: `on:` es una clave válida (no un booleano mal escrito)
+# y no llevan documento de inicio `---`. La longitud se mide, pero con un tope razonable.
+extends: default
+rules:
+  document-start: disable
+  truthy:
+    allowed-values: ['true', 'false', 'on']
+  line-length:
+    max: 120

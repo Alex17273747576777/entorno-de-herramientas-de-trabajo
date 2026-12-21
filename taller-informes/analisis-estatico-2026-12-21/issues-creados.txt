@@ -1,0 +1,9 @@
+Harrys-HQ/ShinKu | [Feature] OCR on the page (on-device, reusing ML Kit) | https://github.com/Harrys-HQ/ShinKu/issues/94
+Harrys-HQ/ShinKu | [Feature] Export a chapter to PDF | https://github.com/Harrys-HQ/ShinKu/issues/95
+Harrys-HQ/ShinKu | [Feature] Cross-app content profile JSON (tags + rules) v1 | https://github.com/Harrys-HQ/ShinKu/issues/96
+Harrys-HQ/ShinKu | [Audio] Read aloud (TTS) with the audio coordinator | https://github.com/Harrys-HQ/ShinKu/issues/97
+Kototoro-app/Kototoro | [Feature] Cross-app content profile JSON (tags + rules) v1 | https://github.com/Kototoro-app/Kototoro/issues/1197
+Kototoro-app/Kototoro | [Feature] Self-hosted library servers (Komga / Kavita / Suwayomi) | https://github.com/Kototoro-app/Kototoro/issues/1198
+salmanbappi/AniZen | [Feature] Cross-app content profile JSON (tags + rules) v1 | https://github.com/salmanbappi/AniZen/issues/142
+salmanbappi/AniZen | [Audio] Read aloud (TTS) for synopses and subtitles | https://github.com/salmanbappi/AniZen/issues/143
+salmanbappi/AniZen | [Feature] Cast local video to a TV (DLNA/MediaRouter first) | https://github.com/salmanbappi/AniZen/issues/144

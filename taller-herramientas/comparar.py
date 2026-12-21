@@ -48,7 +48,7 @@ def api_crudo(url: str, tok: str) -> bytes:
 
 
 def sha_blob(datos: bytes) -> str:
-    return hashlib.sha1(b"blob %d\0" % len(datos) + datos).hexdigest()
+    return hashlib.sha1(b"blob %d\0" % len(datos) + datos, usedforsecurity=False).hexdigest()
 
 
 def rama(repo: str, tok: str) -> str:
