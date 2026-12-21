@@ -1,6 +1,6 @@
 # Relevo · pieza 14 `14-la-brujula-tranquila` (2026-12-20)
 
-**Estado:** 41.145 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000; faltan 8.855). El molde no tiene otros errores.
+**Estado:** 44.898 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000; faltan 5.102). El molde no tiene otros errores.
 **Ubicación:** rama `fork/14-brujula` del clon `~/projects/guia-bandita`, subida a `origin`. `main` no se toca; la 06 sigue con cambios del original sin commitear en el mismo clon.
 
 ## Lo añadido hoy (todo con fuente)
@@ -10,7 +10,8 @@
   - **San Agustín**, *Confesiones* I,1: «fecisti nos ad te et inquietum est cor nostrum donec requiescat in te» (cierra el hueco que la 242 declaraba).
   - **Eisenhower**: la frase la citó él en 1954 atribuyéndola a un «expresidente de universidad» sin nombre; el método se llama así por la cita, no porque lo inventara.
   - **Pomodoro** (Cirillo, finales de los 80: 25 + 5, pausa larga cada cuatro) y **efecto Zeigarnik** (lo interrumpido se recuerda mejor), como fuentes secundarias declaradas.
-- Mapa de la guía ampliado (12 secciones), «Lo que se probó», «Huecos declarados» (retirado San Agustín), «Actualización» y «Enlaces» sincronizados. Tiempo de lectura recalculado (34–37 min).
+- Mapa de la guía ampliado (12 secciones), «Lo que se probó», «Huecos declarados» (retirado San Agustín), «Actualización» y «Enlaces» sincronizados. Tiempo de lectura recalculado (37–40 min).
+- Octava ronda del 21-dic: «247 · El día que no sale (plan B)», plantilla de los diez minutos en la 241, y las líneas latinas de Epicuro y Séneca en la 236.
 - Séptima ronda del 21-dic: «246 · La atención, el recurso que se gasta» (Herbert Simon, 1971, verificado) y rastreo de la cita de Eisenhower en Quote Investigator.
 - Sexta ronda del 21-dic: respuestas a los ejercicios 1 y 2 de la 235 desde el texto de Gutenberg (por qué iba enjaulado y qué contestó Sancho) y dos preguntas nuevas de la FAQ.
 - Quinta ronda del 21-dic: comparación del capítulo LVIII en dos ediciones (Gutenberg 2000 vs CVC anotada) y psicología del locus de control / evaluación cognitiva / indefensión aprendida, con fuente secundaria declarada.
@@ -26,7 +27,7 @@
 
 ## Qué falta
 
-8.855 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
+5.102 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
 - Cada una de las piezas 235–242 puede ganar su «detalle medido»: por ejemplo, la 237 (Napoleón) con una búsqueda de atribución en fuentes de citas, o la 241 con la distinción entre el efecto Zeigarnik y su uso práctico.
 - Ampliar la 239 con el origen documentado de la matriz y no repetir lo ya dicho.
 - La regla del taller: una sección nueva por ronda, validada antes de seguir.
