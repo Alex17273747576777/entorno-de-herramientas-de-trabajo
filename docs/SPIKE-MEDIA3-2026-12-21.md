@@ -52,3 +52,17 @@ for m in exoplayer extractor common datasource container decoder datasource-okht
 done
 # compilar la clase de prueba con javac -classpath "*.jar:android.jar" y medir con d8 --release --min-api 21
 ```
+
+## 6 · Revisión de dependencias y manifiestos (21-dic)
+
+| Aspecto | Medido | Veredicto |
+|---|---|---|
+| Licencia | Los 8 POM declaran **Apache-2.0** | Compatible con el proyecto |
+| `minSdk` de Media3 | **23** | ShinKu tiene **26** (`buildSrc/.../AndroidConfig.kt:10`): no sube el mínimo |
+| Permisos que se fusionan | `ACCESS_NETWORK_STATE` (common y exoplayer) y **`WAKE_LOCK`** (exoplayer) | Son normales, no de tiempo de ejecución, pero **se añaden al manifiesto final**: hay que declararlo en la ficha de la app |
+| `annotation` | Media3 pide 1.6.0; ShinKu usa **1.9.1** | Gradle resuelve 1.9.1; compatible hacia atrás |
+| `exifinterface` | Media3 pide 1.3.6; ShinKu usa **1.3.7** | Ídem |
+| OkHttp | `datasource-okhttp` pide **4.12.0**; ShinKu usa **5.5.1** | **Riesgo real**: Gradle resolverá 5.5.1. Probar antes, o usar `DefaultDataSource` sin ese módulo |
+| Guava | Referenciada por ExoPlayer; entra por `kotlinx-coroutines-guava` | No es dependencia nueva |
+
+**Conclusión de la revisión:** la dependencia es licenciable y compatible en `minSdk`, pero añade dos permisos normales y exige verificar OkHttp 5 antes de usar `media3-datasource-okhttp`. Ningún dato se da por bueno sin esa prueba.
