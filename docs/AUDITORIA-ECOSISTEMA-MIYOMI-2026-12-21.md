@@ -106,3 +106,26 @@ $B/secretos          ~/projects/ShinKu --json sec-ShinKu.json
 - Este documento es la evidencia para la revisión cruzada de los responsables técnicos; **la aprobación formal no la puedo dar yo**.
 - Los seis issues ya creados (#88–#93) se abrieron antes de esta instrucción. **No se subirán issues nuevos** (las propuestas P-1…P-6 del catálogo, por ejemplo) hasta que la revisión se complete y se apruebe.
 - Hallazgos de seguridad: se recomienda aviso **privado** a cada proyecto, nunca un issue público con detalles explotables.
+
+## 12 · Segunda pasada · re-verificación (2026-12-21)
+
+**Determinismo de los escaneos.** Se volvieron a ejecutar `vulnerabilidades` y `secretos` sobre ShinKu, Kototoro y AniZen, en paralelo con la matriz de linaje. Los **6 JSON de salida son byte a byte idénticos** a los de la primera pasada (mismos sha256, registrados en `auditoria.json`). Es decir: el resultado no depende del momento ni del orden, y la re-verificación es válida.
+
+**Matriz de linaje** (ficheros idénticos byte a byte entre pares, por extensión):
+
+| Par | Coincidencias |
+|---|---|
+| ShinKu ∩ neiro | `.xml=85 · .kt=11 · .sqm=7 · .md=1` |
+| AniZen ∩ neiro | `.kt=84 · .xml=65` |
+| AniZen ∩ ShinKu | `.xml=120 · .kt=7 · .sq=2` |
+| Kototoro ∩ ShinKu | `.kt=2 · .xml=2` |
+| Kototoro ∩ neiro | `.kt=2 · .xml=2` |
+| AniZen ∩ Kototoro | `.kt=2 · .xml=1` |
+
+**Lectura:** el linaje se ve en los números. ShinKu y neiro (ambos Mihon/Tachiyomi) comparten mucho; AniZen comparte el núcleo heredado con neiro y recursos con ShinKu; Kototoro (linaje Kotatsu) casi no comparte ficheros con ninguno. Miyomi no comparte extensiones de texto con las apps.
+
+**Deriva de versiones entre apps** (lo que puede romper la interacción): OkHttp `5.5.1` (ShinKu) frente a `5.3.2` (AniZen); Coil `3.4.0` (Kototoro) frente a `3.7.0` (neiro); Compose BOM `2026.02.00` en ShinKu; Kotlin `2.4.0` en Kototoro; AGP `9.5.3` en neiro.
+
+**Idiomas declarados** (`values-*`): ShinKu 7 · **Kototoro 77** · AniZen 8 · neiro 7.
+
+**Sigue sin medirse:** carga, estrés, pico, latencia, CPU, memoria y cobertura instrumentada: exigen ejecutar las apps.

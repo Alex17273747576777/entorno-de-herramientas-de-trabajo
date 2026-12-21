@@ -276,5 +276,79 @@
   "cobertura": "requiere build instrumentado",
   "auditorias_de_codigo_por_pares": "no hay equipo humano de revisión en este entorno",
   "aprobacion_formal": "corresponde a los responsables técnicos (el dueño y Harrys)"
+ },
+ "segunda_pasada": {
+  "fecha": "2026-12-21",
+  "reescaneo": {
+   "resultado": "los 6 JSON de vulnerabilidades y secretos son byte a byte idénticos a los de la primera pasada",
+   "hashes": {
+    "vuln-ShinKu": "3e23004e777f1070c66b9c8c8c1b18da2d6102112aaa5ea9ad6a604f8116ddaf",
+    "sec-ShinKu": "028e84c932edc9da902f9b2a469fd3760647bf578bb27d69b00a0069b19f1458",
+    "vuln-Kototoro": "e0aed097cc11b45d6e81d24167489dfd479b56f74149714b0287be715325d602",
+    "sec-Kototoro": "f099c5102be1ec0de25d02486ad22fd1182c7c497e22d0b5c4e158b9448c8f45",
+    "vuln-AniZen": "ae8ef74665d4519429aa2303fc9acfbaee36c43d227b0d55594317e27efeaa95",
+    "sec-AniZen": "d463f3667555312770dad0d1855778a483a311ffd1c2ff1c2c049688f1066667"
+   }
+  },
+  "linaje_ficheros_identicos": {
+   "AniZen∩Kototoro": {
+    ".kt": 2,
+    ".xml": 1
+   },
+   "AniZen∩ShinKu": {
+    ".xml": 120,
+    ".kt": 7,
+    ".sq": 2
+   },
+   "AniZen∩neiro": {
+    ".kt": 84,
+    ".xml": 65
+   },
+   "Kototoro∩ShinKu": {
+    ".kt": 2,
+    ".xml": 2
+   },
+   "Kototoro∩neiro": {
+    ".kt": 2,
+    ".xml": 2
+   },
+   "ShinKu∩neiro": {
+    ".xml": 85,
+    ".kt": 11,
+    ".sqm": 7,
+    ".md": 1
+   }
+  },
+  "deriva_de_versiones": {
+   "okhttp": {
+    "ShinKu": "5.5.1",
+    "AniZen": "5.3.2"
+   },
+   "coil": {
+    "Kototoro": "3.4.0",
+    "neiro": "3.7.0"
+   },
+   "compose_bom": {
+    "ShinKu": "2026.02.00"
+   },
+   "kotlin": {
+    "Kototoro": "2.4.0"
+   },
+   "agp": {
+    "neiro": "9.5.3"
+   }
+  },
+  "idiomas_values": {
+   "ShinKu": 7,
+   "Kototoro": 77,
+   "AniZen": 8,
+   "neiro": 7
+  },
+  "modulos": {
+   "ShinKu": 12,
+   "AniZen": 21,
+   "neiro": 16,
+   "Kototoro": "no extraído (settings con otra forma)"
+  }
  }
 }
