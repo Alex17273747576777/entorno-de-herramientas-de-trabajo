@@ -70,6 +70,7 @@ Un fichero `<nombre>.json` por plugin en la carpeta de plugins:
 plugins [--dir CARPETA] list                 # orden de carga y métricas
 plugins [--dir CARPETA] validar              # versiones, dependencias y ciclos
 plugins [--dir CARPETA] metricas [--json]    # estado persistido
+plugins [--dir CARPETA] salud [--max-media-ms N] [--max-fallos N]  # umbrales; sale 1 si hay alerta
 plugins [--dir CARPETA] registrar MANIFIESTO.json
 plugins [--dir CARPETA] quitar NOMBRE        # descarga en caliente
 plugins [--dir CARPETA] run NOMBRE '{"json": 1}'
@@ -82,7 +83,7 @@ plugins [--dir CARPETA] run NOMBRE '{"json": 1}'
 1. Se comprueba que existe y que sus dependencias están registradas.
 2. Se lanza `sh -c comando` con `cwd` en la carpeta de plugins, **entorno limpio** (`PATH`, `HOME`, `TMPDIR` mínimos) y stdin/stdout/stderr por tubería.
 3. La entrada JSON se escribe en stdin; la salida debe ser **JSON por stdout**.
-4. Si tarda más que `timeout_ms`, se mata el intérprete y se registra el fallo.
+4. Si tarda más que `timeout_ms`, se mata su grupo de procesos (nietos incluidos) y se registra el fallo.
 5. Se apuntan las métricas y se persisten en `.metricas.json`.
 
 **Salida de ejemplo real** (demo del 21-dic):
@@ -137,11 +138,32 @@ plugins --dir ~/plugins-demo quitar eco
 cd taller-rust && rustc --edition 2021 --test plugins.rs -o bin/test-plugins && ./bin/test-plugins
 ```
 
-Cubren: SemVer (orden, pre-release, incompatibilidad), validación de manifiestos, carga/descarga en caliente, nombres duplicados, dependencias y ciclos, ejecución real con JSON, **no herencia del entorno del núcleo**, timeout con métrica de fallo, salida no JSON y error del plugin, acumulación y persistencia de métricas, y rechazo de otra mayor.
+Cubren: SemVer (orden, pre-release, incompatibilidad), validación de manifiestos, carga/descarga en caliente, nombres duplicados, dependencias y ciclos, ejecución real con JSON, **no herencia del entorno del núcleo**, timeout con métrica de fallo, **muerte del nieto tras el timeout**, salida no JSON y error del plugin, acumulación y persistencia de métricas, rechazo de otra mayor y **carga de 30 ejecuciones con su media medida**.
+
+## Aislamiento y límites: lo que hay y lo que no
+
+**Implementado aquí (y probado):**
+
+- El plugin corre en su **propio grupo de procesos**; al vencer el tiempo se mata el grupo entero, no solo al intérprete (prueba: un nieto lanzado por el plugin ya no existe después del timeout).
+- **Tope de CPU** con `ulimit -t` (heredado por los hijos), además del tiempo de pared del núcleo.
+- **Entorno limpio**: no hereda variables del núcleo (prueba incluida).
+- **Métricas persistentes** por plugin y subcomando `salud`, que sale con código 1 si se superan los umbrales (`--max-fallos`, `--max-media-ms`): ese código es el gancho para una alerta.
+- **Prueba de carga ligera**: 30 ejecuciones seguidas, medidas en cada pasada (en este equipo, 73,4 ms de media por ejecución el 21-dic-2026).
+
+**Las estrategias propuestas que este entorno no puede aplicar:**
+
+| Estrategia | Aquí | En un despliegue de servidor |
+|---|---|---|
+| 1 · Contenedores ligeros | No disponible: Android/Termux no tiene Docker | Imagen mínima con solo `sh` y el plugin |
+| 2 · Sandboxing (firejail, nsjail, gvisor) | No disponible: exige namespaces/root | `nsjail`/`bwrap` con red y FS restringidos |
+| 3 · cgroups (CPU, memoria, E/S) | No disponible: sin permisos | `systemd-run --scope -p CPUQuota=… MemoryMax=…` |
+| 4 · Límites de pod (Kubernetes) | No aplica: no hay clúster | `requests`/`limits` en el manifiesto |
+| 5 · Monitoreo continuo | Parcial: métricas en disco + `salud` | Exportarlas a Prometheus/Grafana |
+| 6 · Alertas automáticas | Parcial: `salud` devuelve 1 | Enganchar ese código a Slack/PagerDuty |
 
 ## Límites declarados
 
-- El timeout mata al intérprete (`sh`), no necesariamente a todos sus procesos nietos.
 - El JSON se valida al entrar y al salir; no hay esquema por plugin (las capacidades son etiquetas).
-- Sin cobertura instrumentada ni pruebas de carga de muchos plugins: no se midieron aquí.
-- Un plugin puede escribir en la carpeta que se le da (`cwd`): el aislamiento es de entorno, no de permisos.
+- La cobertura instrumentada sigue sin medirse (no hay build instrumentado); la carga medida es la del arranque de procesos, no la de un plugin pesado.
+- Un plugin puede escribir en la carpeta que se le da (`cwd`): el aislamiento es de entorno y de proceso, **no de permisos**.
+- El tope de CPU depende de que el `sh` del sistema soporte `ulimit -t` (si no, se ignora y se declara).

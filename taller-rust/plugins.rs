@@ -363,11 +363,31 @@ impl Registro {
     }
 }
 
+/// El comando con un tope de CPU del shell (`ulimit -t`): los hijos heredan el límite.
+fn comando_con_limites(m: &Manifiesto) -> String {
+    let cpu_s = m.timeout_ms.div_ceil(1000).max(1) + 2;
+    format!("ulimit -t {cpu_s} 2>/dev/null; {}", m.comando)
+}
+
+/// Mata al intérprete y a su grupo de procesos entero (nietos incluidos).
+fn matar_grupo(hijo: &mut std::process::Child) {
+    #[cfg(unix)]
+    {
+        let _ = Command::new("sh")
+            .arg("-c")
+            .arg(format!("kill -9 -{} 2>/dev/null", hijo.id()))
+            .status();
+    }
+    let _ = hijo.kill();
+    let _ = hijo.wait();
+}
+
 /// El proceso: `sh -c comando`, con cwd en la carpeta de plugins y entorno mínimo.
 fn ejecuta_proceso(dir: &Path, m: &Manifiesto, entrada: &Json) -> Result<Json, String> {
-    let mut hijo = Command::new("sh")
+    let mut orden = Command::new("sh");
+    orden
         .arg("-c")
-        .arg(&m.comando)
+        .arg(comando_con_limites(m))
         .current_dir(dir)
         .env_clear()
         .env("PATH", "/system/bin:/usr/bin:/bin")
@@ -375,9 +395,14 @@ fn ejecuta_proceso(dir: &Path, m: &Manifiesto, entrada: &Json) -> Result<Json, S
         .env("TMPDIR", dir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| format!("no se pudo lanzar: {e}"))?;
+        .stderr(Stdio::piped());
+    // Grupo de procesos propio: al matar, se lleva por delante a los nietos.
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        orden.process_group(0);
+    }
+    let mut hijo = orden.spawn().map_err(|e| format!("no se pudo lanzar: {e}"))?;
 
     if let Some(mut entrada_hijo) = hijo.stdin.take() {
         let datos = entrada.to_pretty();
@@ -403,8 +428,7 @@ fn ejecuta_proceso(dir: &Path, m: &Manifiesto, entrada: &Json) -> Result<Json, S
         match hijo.try_wait() {
             Ok(Some(e)) => break e,
             Ok(None) if inicio.elapsed() > limite => {
-                let _ = hijo.kill();
-                let _ = hijo.wait();
+                matar_grupo(&mut hijo);
                 let _ = h_salida.join();
                 let _ = h_errores.join();
                 return Err(format!("tiempo máximo superado ({} ms)", m.timeout_ms));
@@ -444,7 +468,7 @@ fn main() -> std::process::ExitCode {
         i += 1;
     }
     let resto: Vec<&str> = args[i..].iter().map(String::as_str).collect();
-    let uso = "uso: plugins [--dir CARPETA] list|validar|metricas [--json]|registrar MANIFIESTO.json|quitar NOMBRE|run NOMBRE '{\"json\": 1}'";
+    let uso = "uso: plugins [--dir CARPETA] list|validar|metricas [--json]|salud [--max-media-ms N] [--max-fallos N]|registrar MANIFIESTO.json|quitar NOMBRE|run NOMBRE '{\"json\": 1}'";
     if resto.is_empty() {
         println!("{uso}");
         return std::process::ExitCode::from(2);
@@ -503,6 +527,53 @@ fn main() -> std::process::ExitCode {
                 }
             }
             std::process::ExitCode::from(0)
+        }
+        "salud" => {
+            let mut max_media = 1000.0f64;
+            let mut max_fallos = 0u64;
+            let mut j = 1;
+            while j < resto.len() {
+                match resto[j] {
+                    "--max-media-ms" => {
+                        if let Some(v) = resto.get(j + 1).and_then(|x| x.parse().ok()) {
+                            max_media = v;
+                        }
+                        j += 2;
+                    }
+                    "--max-fallos" => {
+                        if let Some(v) = resto.get(j + 1).and_then(|x| x.parse().ok()) {
+                            max_fallos = v;
+                        }
+                        j += 2;
+                    }
+                    _ => j += 1,
+                }
+            }
+            let mut alertas = 0;
+            for (n, m) in &registro.metricas {
+                let media = m.media_ms();
+                let motivo = if m.fallos > max_fallos {
+                    Some(format!("fallos {} > {}", m.fallos, max_fallos))
+                } else if media > max_media {
+                    Some(format!("media {media:.1} ms > {max_media:.1} ms"))
+                } else {
+                    None
+                };
+                match motivo {
+                    Some(x) => {
+                        alertas += 1;
+                        println!("  ALERTA {n:20} {x}");
+                    }
+                    None => println!("  ok     {n:20} fallos {} · media {media:.1} ms", m.fallos),
+                }
+            }
+            if alertas == 0 {
+                println!("  SALUD: {} plugin(s) dentro de los umbrales", registro.metricas.len());
+                std::process::ExitCode::from(0)
+            } else {
+                println!("  SALUD: {alertas} alerta(s)");
+                std::process::ExitCode::from(1)
+            }
         }
         "registrar" => {
             let Some(ruta) = resto.get(1) else {
@@ -792,6 +863,45 @@ mod tests {
         std::fs::write(base.join("futuro.json"), m.a_json().to_pretty()).unwrap();
         let e = Registro::nuevo(&base).unwrap_err();
         assert!(e.contains("incompatible"), "{e}");
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn el_timeout_mata_tambien_a_los_nietos() {
+        let base = dir("plugins-nietos");
+        // el plugin lanza un nieto duradero, apunta su pid y se queda esperando
+        script(&base, "nieto.sh", "sleep 30 & echo $! > nieto.pid\nsleep 30");
+        manifiesto(&base, "nieto", "sh nieto.sh", &[], 300);
+        let mut r = Registro::nuevo(&base).unwrap();
+        let e = r.ejecutar("nieto", &Json::Null).unwrap_err();
+        assert!(e.contains("tiempo máximo"), "{e}");
+        std::thread::sleep(Duration::from_millis(400));
+        let pid: i32 = std::fs::read_to_string(base.join("nieto.pid"))
+            .expect("el nieto dejó su pid")
+            .trim()
+            .parse()
+            .unwrap();
+        assert!(!Path::new(&format!("/proc/{pid}")).exists(), "el nieto {pid} sigue vivo");
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn la_carga_de_treinta_ejecuciones_se_mide() {
+        let base = dir("plugins-carga");
+        script(&base, "eco.sh", "cat");
+        manifiesto(&base, "eco", "sh eco.sh", &[], 5000);
+        let mut r = Registro::nuevo(&base).unwrap();
+        let entrada = Json::parse("{}").unwrap();
+        let n = 30;
+        let inicio = Instant::now();
+        for _ in 0..n {
+            r.ejecutar("eco", &entrada).unwrap();
+        }
+        let total = inicio.elapsed().as_millis();
+        let media = total as f64 / n as f64;
+        println!("  carga: {n} ejecuciones en {total} ms · media {media:.1} ms");
+        assert!(media < 1000.0, "media {media:.1} ms por ejecución");
+        assert_eq!(r.metricas["eco"].ejecuciones, n as u64);
         let _ = std::fs::remove_dir_all(&base);
     }
 }
