@@ -24,19 +24,17 @@ Dependencias declaradas por `media3-exoplayer`: los seis módulos media3 de arri
 
 **Guava:** ExoPlayer referencia clases de Guava. ShinKu ya declara `kotlinx-coroutines-guava` (`gradle/libs.versions.toml:74`), que depende de Guava: **no sería una dependencia nueva**, aunque su versión resuelta habría que confirmarla con Gradle.
 
-## 2 · Impacto en el ejecutable (medido con d8, sin R8)
+## 2 · Impacto en el ejecutable (medido con d8 y con R8)
 
 Se compiló una clase Java real que usa `ExoPlayer.Builder`, `AudioAttributes`, `CacheDataSource.Factory`, `SimpleCache` y `ProgressiveMediaSource` contra los AAR y `android-36/android.jar`: **javac, 0 errores**.
 
-Después se pasó todo por `d8 --release --min-api 21`:
-
-- **classes.dex: 2.923.860 bytes · 21.251 métodos** (un solo dex).
-- Es el **límite superior**: d8 no elimina código; R8 sí. En este entorno no hay `r8.jar` (solo `d8.jar` en build-tools), así que el tamaño con R8 **no se pudo medir** y no se inventa.
+- **`d8` (sin optimizar), `--release --min-api 21`:** classes.dex de **2.923.860 bytes · 21.251 métodos** (límite superior: d8 no elimina código).
+- **`R8` 9.6.3** (descargado de Google Maven), con Guava 33.8.0-jre y conservando solo la clase de prueba: **228.868 bytes · 1.792 métodos** (límite inferior para esta superficie mínima; una app que use más APIs conservará más).
+- El tamaño real del APK de ShinKu queda **entre esos dos extremos** y solo se sabrá con un build de la app con R8. Lo que sí queda demostrado: la API compila y el orden de magnitud no es despreciable.
 
 ## 3 · Lo que no se midió
 
 - **Reproducción real de MP3 y OGG**: exige compilar la app y ejecutarla en el dispositivo. No se hizo.
-- **Tamaño final del APK con R8**: falta `r8.jar`.
 - **Consumo de batería y memoria**: exige ejecución.
 
 ## 4 · Decisión propuesta

@@ -209,7 +209,7 @@ Consecuencias: más consumo (se mide, NFR-2); a cambio, se puede silenciar uno s
 **ADR-A4 · `MediaPlayer` primero; Media3 solo si se mide que hace falta.**
 Contexto: ShinKu no tiene Media3 (A3); `MediaPlayer` basta para ficheros locales y bucles.
 Decisión (medida el 21-dic, `docs/SPIKE-MEDIA3-2026-12-21.md`): fase 1 con `MediaPlayer` (música local y ambiente), **sin añadir Media3**. Spike hecho con Media3 1.11.2: 8 módulos, **3.444.874 bytes de AAR**, **3.621.621 bytes de classes.jar** y, con `d8` sin R8, **2.923.860 bytes de dex y 21.251 métodos** (límite superior). La clase de prueba usando `ExoPlayer.Builder`, `CacheDataSource.Factory` y `ProgressiveMediaSource` **compila con javac, 0 errores** contra los AAR y `android-36/android.jar`. Guava ya entra por `kotlinx-coroutines-guava` (`libs.versions.toml:74`).
-Lo que no se pudo medir: el tamaño final con R8 (no hay `r8.jar` aquí) y la reproducción real de MP3/OGG (exige ejecutar la app). Sin esos dos datos, adoptar Media3 sería una hipótesis.
+Lo que no se pudo medir: el tamaño real en el APK de la app (R8 da entre 228.868 y 2.923.860 bytes de dex según la superficie usada) ni la reproducción real de MP3/OGG (exige ejecutar la app). Sin esos dos datos, adoptar Media3 sería una hipótesis.
 Consecuencias: la fase 3 (cues de capítulo, archivo comprimido, caché) es la que justificaría Media3 por su `Cache`/`DataSource`/`ProgressiveMediaSource`; la máquina de cues no depende del reproductor, así que la decisión puede esperar a un build medido.
 
 **ADR-A5: pistas del usuario por SAF, sin copiar.**
