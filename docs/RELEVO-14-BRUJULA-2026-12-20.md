@@ -1,6 +1,6 @@
 # Relevo · pieza 14 `14-la-brujula-tranquila` (2026-12-20)
 
-**Estado:** 30.174 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000; faltan 19.826). El molde no tiene otros errores.
+**Estado:** 32.867 caracteres · **ROJO solo por longitud** (C14: mínimo 50.000; faltan 17.133). El molde no tiene otros errores.
 **Ubicación:** rama `fork/14-brujula` del clon `~/projects/guia-bandita`, subida a `origin`. `main` no se toca; la 06 sigue con cambios del original sin commitear en el mismo clon.
 
 ## Lo añadido hoy (todo con fuente)
@@ -10,7 +10,8 @@
   - **San Agustín**, *Confesiones* I,1: «fecisti nos ad te et inquietum est cor nostrum donec requiescat in te» (cierra el hueco que la 242 declaraba).
   - **Eisenhower**: la frase la citó él en 1954 atribuyéndola a un «expresidente de universidad» sin nombre; el método se llama así por la cita, no porque lo inventara.
   - **Pomodoro** (Cirillo, finales de los 80: 25 + 5, pausa larga cada cuatro) y **efecto Zeigarnik** (lo interrumpido se recuerda mejor), como fuentes secundarias declaradas.
-- Mapa de la guía ampliado (12 secciones), «Lo que se probó», «Huecos declarados» (retirado San Agustín), «Actualización» y «Enlaces» sincronizados. Tiempo de lectura recalculado (25–28 min).
+- Mapa de la guía ampliado (12 secciones), «Lo que se probó», «Huecos declarados» (retirado San Agustín), «Actualización» y «Enlaces» sincronizados. Tiempo de lectura recalculado (27–30 min).
+- Cuarta ronda del 21-dic: «245 · Un día con la brújula», propuesta de uso de las piezas 235–244 con la advertencia de cada una (no es una medición).
 - Tercera ronda del 20-dic: «240 · Lo que la investigación mide» (regla de los 2 minutos de GTD, 66 días de media para un hábito con rango 18–254, e intenciones de implementación con su límite).
 - Segunda ronda del 20-dic: nueva pieza «244 · Atribuciones, re-medidas» (el «rico» es refrán documentado; la de Napoleón no tiene fuente independiente; «Askela» sigue sin identificar).
 
@@ -22,7 +23,7 @@
 
 ## Qué falta
 
-19.826 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
+17.133 caracteres verificados para el mínimo. Ideas aún no cubiertas (comprobar antes de escribir para no repetir):
 - Cada una de las piezas 235–242 puede ganar su «detalle medido»: por ejemplo, la 237 (Napoleón) con una búsqueda de atribución en fuentes de citas, o la 241 con la distinción entre el efecto Zeigarnik y su uso práctico.
 - Ampliar la 239 con el origen documentado de la matriz y no repetir lo ya dicho.
 - La regla del taller: una sección nueva por ronda, validada antes de seguir.
