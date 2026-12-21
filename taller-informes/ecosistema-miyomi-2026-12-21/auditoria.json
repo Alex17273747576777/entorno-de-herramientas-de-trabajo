@@ -1,0 +1,280 @@
+{
+ "fecha": "2026-12-21",
+ "hora_utc": "2026-12-21T19:09:52Z",
+ "alcance": "Catálogo público de Miyomi (metadatos de las 185 apps) y auditoría estática profunda de los 5 árboles de código disponibles en este entorno (ShinKu, Kototoro, AniZen, neiro y el propio sitio Miyomi).",
+ "metodos": {
+  "estatico": "lectura del árbol de código, grep por término y extensión, sin ejecutar las apps",
+  "dependencias": "Cargo/Gradle/npm: ficheros de versiones y POM/AAR de Media3",
+  "seguridad": "escáner propio de patrones inseguros (15 reglas) y detector de credenciales con máscara (nunca imprime el valor)",
+  "pruebas": "conteo de ficheros de test y de declaraciones @Test (no es cobertura)",
+  "no_disponible": [
+   "ejecución de las apps",
+   "pruebas de carga",
+   "estrés",
+   "latencia real",
+   "CPU",
+   "memoria en ejecución",
+   "cobertura instrumentada",
+   "revisión por pares"
+  ]
+ },
+ "catalogo": {
+  "fecha": "2026-12-21",
+  "apps": 185,
+  "extensions": 67,
+  "guides": 38,
+  "faqs": 15,
+  "themes": 1,
+  "notices": 0,
+  "contributors": 10,
+  "groups": 6,
+  "blog": 21,
+  "fuente": "https://miyomi.app/api/...",
+  "accesible": [
+   "sitio",
+   "blog",
+   "Telegram público",
+   "YouTube RSS",
+   "GitHub"
+  ],
+  "no_accesible": [
+   "X",
+   "Facebook",
+   "Discord"
+  ],
+  "apps_csv": "apps.csv",
+  "plataformas_declaradas": {
+   "Android": 134,
+   "Windows": 70,
+   "Linux": 56,
+   "iOS": 40,
+   "macOS": 40,
+   "Mac": 21,
+   "Web": 14,
+   "sin declarar": 12,
+   "iPadOS": 1,
+   "android tv": 1,
+   "Android TV": 1,
+   "Android Tv": 1,
+   "HarmonyOS": 1
+  }
+ },
+ "auditoria_individual": {
+  "ShinKu": {
+   "commit": "5f13e55",
+   "version": "2.8.12",
+   "lenguaje_principal": "Kotlin",
+   "modulos_gradle": 12,
+   "ficheros_kt": 1562,
+   "lineas_kt": 213115,
+   "ficheros_test": 80,
+   "test_declarados": 407,
+   "min_sdk": 26,
+   "dependencias_declaradas": 76,
+   "vulnerabilidades": {
+    "total": 56,
+    "por_severidad": {
+     "medio": 56
+    },
+    "por_regla": {
+     "V5": 56
+    },
+    "nota": "V5 = http:// sin cifrar; incluye textos, pruebas y comentarios"
+   },
+   "secretos": {
+    "total": 35,
+    "por_tipo": {
+     "posible secreto": 33,
+     "token de GitHub": 2
+    },
+    "nota": "máscara; requiere triaje privado, no se imprime ningún valor"
+   },
+   "rendimiento": "no medido",
+   "carga": "no medido",
+   "cobertura": "no medida"
+  },
+  "Kototoro": {
+   "commit": "1e6857c",
+   "lenguaje_principal": "Kotlin",
+   "modulos_gradle": 16,
+   "ficheros_kt": 5139,
+   "lineas_kt": 826973,
+   "ficheros_test": 1524,
+   "test_declarados": 7340,
+   "min_sdk": "declarado en varios módulos: 26, 28, 31 y 33",
+   "target_sdk": 37,
+   "compile_sdk": 37,
+   "dependencias_declaradas": 153,
+   "kotlin": "2.4.0",
+   "vulnerabilidades": {
+    "total": 315,
+    "por_severidad": {
+     "medio": 315
+    },
+    "por_regla": {
+     "V5": 297,
+     "V7": 17,
+     "V6": 1
+    },
+    "nota": "V7 = /tmp fijo; V6 = permisos 777"
+   },
+   "secretos": {
+    "total": 108,
+    "por_tipo": {
+     "posible secreto": 108
+    },
+    "nota": "máscara; triaje privado"
+   },
+   "rendimiento": "no medido",
+   "carga": "no medido",
+   "cobertura": "no medida"
+  },
+  "AniZen": {
+   "commit": "1fccdc5",
+   "version": "1.1.7",
+   "lenguaje_principal": "Kotlin",
+   "modulos_gradle": 21,
+   "ficheros_kt": 1601,
+   "lineas_kt": 203629,
+   "ficheros_test": 23,
+   "test_declarados": 154,
+   "min_sdk": 26,
+   "target_sdk": 36,
+   "dependencias_declaradas": 35,
+   "vulnerabilidades": {
+    "total": 130,
+    "por_severidad": {
+     "medio": 130
+    },
+    "por_regla": {
+     "V5": 130
+    }
+   },
+   "secretos": {
+    "total": 29,
+    "por_tipo": {
+     "posible secreto": 29
+    },
+    "nota": "máscara; triaje privado"
+   },
+   "rendimiento": "no medido",
+   "carga": "no medido",
+   "cobertura": "no medida"
+  },
+  "neiro": {
+   "commit": "dfd777f",
+   "lenguaje_principal": "Kotlin",
+   "ficheros_kt": 1210,
+   "lineas_kt": 154643,
+   "dependencias_declaradas": 120,
+   "agp": "9.5.3",
+   "vulnerabilidades": {
+    "total": 17,
+    "por_severidad": {
+     "medio": 17
+    },
+    "por_regla": {
+     "V5": 17
+    }
+   },
+   "secretos": {
+    "total": 5,
+    "por_tipo": {
+     "posible secreto": 5
+    },
+    "nota": "máscara; triaje privado"
+   },
+   "rendimiento": "no medido",
+   "carga": "no medido",
+   "cobertura": "no medida"
+  },
+  "Miyomi (sitio)": {
+   "commit": "0c55508 2026-12-21",
+   "lenguaje_principal": "TypeScript/React",
+   "ficheros_ts_tsx": 370,
+   "lineas_ts_tsx": 51779,
+   "dependencias_npm": 92,
+   "vulnerabilidades": {
+    "total": 3,
+    "por_severidad": {
+     "medio": 3
+    },
+    "por_regla": {
+     "V5": 3
+    }
+   },
+   "secretos": {
+    "total": 26,
+    "por_tipo": {
+     "posible secreto": 26
+    },
+    "nota": "máscara; triaje privado"
+   },
+   "rendimiento": "no medido",
+   "carga": "no medido",
+   "cobertura": "no medida"
+  }
+ },
+ "interaccion_conjunta": {
+  "compatibilidad_de_extensiones": {
+   "ShinKu": [
+    "Project Nox",
+    "Yuzono Cursed",
+    "MHRepo",
+    "Keiyoushi",
+    "Suwayomi Extension",
+    "Nyora Mihon Extension Store",
+    "Kavita",
+    "TheNano"
+   ],
+   "AniZen": [
+    "SalmanBappi's Aniyomi Repo",
+    "Hollow",
+    "Secozzi",
+    "Yuzono Anime",
+    "MHRepo",
+    "Project Nox (Anime)"
+   ],
+   "Kototoro": [
+    "Nyora Mihon Extension Store",
+    "Hollow",
+    "SalmanBappi's Aniyomi Repo",
+    "Yuzono Cursed",
+    "Secozzi",
+    "CakesTwix",
+    "Aniyomi Compat",
+    "Yuzono Anime",
+    "Cloudstream MegaRepo",
+    "Kohi-den",
+    "Kavita",
+    "TheNano",
+    "Suwayomi Extension",
+    "Keiyoushi",
+    "Project Nox",
+    "Novel Sourcery",
+    "MHRepo",
+    "Secozzi's Aniyomi Extension Repo",
+    "Project Nox (Anime)",
+    "CloudStream Repo Directory",
+    "CloudX-V2"
+   ],
+   "compartidos_por_los_tres": [
+    "MHRepo",
+    "Project Nox"
+   ],
+   "nota": "compartir repositorio no garantiza que una extensión funcione en otra app: la ABI es de cada familia (Mihon, Aniyomi, plugins de Kotatsu)"
+  },
+  "linaje": "ShinKu desciende de TachiyomiSY/Mihon; AniZen de Anikku; Kototoro de Kotatsu; neiro de Mihon; el catálogo Miyomi los enlaza a todos",
+  "minimo_android_comun": "26 (ShinKu y AniZen); Kototoro declara varios mínimos por módulo"
+ },
+ "no_medido_y_por_que": {
+  "carga_progresiva": "requiere ejecutar las apps",
+  "escenarios_de_uso_reales": "requiere dispositivo y datos de uso",
+  "pico_de_rendimiento": "requiere ejecución",
+  "base_de_datos_en_tiempo_real": "no hay servicio ni reloj que recoja métricas en vivo; este JSON es una foto fechada y regenerable",
+  "pruebas_unitarias_integradas_regresion_estres": "las suites existen en los repos, pero no se ejecutaron aquí",
+  "cobertura": "requiere build instrumentado",
+  "auditorias_de_codigo_por_pares": "no hay equipo humano de revisión en este entorno",
+  "aprobacion_formal": "corresponde a los responsables técnicos (el dueño y Harrys)"
+ }
+}
