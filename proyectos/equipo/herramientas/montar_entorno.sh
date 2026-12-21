@@ -7,7 +7,7 @@ LOG=/home/user/entorno-setup.log
 paso() { echo "=== [$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
 
 paso "swap de 8 GB"
-if ! swapon --show | grep -q /swapfile; then
+if ! swapon --show | grep /swapfile >/dev/null; then
   sudo fallocate -l 8G /swapfile 2>/dev/null || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=none
   sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null && sudo swapon /swapfile
 fi
@@ -15,8 +15,8 @@ free -g | tee -a "$LOG"
 
 paso "JDK 21"
 if [ ! -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then
-  sudo apt-get update -qq >>"$LOG" 2>&1
-  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq openjdk-21-jdk-headless unzip curl git >>"$LOG" 2>&1
+  sudo apt-get update -qq 2>&1 | tee -a "$LOG" >/dev/null
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq openjdk-21-jdk-headless unzip curl git 2>&1 | tee -a "$LOG" >/dev/null
 fi
 java -version 2>&1 | head -1 | tee -a "$LOG"
 

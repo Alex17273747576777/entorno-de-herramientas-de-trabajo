@@ -47,7 +47,7 @@ for argumento in "$@"; do
     if [ "$argumento" = "--estricto-origen" ]; then ESTRICTO=1; fi
 done
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 CRUDO="https://raw.githubusercontent.com"
 TMP="${TMPDIR:-/tmp}/copias.$$"
 mkdir -p "$TMP"

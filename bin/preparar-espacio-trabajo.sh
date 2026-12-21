@@ -35,9 +35,8 @@ if [[ "$CONFIGURAR_GIT" -eq 1 ]]; then
   echo "  ok  identidad Git global configurada"
 fi
 if [[ "$SOLO_VERIFICAR" -eq 0 ]]; then
-  for sec_dir in "$HOME/.cerox-keys"; do
-    if [[ -d "$sec_dir" ]]; then chmod 700 "$sec_dir" || true; find "$sec_dir" -type f -exec chmod 600 {} + || true; echo "  ok  permisos 700/600 asegurados en $sec_dir"; fi
-  done
+  sec_dir="$HOME/.cerox-keys"
+  if [[ -d "$sec_dir" ]]; then chmod 700 "$sec_dir" || true; find "$sec_dir" -type f -exec chmod 600 {} + || true; echo "  ok  permisos 700/600 asegurados en $sec_dir"; fi
   if [[ -f "$HOME/.gh-credential" ]]; then chmod 600 "$HOME/.gh-credential" || true; echo "  ok  permisos 600 asegurados en ~/.gh-credential"; fi
 fi
 if [[ ${#FALTANTES[@]} -gt 0 ]]; then printf 'Faltan herramientas requeridas: %s\n' "${FALTANTES[*]}" >&2; exit 1; fi
