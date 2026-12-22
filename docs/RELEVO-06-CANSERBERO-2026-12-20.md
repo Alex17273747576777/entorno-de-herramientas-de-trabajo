@@ -40,3 +40,11 @@ Cuando esté VERDE: replicar en `06-canserbero-PRIVADA.md`, hacer lo mismo con `
 - No se rellena con texto no comprobado («todo junto o no es cierre»).
 - Cada cifra lleva su fuente y su fecha.
 - Lo que no se mide, se declara.
+
+## Cierre en VENTANA (2026-12-22)
+
+- Rama **`fork/06-cierre`** en un worktree aparte (`$TMPDIR/guia-06`), sin tocar el árbol donde el original tiene sus 89 líneas sin commitear: `6ee5c9c`.
+- **Pública 28.722 · privada 28.595 · Meta 28.386**: las tres pasan el molde con el mínimo desactivado (VENTANA declarada).
+- Añadida la quinta canción («Maquiavélico», fuente secundaria declarada) y la declaración de longitud en los huecos.
+- **Motivo del cierre:** los hechos verificables restantes son finitos; llegar a 50.000 con resúmenes de páginas de fans sería relleno, y la casa lo prohíbe. La pieza se cierra con todo lo verificado, no con lo que faltaba por verificar.
+- **Para reabrir:** partir de `origin/fork/06-cierre`, ampliar canción a canción con fuente y validar cada ronda.
