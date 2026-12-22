@@ -48,3 +48,20 @@ Cuando esté VERDE: replicar en `06-canserbero-PRIVADA.md`, hacer lo mismo con `
 - Añadida la quinta canción («Maquiavélico», fuente secundaria declarada) y la declaración de longitud en los huecos.
 - **Motivo del cierre:** los hechos verificables restantes son finitos; llegar a 50.000 con resúmenes de páginas de fans sería relleno, y la casa lo prohíbe. La pieza se cierra con todo lo verificado, no con lo que faltaba por verificar.
 - **Para reabrir:** partir de `origin/fork/06-cierre`, ampliar canción a canción con fuente y validar cada ronda.
+
+## Fuentes de letras comprobadas (2026-12-22)
+
+Medido con `curl` y un UA de navegador:
+
+| Fuente | HTTP | Lectura |
+|---|---:|---|
+| FMHY (`fmhy.net`) | 200 | accesible |
+| Genius (API de búsqueda y páginas) | 200 | **accesible**: 50 canciones por página en el listado del artista |
+| AZLyrics | 000 | bloqueado |
+| Letras.com | 403 | bloqueado |
+| Musixmatch | 403 | bloqueado |
+| Lyrics.com | 202 con 0 bytes | desafío, sin contenido |
+| Shazam | 404 | app JS; la ruta probada no existe |
+| Wikisource (control) | 200 | la red funciona |
+
+**Conclusión:** las letras están disponibles sobre todo por Genius, pero **una letra no es un análisis**. La falta que frenó la pieza era de interpretaciones publicadas, no de letras. Con la letra accesible se puede hacer una lectura propia atribuida (sin reproducir la letra), o seguir buscando análisis de terceros.
