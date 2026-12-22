@@ -65,3 +65,9 @@ Medido con `curl` y un UA de navegador:
 | Wikisource (control) | 200 | la red funciona |
 
 **Conclusión:** las letras están disponibles sobre todo por Genius, pero **una letra no es un análisis**. La falta que frenó la pieza era de interpretaciones publicadas, no de letras. Con la letra accesible se puede hacer una lectura propia atribuida (sin reproducir la letra), o seguir buscando análisis de terceros.
+
+## Cierre definitivo: mínimo de la casa cruzado (2026-12-22)
+
+- **Pública 50.937 · privada 50.810 · Meta 47.060**: las tres **VERDE** con el mínimo real (50.000 / 50.000 / máximo 48.000).
+- Ya no hay VENTANA: la pieza se cierra completa con lecturas propias atribuidas (18 canciones estudiadas entre fuentes externas y lecturas propias), sin relleno.
+- Rama `fork/06-cierre`, último commit con las tres variantes corregidas. El árbol del original sigue sin tocarse.
