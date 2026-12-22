@@ -139,3 +139,12 @@ Datos del 2026-12-22 (API de GitHub, README y código clonado @ `1c3ebcc`):
 - **Web / redes / tutoriales:** no declaradas
 - **Fork de:** `mihonapp/mihon` · **Upstream:** `https://github.com/mihonapp/mihon`
 - **Nota para el administrador:** su licencia no está clara. GitHub declara Apache-2.0 (heredada de Mihon), pero el repositorio incluye `LICENSE-YAKUYOMI.md` con GPL-3.0. Conviene aclararlo con el autor antes de listarlo. Está activo (352 commits en 6 meses, push ayer) y tiene ★45.
+
+---
+
+## 8 · Enviados a miyomiorg/Miyomi (2026-12-22)
+
+- **Yakuyomi:** https://github.com/miyomiorg/Miyomi/issues/99
+- **Nessu:** https://github.com/miyomiorg/Miyomi/issues/100
+
+Ambos por el canal de issue que CONTRIBUTING admite como alternativa a la página Contribute, con la comprobación oficial de duplicados hecha antes (sin coincidencias) y con las notas al administrador (licencia de Yakuyomi a aclarar; Nessu solo publica previews).
