@@ -120,3 +120,22 @@ Datos del 2026-12-22 (API de GitHub y README del repo):
 - **Web / redes / tutoriales:** no declaradas
 - **Fork de:** `komikku-app/komikku` · **Upstream:** `https://github.com/komikku-app/komikku`
 - **Nota para el administrador:** hoy solo publica *previews* (su única release está marcada como prereléase), de ahí que `releases/latest` dé 404. Tiene 349 commits en los últimos seis meses y ★2. El dueño de este taller lo considera un caso ejemplar; la decisión de listarlo es de Miyomi.
+
+---
+
+## 7 · Ficha de Yakuyomi, completa y lista para pegar
+
+Datos del 2026-12-22 (API de GitHub, README y código clonado @ `1c3ebcc`):
+
+- **Nombre:** Yakuyomi
+- **Autor:** joyeli
+- **Descripción corta:** Lector de manga con traducción por IA en el dispositivo: detección de texto, OCR y borrado del texto se ejecutan localmente; la traducción es opcional, con un LLM y la clave del usuario.
+- **Descripción:** Yakuyomi es un fork de Mihon que traduce el manga mientras se descarga o se lee. La detección del texto, el OCR y la reconstrucción de la imagen corren en el dispositivo (modelos NCNN, solo CPU); la traducción, si se activa, llama a un LLM en la nube con la clave que aporte el usuario. Permite elegir el par de idiomas e incluye un modo de lectura nocturna que oscurece las páginas. El motor de aprendizaje automático vive en un repositorio aparte, `joyeli/yakuyomi-engine`, enlazado como submódulo.
+- **Categoría:** App · **Tipos de contenido:** Manga · **Plataformas:** Android
+- **Etiquetas:** manga, traducción, OCR, IA local, NCNN, inpainting, Mihon
+- **Versión de referencia:** `v0.23.0` (2026-10-08); hay commits posteriores sin etiqueta
+- **Repo:** `https://github.com/joyeli/Yakuyomi`
+- **Descarga:** `https://github.com/joyeli/Yakuyomi/releases/latest`
+- **Web / redes / tutoriales:** no declaradas
+- **Fork de:** `mihonapp/mihon` · **Upstream:** `https://github.com/mihonapp/mihon`
+- **Nota para el administrador:** su licencia no está clara. GitHub declara Apache-2.0 (heredada de Mihon), pero el repositorio incluye `LICENSE-YAKUYOMI.md` con GPL-3.0. Conviene aclararlo con el autor antes de listarlo. Está activo (352 commits en 6 meses, push ayer) y tiene ★45.
