@@ -101,3 +101,22 @@ Las demás reglas (privacidad, NSFW, spam, moderación) rigen la conducta en Dis
 | churchesyt/Nessu | **1** | **349** | Fork de Komikku con un rastreador para títulos manuales | **Corrijo mi veredicto anterior**: sí tiene release (mi «sin release» venía de que `releases/latest` da 404) y está muy activo |
 
 **Conclusión honesta:** las medidas respaldan la inclusión de Nessu, y no respaldan por sí solas la exclusión de `mihon_img_upscale` ni de `mihon-eink`. Se aplican como decisión del dueño y así quedan anotadas; si en el futuro se pregunta por qué se excluyeron, la respuesta debe ser «decisión» y no «no cumplían».
+
+---
+
+## 6 · Ficha de Nessu, completa y lista para pegar
+
+Datos del 2026-12-22 (API de GitHub y README del repo):
+
+- **Nombre:** Nessu
+- **Autor:** churchesyt
+- **Descripción corta:** Lector de manga de código abierto basado en Komikku (linaje TachiyomiSY/Mihon) con un rastreador nuevo para títulos manuales.
+- **Descripción:** Nessu es un lector de manga para Android que parte de Komikku y su linaje (TachiyomiSY, Mihon). Conserva las funciones de Komikku (entre ellas la sincronización bidireccional de progreso con rastreadores) y añade mejoras propias, como un rastreador para títulos que no están en ninguna base externa. Sus compilaciones de vista previa se firman en su propio flujo de trabajo.
+- **Categoría:** App · **Tipos de contenido:** Manga · **Plataformas:** Android
+- **Etiquetas:** manga, Komikku, Mihon, TachiyomiSY, rastreador
+- **Versión de referencia:** `r10875` (preview, 2026-12-16)
+- **Repo:** `https://github.com/churchesyt/Nessu`
+- **Descarga:** `https://github.com/churchesyt/Nessu/releases`
+- **Web / redes / tutoriales:** no declaradas
+- **Fork de:** `komikku-app/komikku` · **Upstream:** `https://github.com/komikku-app/komikku`
+- **Nota para el administrador:** hoy solo publica *previews* (su única release está marcada como prereléase), de ahí que `releases/latest` dé 404. Tiene 349 commits en los últimos seis meses y ★2. El dueño de este taller lo considera un caso ejemplar; la decisión de listarlo es de Miyomi.
