@@ -124,3 +124,13 @@
 - El campo de documentación mide el README por la API, no su calidad.
 - Los forks se topan a 50; los datos completos de cada página quedan en GitHub.
 - No se han abierto issues en Miyomi: eso va después de acordar el mega-censo con Mikio.
+
+---
+
+## 7 · Censo del catálogo completo (2026-12-22, terminado)
+
+- **228 recursos** de GitHub (las 186 apps + 67 extensiones del catálogo, deduplicadas por repositorio).
+- **5.327 forks** listados en total (tope de 50 por recurso), **8 repositorios archivados** y **2 sin acceso (404)**.
+- Top por estrellas: koreader (★31.972) · koodo-reader (★29.257) · readest (★27.627) · mihon (★26.447) · komi-store (★26.267).
+- **Anomalías a revisar:** `cranci1/Sora` y `kodjodevf/mangayomi` devuelven 404 (el segundo ya se había verificado en el caso Mangayomi). Los 8 archivados deben revisarse para no proponer recursos muertos.
+- Datos: `censo-completo.json` (1.502.126 bytes, `sha256 c1755128fddf2946…`, en `.json.sha256`) y `censo-completo.csv`.
