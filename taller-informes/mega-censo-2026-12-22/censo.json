@@ -1,0 +1,4417 @@
+{
+ "fecha": "2026-12-22",
+ "fuente": "API de GitHub",
+ "repositorios": [
+  {
+   "recurso": "Harrys-HQ/ShinKu",
+   "url": "https://github.com/Harrys-HQ/ShinKu",
+   "plataforma": "GitHub",
+   "rama_principal": "main",
+   "estrellas": 62,
+   "forks_declarados": 6,
+   "issues_abiertos": 15,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2026-02-19",
+   "descripcion": "a modern, rebranded, and enhanced fork of TachiyomiSY/Mihon, designed for a immersive and intelligent manga-reading experience.",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (7,829 bytes)",
+   "calidad_codigo": "12 módulos · 1.562 .kt · 213.115 líneas · 407 @Test · 56 vuln. medias · 35 posibles secretos",
+   "dependencias_externas": "76 declaradas (Gradle)",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "Alex17273747576777/ShinKu",
+     "url": "https://github.com/Alex17273747576777/ShinKu",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "contapvoleii-design/ShinKu",
+     "url": "https://github.com/contapvoleii-design/ShinKu",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-15"
+    },
+    {
+     "recurso": "maplegomes206-art/ShinKu",
+     "url": "https://github.com/maplegomes206-art/ShinKu",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-21"
+    },
+    {
+     "recurso": "BigGon2/Shinkuyomi",
+     "url": "https://github.com/BigGon2/Shinkuyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-23"
+    },
+    {
+     "recurso": "starwolf0007/ShinKu",
+     "url": "https://github.com/starwolf0007/ShinKu",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-28"
+    },
+    {
+     "recurso": "wyyqdg/ShinKu",
+     "url": "https://github.com/wyyqdg/ShinKu",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "salmanbappi/AniZen",
+   "url": "https://github.com/salmanbappi/AniZen",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 212,
+   "forks_declarados": 20,
+   "issues_abiertos": 48,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-20",
+   "creado": "2026-01-23",
+   "descripcion": "",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (10,609 bytes)",
+   "calidad_codigo": "21 módulos · 1.601 .kt · 203.629 líneas · 154 @Test · 130 vuln. medias · 29 posibles secretos",
+   "dependencias_externas": "35 declaradas (Gradle)",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "feli19honk-pixel/AniZen",
+     "url": "https://github.com/feli19honk-pixel/AniZen",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-18"
+    },
+    {
+     "recurso": "Alex17273747576777/AniZen",
+     "url": "https://github.com/Alex17273747576777/AniZen",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-03"
+    },
+    {
+     "recurso": "nexority-dev/AniZen",
+     "url": "https://github.com/nexority-dev/AniZen",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-19"
+    },
+    {
+     "recurso": "SunnyVishnu3/AniZen",
+     "url": "https://github.com/SunnyVishnu3/AniZen",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-18"
+    },
+    {
+     "recurso": "bluecxt/AniZen-fork",
+     "url": "https://github.com/bluecxt/AniZen-fork",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-25"
+    },
+    {
+     "recurso": "SA-San49/AniZen",
+     "url": "https://github.com/SA-San49/AniZen",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-28"
+    },
+    {
+     "recurso": "sanjay-kr-commit/AniZen",
+     "url": "https://github.com/sanjay-kr-commit/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-23"
+    },
+    {
+     "recurso": "aimlapi/AniZen-aimlapi",
+     "url": "https://github.com/aimlapi/AniZen-aimlapi",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-18"
+    },
+    {
+     "recurso": "haeran22/AniZen",
+     "url": "https://github.com/haeran22/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "Nova-ex/AniZen",
+     "url": "https://github.com/Nova-ex/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-29"
+    },
+    {
+     "recurso": "AKIRA14-sys/AniZen-2",
+     "url": "https://github.com/AKIRA14-sys/AniZen-2",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-31"
+    },
+    {
+     "recurso": "meika99/AniZen",
+     "url": "https://github.com/meika99/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "OmfgItsJesus/AniZen",
+     "url": "https://github.com/OmfgItsJesus/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-06"
+    },
+    {
+     "recurso": "dibradouane/AniZen",
+     "url": "https://github.com/dibradouane/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-12"
+    },
+    {
+     "recurso": "Iresh007/AniZen",
+     "url": "https://github.com/Iresh007/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-25"
+    },
+    {
+     "recurso": "SkyShores/AniZen",
+     "url": "https://github.com/SkyShores/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-16"
+    },
+    {
+     "recurso": "glpc-blaze/AniZen",
+     "url": "https://github.com/glpc-blaze/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-26"
+    },
+    {
+     "recurso": "akibkawshara7/AniZen",
+     "url": "https://github.com/akibkawshara7/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-08"
+    },
+    {
+     "recurso": "AdityaKr2002/AniZen",
+     "url": "https://github.com/AdityaKr2002/AniZen",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-11"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "Kototoro-app/Kototoro",
+   "url": "https://github.com/Kototoro-app/Kototoro",
+   "plataforma": "GitHub",
+   "rama_principal": "devel",
+   "estrellas": 780,
+   "forks_declarados": 76,
+   "issues_abiertos": 23,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2025-10-28",
+   "descripcion": "Manga, Novel, and Video reader for Android",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (11,621 bytes)",
+   "calidad_codigo": "16 módulos · 5.139 .kt · 826.973 líneas · 7.340 @Test · 315 vuln. medias · 108 posibles secretos",
+   "dependencias_externas": "153 declaradas (Gradle)",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "999793180dvsj-cell/Kototoro",
+     "url": "https://github.com/999793180dvsj-cell/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "legado-backup/legado-kototoro",
+     "url": "https://github.com/legado-backup/legado-kototoro",
+     "rama_principal": "backup/v2-0244b0ef979168b0d1eaf2958f840b442915d517",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "Pulsariums/Kototoro",
+     "url": "https://github.com/Pulsariums/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-09"
+    },
+    {
+     "recurso": "Atasshe/Kototoro",
+     "url": "https://github.com/Atasshe/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-02"
+    },
+    {
+     "recurso": "JINGOROANDPUNCHI/Kototoro",
+     "url": "https://github.com/JINGOROANDPUNCHI/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-20"
+    },
+    {
+     "recurso": "IrwinBeyond/Kototoro",
+     "url": "https://github.com/IrwinBeyond/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-07"
+    },
+    {
+     "recurso": "Asd12-h/Kotoro-manga-only",
+     "url": "https://github.com/Asd12-h/Kotoro-manga-only",
+     "rama_principal": "manga-only",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-28"
+    },
+    {
+     "recurso": "Alex17273747576777/Kototoro",
+     "url": "https://github.com/Alex17273747576777/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-06"
+    },
+    {
+     "recurso": "seeker7jp-kototoro/KoTo-Lite",
+     "url": "https://github.com/seeker7jp-kototoro/KoTo-Lite",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "mvanhorn/Kototoro",
+     "url": "https://github.com/mvanhorn/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    },
+    {
+     "recurso": "Qtrn1412/Kototoro",
+     "url": "https://github.com/Qtrn1412/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "miscdec/Kototoro",
+     "url": "https://github.com/miscdec/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-20"
+    },
+    {
+     "recurso": "MrDfour/Kototoro",
+     "url": "https://github.com/MrDfour/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-25"
+    },
+    {
+     "recurso": "ja3kies/Kototoro",
+     "url": "https://github.com/ja3kies/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-12"
+    },
+    {
+     "recurso": "augustanational/Kototoro",
+     "url": "https://github.com/augustanational/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-03"
+    },
+    {
+     "recurso": "ashrafali-dev/Kototoro",
+     "url": "https://github.com/ashrafali-dev/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-31"
+    },
+    {
+     "recurso": "ccp1997127/Kototoro",
+     "url": "https://github.com/ccp1997127/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "Zeus8314B/Kototoro",
+     "url": "https://github.com/Zeus8314B/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "shinrarulez45/Kototoro",
+     "url": "https://github.com/shinrarulez45/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-27"
+    },
+    {
+     "recurso": "aSimpleGuy/Kototoro",
+     "url": "https://github.com/aSimpleGuy/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-29"
+    },
+    {
+     "recurso": "drspring05/Kototoro",
+     "url": "https://github.com/drspring05/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-16"
+    },
+    {
+     "recurso": "ddwwbb/Kototoro",
+     "url": "https://github.com/ddwwbb/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-09"
+    },
+    {
+     "recurso": "Noah50cc/Kototoro",
+     "url": "https://github.com/Noah50cc/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-09"
+    },
+    {
+     "recurso": "OmfgItsJesus/Kototoro",
+     "url": "https://github.com/OmfgItsJesus/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-07"
+    },
+    {
+     "recurso": "DrShahzad784/Kototoro",
+     "url": "https://github.com/DrShahzad784/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-09"
+    },
+    {
+     "recurso": "saber1008611/Kototoro",
+     "url": "https://github.com/saber1008611/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-29"
+    },
+    {
+     "recurso": "haithem1996/Kototoro",
+     "url": "https://github.com/haithem1996/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-13"
+    },
+    {
+     "recurso": "MuBssssss/Kototoro",
+     "url": "https://github.com/MuBssssss/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-06"
+    },
+    {
+     "recurso": "sachinvermastsj/Kototo",
+     "url": "https://github.com/sachinvermastsj/Kototo",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "shadowguarda/Kototoro",
+     "url": "https://github.com/shadowguarda/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "lswl265413/Kototoro",
+     "url": "https://github.com/lswl265413/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "aimlapi/Kototoro-aimlapi",
+     "url": "https://github.com/aimlapi/Kototoro-aimlapi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-17"
+    },
+    {
+     "recurso": "nobug-project/Kototoro",
+     "url": "https://github.com/nobug-project/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-17"
+    },
+    {
+     "recurso": "doux-et-estompe/Kototoro",
+     "url": "https://github.com/doux-et-estompe/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-15"
+    },
+    {
+     "recurso": "YorkJulian49/Kototoro",
+     "url": "https://github.com/YorkJulian49/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-12"
+    },
+    {
+     "recurso": "pepe1987/Kototoro",
+     "url": "https://github.com/pepe1987/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    },
+    {
+     "recurso": "madebycli/Kototoro",
+     "url": "https://github.com/madebycli/Kototoro",
+     "rama_principal": "feat/description-markdown-upstream",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-18"
+    },
+    {
+     "recurso": "xiaoyego/Kototoro-GX",
+     "url": "https://github.com/xiaoyego/Kototoro-GX",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-04"
+    },
+    {
+     "recurso": "liu200501/Kototoro",
+     "url": "https://github.com/liu200501/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-30"
+    },
+    {
+     "recurso": "ipenghot-ship-it/Kototoro",
+     "url": "https://github.com/ipenghot-ship-it/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-29"
+    },
+    {
+     "recurso": "fluxxex90etc/Kototoro",
+     "url": "https://github.com/fluxxex90etc/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "victorwon2001/Kototoro",
+     "url": "https://github.com/victorwon2001/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-31"
+    },
+    {
+     "recurso": "vadyxac/Kototoro",
+     "url": "https://github.com/vadyxac/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-24"
+    },
+    {
+     "recurso": "EduardoFProenca/Kototoro",
+     "url": "https://github.com/EduardoFProenca/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-19"
+    },
+    {
+     "recurso": "Aizen026/Kototoro_",
+     "url": "https://github.com/Aizen026/Kototoro_",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-08"
+    },
+    {
+     "recurso": "norlailahsharief21-lgtm/Kototoro",
+     "url": "https://github.com/norlailahsharief21-lgtm/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-11"
+    },
+    {
+     "recurso": "wgbnz/Kototoro",
+     "url": "https://github.com/wgbnz/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-07"
+    },
+    {
+     "recurso": "daBocchi/Kototoro",
+     "url": "https://github.com/daBocchi/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-07"
+    },
+    {
+     "recurso": "h4vok-git/Kototoro-legacy",
+     "url": "https://github.com/h4vok-git/Kototoro-legacy",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-31"
+    },
+    {
+     "recurso": "premierdreams87-bit/Kototoro",
+     "url": "https://github.com/premierdreams87-bit/Kototoro",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-09"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "hazptr/neiro",
+   "url": "https://github.com/hazptr/neiro",
+   "plataforma": "GitHub",
+   "rama_principal": "main",
+   "estrellas": 10,
+   "forks_declarados": 0,
+   "issues_abiertos": 1,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2026-10-20",
+   "descripcion": "Mihon, with music and a few things I wanted",
+   "homepage": "https://hazptr.github.io/neiro/",
+   "es_fork": false,
+   "documentacion": "README presente (2,794 bytes)",
+   "calidad_codigo": "1.210 .kt · 154.643 líneas · 17 vuln. medias · 5 posibles secretos",
+   "dependencias_externas": "120 declaradas (Gradle)",
+   "estado": "activo",
+   "forks_listados": [],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "PineappleTwilight/hyoukan",
+   "url": "https://github.com/PineappleTwilight/hyoukan",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 71,
+   "forks_declarados": 7,
+   "issues_abiertos": 9,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2026-07-26",
+   "descripcion": "Free and open source manga reader for Android. Formerly Houri.",
+   "homepage": "https://pineappletwilight.github.io/hyoukan",
+   "es_fork": true,
+   "documentacion": "README presente (17,109 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "Kirogii/Questium",
+     "url": "https://github.com/Kirogii/Questium",
+     "rama_principal": "master",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-01"
+    },
+    {
+     "recurso": "ObitoAbyss/Inkumi",
+     "url": "https://github.com/ObitoAbyss/Inkumi",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "ZenVinny/hyoukan",
+     "url": "https://github.com/ZenVinny/hyoukan",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-29"
+    },
+    {
+     "recurso": "divinetestbot2006-arch/hyoukan",
+     "url": "https://github.com/divinetestbot2006-arch/hyoukan",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-19"
+    },
+    {
+     "recurso": "NeKoOuO/hyoukan",
+     "url": "https://github.com/NeKoOuO/hyoukan",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-27"
+    },
+    {
+     "recurso": "Amateur-God/Akatsuki-Reader",
+     "url": "https://github.com/Amateur-God/Akatsuki-Reader",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "pepe1987/hyoukan",
+     "url": "https://github.com/pepe1987/hyoukan",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "churchesyt/Nessuki",
+   "url": "https://github.com/churchesyt/Nessuki",
+   "plataforma": "GitHub",
+   "rama_principal": "main",
+   "estrellas": 1,
+   "forks_declarados": 0,
+   "issues_abiertos": 0,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2026-12-12",
+   "descripcion": "Cliente Android para organizar y reproducir anime basado en AniZen.",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (3,125 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "churchesyt/Nessu",
+   "url": "https://github.com/churchesyt/Nessu",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 2,
+   "forks_declarados": 0,
+   "issues_abiertos": 0,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2026-03-19",
+   "descripcion": "Free and open source manga reader for Android, this is a fork where I add a new tracker for manual titles ",
+   "homepage": "",
+   "es_fork": true,
+   "documentacion": "README presente (14,375 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "mihonapp/mihon",
+   "url": "https://github.com/mihonapp/mihon",
+   "plataforma": "GitHub",
+   "rama_principal": "main",
+   "estrellas": 26439,
+   "forks_declarados": 2027,
+   "issues_abiertos": 796,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2024-01-15",
+   "descripcion": "Free and open source manga reader for Android",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (4,306 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "HaoweiLi97/mihon_img_upscale",
+     "url": "https://github.com/HaoweiLi97/mihon_img_upscale",
+     "rama_principal": "master",
+     "estrellas": 281,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-09"
+    },
+    {
+     "recurso": "mannu691/TachiyomiAT",
+     "url": "https://github.com/mannu691/TachiyomiAT",
+     "rama_principal": "main",
+     "estrellas": 196,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-24"
+    },
+    {
+     "recurso": "tsundoku-otaku/tsundoku",
+     "url": "https://github.com/tsundoku-otaku/tsundoku",
+     "rama_principal": "main",
+     "estrellas": 136,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "Gent8/Taison",
+     "url": "https://github.com/Gent8/Taison",
+     "rama_principal": "main",
+     "estrellas": 120,
+     "licencia": "Apache-2.0",
+     "archivado": true,
+     "ultimo_push": "2026-08-02"
+    },
+    {
+     "recurso": "nubesurrealista/Kumo",
+     "url": "https://github.com/nubesurrealista/Kumo",
+     "rama_principal": "main",
+     "estrellas": 60,
+     "licencia": "Apache-2.0",
+     "archivado": true,
+     "ultimo_push": "2026-08-20"
+    },
+    {
+     "recurso": "joyeli/Yakuyomi",
+     "url": "https://github.com/joyeli/Yakuyomi",
+     "rama_principal": "main",
+     "estrellas": 45,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "mis0suppe/mihon-ds",
+     "url": "https://github.com/mis0suppe/mihon-ds",
+     "rama_principal": "main",
+     "estrellas": 24,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-30"
+    },
+    {
+     "recurso": "Saud-97/taihon",
+     "url": "https://github.com/Saud-97/taihon",
+     "rama_principal": "main",
+     "estrellas": 20,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-17"
+    },
+    {
+     "recurso": "farfromrefug/koma",
+     "url": "https://github.com/farfromrefug/koma",
+     "rama_principal": "main",
+     "estrellas": 17,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-09"
+    },
+    {
+     "recurso": "ashishsinghbora/mihon",
+     "url": "https://github.com/ashishsinghbora/mihon",
+     "rama_principal": "main",
+     "estrellas": 16,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-10"
+    },
+    {
+     "recurso": "MajorTanya/mihon",
+     "url": "https://github.com/MajorTanya/mihon",
+     "rama_principal": "main",
+     "estrellas": 13,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "NikhilKain/yomi",
+     "url": "https://github.com/NikhilKain/yomi",
+     "rama_principal": "main",
+     "estrellas": 12,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "AntsyLich/mihon",
+     "url": "https://github.com/AntsyLich/mihon",
+     "rama_principal": "main",
+     "estrellas": 9,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-11"
+    },
+    {
+     "recurso": "zsyou/mihon-harmony",
+     "url": "https://github.com/zsyou/mihon-harmony",
+     "rama_principal": "main",
+     "estrellas": 9,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-26"
+    },
+    {
+     "recurso": "AnGabSS/Kybio",
+     "url": "https://github.com/AnGabSS/Kybio",
+     "rama_principal": "main",
+     "estrellas": 8,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "haiderCho/comix",
+     "url": "https://github.com/haiderCho/comix",
+     "rama_principal": "main",
+     "estrellas": 7,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-12-27"
+    },
+    {
+     "recurso": "paperjin/mihon-eink",
+     "url": "https://github.com/paperjin/mihon-eink",
+     "rama_principal": "main",
+     "estrellas": 7,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-16"
+    },
+    {
+     "recurso": "Ramsesdb/gexu-legacy-fork",
+     "url": "https://github.com/Ramsesdb/gexu-legacy-fork",
+     "rama_principal": "main",
+     "estrellas": 6,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-06"
+    },
+    {
+     "recurso": "mednasserallah/tankobon",
+     "url": "https://github.com/mednasserallah/tankobon",
+     "rama_principal": "master",
+     "estrellas": 6,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-20"
+    },
+    {
+     "recurso": "AwkwardPeak7/mihon",
+     "url": "https://github.com/AwkwardPeak7/mihon",
+     "rama_principal": "main",
+     "estrellas": 6,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-08"
+    },
+    {
+     "recurso": "FooIbar/mihon",
+     "url": "https://github.com/FooIbar/mihon",
+     "rama_principal": "main",
+     "estrellas": 5,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-08-03"
+    },
+    {
+     "recurso": "Kokuuuuuun/Mihon-desktop",
+     "url": "https://github.com/Kokuuuuuun/Mihon-desktop",
+     "rama_principal": "main",
+     "estrellas": 5,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-07"
+    },
+    {
+     "recurso": "akshar2324/mihon",
+     "url": "https://github.com/akshar2324/mihon",
+     "rama_principal": "main",
+     "estrellas": 4,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-08-07"
+    },
+    {
+     "recurso": "jobobby04/mihon",
+     "url": "https://github.com/jobobby04/mihon",
+     "rama_principal": "main",
+     "estrellas": 4,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-06-13"
+    },
+    {
+     "recurso": "joemar25/mihon",
+     "url": "https://github.com/joemar25/mihon",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-08-22"
+    },
+    {
+     "recurso": "Grillza/docho",
+     "url": "https://github.com/Grillza/docho",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-30"
+    },
+    {
+     "recurso": "salmanbappi/mihon",
+     "url": "https://github.com/salmanbappi/mihon",
+     "rama_principal": "master",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-25"
+    },
+    {
+     "recurso": "Afraz-Dev-Pro/Afraga",
+     "url": "https://github.com/Afraz-Dev-Pro/Afraga",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-21"
+    },
+    {
+     "recurso": "kenje24/OracleRead",
+     "url": "https://github.com/kenje24/OracleRead",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-29"
+    },
+    {
+     "recurso": "Kom1ch1/mihon-author-recommendation-ver",
+     "url": "https://github.com/Kom1ch1/mihon-author-recommendation-ver",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-09"
+    },
+    {
+     "recurso": "Dreamucxe/mihon-gray",
+     "url": "https://github.com/Dreamucxe/mihon-gray",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-05"
+    },
+    {
+     "recurso": "LirouVictor/mihonwt",
+     "url": "https://github.com/LirouVictor/mihonwt",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "sosaddegen/mihon",
+     "url": "https://github.com/sosaddegen/mihon",
+     "rama_principal": "main",
+     "estrellas": 3,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-28"
+    },
+    {
+     "recurso": "Lorenzo-Guardabascio/Mihon-AT",
+     "url": "https://github.com/Lorenzo-Guardabascio/Mihon-AT",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-28"
+    },
+    {
+     "recurso": "dragonx943/mihon",
+     "url": "https://github.com/dragonx943/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-28"
+    },
+    {
+     "recurso": "NarwhalHorns/mihon",
+     "url": "https://github.com/NarwhalHorns/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-14"
+    },
+    {
+     "recurso": "nmrajin/mihon",
+     "url": "https://github.com/nmrajin/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-02-27"
+    },
+    {
+     "recurso": "millw14/mihon",
+     "url": "https://github.com/millw14/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-15"
+    },
+    {
+     "recurso": "mjft/mihon",
+     "url": "https://github.com/mjft/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-27"
+    },
+    {
+     "recurso": "okan-sourcerer/mihon_ocr",
+     "url": "https://github.com/okan-sourcerer/mihon_ocr",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "TQ-See/mihon",
+     "url": "https://github.com/TQ-See/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-08"
+    },
+    {
+     "recurso": "Nexizs/Nexizs",
+     "url": "https://github.com/Nexizs/Nexizs",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-22"
+    },
+    {
+     "recurso": "cuong-tran/mihon",
+     "url": "https://github.com/cuong-tran/mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-21"
+    },
+    {
+     "recurso": "Deepanshu-sys/mihon-babel",
+     "url": "https://github.com/Deepanshu-sys/mihon-babel",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-01"
+    },
+    {
+     "recurso": "maolei1024/self-mihon",
+     "url": "https://github.com/maolei1024/self-mihon",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-12"
+    },
+    {
+     "recurso": "ArthurKun21/mihon",
+     "url": "https://github.com/ArthurKun21/mihon",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-28"
+    },
+    {
+     "recurso": "erik-sandoval/komai",
+     "url": "https://github.com/erik-sandoval/komai",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-13"
+    },
+    {
+     "recurso": "adhidcooper/mihon",
+     "url": "https://github.com/adhidcooper/mihon",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-07-25"
+    },
+    {
+     "recurso": "ttheghost/mihon",
+     "url": "https://github.com/ttheghost/mihon",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-07-07"
+    },
+    {
+     "recurso": "CrazyForks/mihon",
+     "url": "https://github.com/CrazyForks/mihon",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-12"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "KotatsuApp/Kotatsu",
+   "url": "https://github.com/KotatsuApp/Kotatsu",
+   "plataforma": "GitHub",
+   "rama_principal": "devel",
+   "estrellas": 9013,
+   "forks_declarados": 1048,
+   "issues_abiertos": 576,
+   "licencia": "GPL-3.0",
+   "archivado": true,
+   "ultimo_push": "2025-11-04",
+   "creado": "2020-01-30",
+   "descripcion": "Manga reader for Android",
+   "homepage": "https://kotatsu.app",
+   "es_fork": false,
+   "documentacion": "README presente (6,086 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "archivado",
+   "forks_listados": [
+    {
+     "recurso": "Kotatsu-Redo/Kotatsu-Redo",
+     "url": "https://github.com/Kotatsu-Redo/Kotatsu-Redo",
+     "rama_principal": "devel",
+     "estrellas": 1171,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "AppFuton/Futon",
+     "url": "https://github.com/AppFuton/Futon",
+     "rama_principal": "devel",
+     "estrellas": 517,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-18"
+    },
+    {
+     "recurso": "glitch-228/Kaisoku",
+     "url": "https://github.com/glitch-228/Kaisoku",
+     "rama_principal": "devel",
+     "estrellas": 66,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "MuhamadSyabitHidayattulloh/Kotatsu",
+     "url": "https://github.com/MuhamadSyabitHidayattulloh/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 11,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-16"
+    },
+    {
+     "recurso": "San4ito/Kotatsu",
+     "url": "https://github.com/San4ito/Kotatsu",
+     "rama_principal": "master",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2020-03-28"
+    },
+    {
+     "recurso": "Hmmcell/kotatsu",
+     "url": "https://github.com/Hmmcell/kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-09-15"
+    },
+    {
+     "recurso": "HotarunIchijou/Kotatsu",
+     "url": "https://github.com/HotarunIchijou/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-04-28"
+    },
+    {
+     "recurso": "Nihon-Collective/Kotatsu-Next",
+     "url": "https://github.com/Nihon-Collective/Kotatsu-Next",
+     "rama_principal": "devel",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "subarusu/App",
+     "url": "https://github.com/subarusu/App",
+     "rama_principal": "devel",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-01-19"
+    },
+    {
+     "recurso": "coolchan03/Monogatari",
+     "url": "https://github.com/coolchan03/Monogatari",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "Ari-03/Kotatsu",
+     "url": "https://github.com/Ari-03/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": true,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "weblate/Kotatsu",
+     "url": "https://github.com/weblate/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-18"
+    },
+    {
+     "recurso": "houssemeddinegherabi/Kotatsu",
+     "url": "https://github.com/houssemeddinegherabi/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2021-09-14"
+    },
+    {
+     "recurso": "wastaken90XD/Primavera",
+     "url": "https://github.com/wastaken90XD/Primavera",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-27"
+    },
+    {
+     "recurso": "unibernovember16-maker/Kotatsu",
+     "url": "https://github.com/unibernovember16-maker/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "paulineheartdelaserna26-design/Kotatsu",
+     "url": "https://github.com/paulineheartdelaserna26-design/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "Asta-2007/Kotatsu",
+     "url": "https://github.com/Asta-2007/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "royt93/3_Kotatsu",
+     "url": "https://github.com/royt93/3_Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": true,
+     "ultimo_push": "2024-10-05"
+    },
+    {
+     "recurso": "TheLisnk/Kotatsu",
+     "url": "https://github.com/TheLisnk/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "Aizen026/Kotatsu-Esrgan",
+     "url": "https://github.com/Aizen026/Kotatsu-Esrgan",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-15"
+    },
+    {
+     "recurso": "oandrz/Kotatsu",
+     "url": "https://github.com/oandrz/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-15"
+    },
+    {
+     "recurso": "ImpenetrableNoble/Kyouko",
+     "url": "https://github.com/ImpenetrableNoble/Kyouko",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-03-11"
+    },
+    {
+     "recurso": "MandalorianY/Kotatsu",
+     "url": "https://github.com/MandalorianY/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-01"
+    },
+    {
+     "recurso": "fatirkardiya9-jpg/Kotatsu",
+     "url": "https://github.com/fatirkardiya9-jpg/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "dragonx943/Kotatsu",
+     "url": "https://github.com/dragonx943/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "RohanisAgarwal/Kotatsu",
+     "url": "https://github.com/RohanisAgarwal/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-10-13"
+    },
+    {
+     "recurso": "DashZero/Kotatsu",
+     "url": "https://github.com/DashZero/Kotatsu",
+     "rama_principal": "main",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-01-07"
+    },
+    {
+     "recurso": "dfibonacii-rgb/Kotatsu",
+     "url": "https://github.com/dfibonacii-rgb/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "logep/Kotatsu",
+     "url": "https://github.com/logep/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-10"
+    },
+    {
+     "recurso": "mn093/Kotatsu",
+     "url": "https://github.com/mn093/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "LanaDelRey07/Kotatsu",
+     "url": "https://github.com/LanaDelRey07/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-14"
+    },
+    {
+     "recurso": "Red007Master/Kotatsu",
+     "url": "https://github.com/Red007Master/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "Bishaldiyal/Kotatsu",
+     "url": "https://github.com/Bishaldiyal/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "adeahsan/Kotatsu",
+     "url": "https://github.com/adeahsan/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-21"
+    },
+    {
+     "recurso": "Hancony/Kotatsu",
+     "url": "https://github.com/Hancony/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-13"
+    },
+    {
+     "recurso": "wrc-123/Kotatsu",
+     "url": "https://github.com/wrc-123/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-02-04"
+    },
+    {
+     "recurso": "VampHo/Shiori",
+     "url": "https://github.com/VampHo/Shiori",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-13"
+    },
+    {
+     "recurso": "Appidsale/Kotatsu",
+     "url": "https://github.com/Appidsale/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-12-16"
+    },
+    {
+     "recurso": "Koykoy200078/Kotatsu",
+     "url": "https://github.com/Koykoy200078/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2020-06-03"
+    },
+    {
+     "recurso": "sanketdebnath/engawa",
+     "url": "https://github.com/sanketdebnath/engawa",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "ParagiMaca/Kotatsu",
+     "url": "https://github.com/ParagiMaca/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "SOUMYAR10/Kotatsu",
+     "url": "https://github.com/SOUMYAR10/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "Dapengbox/Kotatsu",
+     "url": "https://github.com/Dapengbox/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "Hemraj-tech/Kotatsu",
+     "url": "https://github.com/Hemraj-tech/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-11-18"
+    },
+    {
+     "recurso": "cabanet000-design/Kotatsu",
+     "url": "https://github.com/cabanet000-design/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "khulafaur23-coder/Kotatsu",
+     "url": "https://github.com/khulafaur23-coder/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "CodingOtaku/Kotatsu",
+     "url": "https://github.com/CodingOtaku/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    },
+    {
+     "recurso": "psreyas09/Kotatsu",
+     "url": "https://github.com/psreyas09/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-12-12"
+    },
+    {
+     "recurso": "angryminiant/Kotatsu",
+     "url": "https://github.com/angryminiant/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-09-28"
+    },
+    {
+     "recurso": "EloySPAIN/Kotatsu",
+     "url": "https://github.com/EloySPAIN/Kotatsu",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-04"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "komikku-app/komikku",
+   "url": "https://github.com/komikku-app/komikku",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 5208,
+   "forks_declarados": 377,
+   "issues_abiertos": 501,
+   "licencia": "Apache-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-20",
+   "creado": "2024-01-14",
+   "descripcion": "Free and open source manga reader for Android",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (11,100 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "PineappleTwilight/hyoukan",
+     "url": "https://github.com/PineappleTwilight/hyoukan",
+     "rama_principal": "master",
+     "estrellas": 71,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "xkana-shii/komikku",
+     "url": "https://github.com/xkana-shii/komikku",
+     "rama_principal": "main",
+     "estrellas": 29,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "Viel0320/komikku_img_upscale",
+     "url": "https://github.com/Viel0320/komikku_img_upscale",
+     "rama_principal": "master",
+     "estrellas": 11,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-07"
+    },
+    {
+     "recurso": "codychen98/komikku",
+     "url": "https://github.com/codychen98/komikku",
+     "rama_principal": "master",
+     "estrellas": 10,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-05"
+    },
+    {
+     "recurso": "FancyCorey/komikku-fc",
+     "url": "https://github.com/FancyCorey/komikku-fc",
+     "rama_principal": "master",
+     "estrellas": 6,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-16"
+    },
+    {
+     "recurso": "mKonic/komikku",
+     "url": "https://github.com/mKonic/komikku",
+     "rama_principal": "master",
+     "estrellas": 5,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "churchesyt/Nessu",
+     "url": "https://github.com/churchesyt/Nessu",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "cuong-tran/komikku",
+     "url": "https://github.com/cuong-tran/komikku",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-21"
+    },
+    {
+     "recurso": "avikshith2609/Garasu",
+     "url": "https://github.com/avikshith2609/Garasu",
+     "rama_principal": "garasu",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "rezhajulio/komikku",
+     "url": "https://github.com/rezhajulio/komikku",
+     "rama_principal": "dev",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "FiorenMas/komikku",
+     "url": "https://github.com/FiorenMas/komikku",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-29"
+    },
+    {
+     "recurso": "Inkesk-Dozing/komikku",
+     "url": "https://github.com/Inkesk-Dozing/komikku",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-29"
+    },
+    {
+     "recurso": "Badley08/komikku",
+     "url": "https://github.com/Badley08/komikku",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-16"
+    },
+    {
+     "recurso": "MathisVerstrepen/Yomira",
+     "url": "https://github.com/MathisVerstrepen/Yomira",
+     "rama_principal": "main",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-20"
+    },
+    {
+     "recurso": "komi-kun/komi-kun",
+     "url": "https://github.com/komi-kun/komi-kun",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "NOASSERTION",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "S0methingSomething/komikku",
+     "url": "https://github.com/S0methingSomething/komikku",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-21"
+    },
+    {
+     "recurso": "Kyusuka/MANGAKK",
+     "url": "https://github.com/Kyusuka/MANGAKK",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-07-10"
+    },
+    {
+     "recurso": "maluky-takuto/komikku",
+     "url": "https://github.com/maluky-takuto/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-21"
+    },
+    {
+     "recurso": "Eggbert-69/Eggiku",
+     "url": "https://github.com/Eggbert-69/Eggiku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "WailyZel/komikku",
+     "url": "https://github.com/WailyZel/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "Emperor-1231/El-hardi-Manga-_-",
+     "url": "https://github.com/Emperor-1231/El-hardi-Manga-_-",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-12-28"
+    },
+    {
+     "recurso": "derfang/komikku",
+     "url": "https://github.com/derfang/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "weblate/komikku",
+     "url": "https://github.com/weblate/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-27"
+    },
+    {
+     "recurso": "sl1pstream/komikku-testing",
+     "url": "https://github.com/sl1pstream/komikku-testing",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "vineetp6/komikku",
+     "url": "https://github.com/vineetp6/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-03-07"
+    },
+    {
+     "recurso": "HeartlessVeteran2/komikku-HV",
+     "url": "https://github.com/HeartlessVeteran2/komikku-HV",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-12"
+    },
+    {
+     "recurso": "Syncxv/komikku",
+     "url": "https://github.com/Syncxv/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-11"
+    },
+    {
+     "recurso": "OriginCLI/komikku-test",
+     "url": "https://github.com/OriginCLI/komikku-test",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-31"
+    },
+    {
+     "recurso": "lceburn/komikku-Page-Curl",
+     "url": "https://github.com/lceburn/komikku-Page-Curl",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-03"
+    },
+    {
+     "recurso": "HapeLee/komikku",
+     "url": "https://github.com/HapeLee/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-03"
+    },
+    {
+     "recurso": "Kushro/komikku-image-scaling",
+     "url": "https://github.com/Kushro/komikku-image-scaling",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-30"
+    },
+    {
+     "recurso": "AZIT-Tracker/Azit-Tracker-Komikku",
+     "url": "https://github.com/AZIT-Tracker/Azit-Tracker-Komikku",
+     "rama_principal": "azit-tracker",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "mentitas/komikku2",
+     "url": "https://github.com/mentitas/komikku2",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-13"
+    },
+    {
+     "recurso": "Rob-The-Coder/komikku-upscaling",
+     "url": "https://github.com/Rob-The-Coder/komikku-upscaling",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "Fing121/komikku",
+     "url": "https://github.com/Fing121/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-23"
+    },
+    {
+     "recurso": "rianza/komikku",
+     "url": "https://github.com/rianza/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-15"
+    },
+    {
+     "recurso": "HamzahSk/komikku-rec",
+     "url": "https://github.com/HamzahSk/komikku-rec",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-18"
+    },
+    {
+     "recurso": "Soaringseashells/komikku",
+     "url": "https://github.com/Soaringseashells/komikku",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-30"
+    },
+    {
+     "recurso": "yoavc123/somyo",
+     "url": "https://github.com/yoavc123/somyo",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "Mutsukikamishiro/komikku",
+     "url": "https://github.com/Mutsukikamishiro/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-18"
+    },
+    {
+     "recurso": "semenvav/komikku",
+     "url": "https://github.com/semenvav/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-16"
+    },
+    {
+     "recurso": "ajdgsu/komikku",
+     "url": "https://github.com/ajdgsu/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "vbreuibvso/komikku",
+     "url": "https://github.com/vbreuibvso/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-11-08"
+    },
+    {
+     "recurso": "Beeopo/komikku-meebook-m8",
+     "url": "https://github.com/Beeopo/komikku-meebook-m8",
+     "rama_principal": "feat/m8-eink",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-03"
+    },
+    {
+     "recurso": "nobug-project/komikku",
+     "url": "https://github.com/nobug-project/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-06"
+    },
+    {
+     "recurso": "Kzazagzo/komikku",
+     "url": "https://github.com/Kzazagzo/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-28"
+    },
+    {
+     "recurso": "swimmingwhy/komikku",
+     "url": "https://github.com/swimmingwhy/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-27"
+    },
+    {
+     "recurso": "uniqueunique7x7/komikku",
+     "url": "https://github.com/uniqueunique7x7/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-14"
+    },
+    {
+     "recurso": "Sat-yam/komikku-chat-gpt--integration",
+     "url": "https://github.com/Sat-yam/komikku-chat-gpt--integration",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-06"
+    },
+    {
+     "recurso": "mm3362082/komikku",
+     "url": "https://github.com/mm3362082/komikku",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-12"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "miyomiorg/Miyomi",
+   "url": "https://github.com/miyomiorg/Miyomi",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 228,
+   "forks_declarados": 20,
+   "issues_abiertos": 3,
+   "licencia": "NOASSERTION",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2024-11-14",
+   "descripcion": "Community-maintained directory of apps, extensions, and guides for manga, anime, and light novels.",
+   "homepage": "https://miyomi.app/",
+   "es_fork": false,
+   "documentacion": "README presente (4,376 bytes)",
+   "calidad_codigo": "370 .ts/.tsx · 51.779 líneas · 3 vuln. medias · 26 posibles secretos",
+   "dependencias_externas": "92 npm",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "mikkiio/Miyomi",
+     "url": "https://github.com/mikkiio/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "AGPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-09"
+    },
+    {
+     "recurso": "LiSinyaKA/Miyomi",
+     "url": "https://github.com/LiSinyaKA/Miyomi",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "NOASSERTION",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    },
+    {
+     "recurso": "simonheros/Miyomi",
+     "url": "https://github.com/simonheros/Miyomi",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "AGPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-31"
+    },
+    {
+     "recurso": "oldsento/tachiyomi-aniyomi-and-more",
+     "url": "https://github.com/oldsento/tachiyomi-aniyomi-and-more",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-20"
+    },
+    {
+     "recurso": "sam-reza/Miyomi",
+     "url": "https://github.com/sam-reza/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-15"
+    },
+    {
+     "recurso": "salmanbappi/Miyomi",
+     "url": "https://github.com/salmanbappi/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-04"
+    },
+    {
+     "recurso": "mouadhissig/Miyomi",
+     "url": "https://github.com/mouadhissig/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-04"
+    },
+    {
+     "recurso": "Jirankun/Miyomi",
+     "url": "https://github.com/Jirankun/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-05"
+    },
+    {
+     "recurso": "iuczy8/Miyomi",
+     "url": "https://github.com/iuczy8/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-01"
+    },
+    {
+     "recurso": "ryuujie-ship-it/Miyomi",
+     "url": "https://github.com/ryuujie-ship-it/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-08"
+    },
+    {
+     "recurso": "taskylizard/Miyomi-fork",
+     "url": "https://github.com/taskylizard/Miyomi-fork",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "sin licencia declarada",
+     "archivado": false,
+     "ultimo_push": "2024-11-16"
+    },
+    {
+     "recurso": "kazemcodes/Miyomi",
+     "url": "https://github.com/kazemcodes/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-01-16"
+    },
+    {
+     "recurso": "windalrf/Miyomi",
+     "url": "https://github.com/windalrf/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-12-07"
+    },
+    {
+     "recurso": "Iresh007/Miyomi_bkp",
+     "url": "https://github.com/Iresh007/Miyomi_bkp",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "AGPL-3.0",
+     "archivado": true,
+     "ultimo_push": "2026-08-02"
+    },
+    {
+     "recurso": "JL-43/Miyomi",
+     "url": "https://github.com/JL-43/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-11"
+    },
+    {
+     "recurso": "ShadowRonin25/Miyomi",
+     "url": "https://github.com/ShadowRonin25/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-20"
+    },
+    {
+     "recurso": "Nanicommet/Miyomi",
+     "url": "https://github.com/Nanicommet/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-10-30"
+    },
+    {
+     "recurso": "Anderhale/Miyomi",
+     "url": "https://github.com/Anderhale/Miyomi",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "AGPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-01"
+    },
+    {
+     "recurso": "looptheloop123/Miyomi",
+     "url": "https://github.com/looptheloop123/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "Apache-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-01"
+    },
+    {
+     "recurso": "salsakamala18/Miyomi",
+     "url": "https://github.com/salsakamala18/Miyomi",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "NOASSERTION",
+     "archivado": false,
+     "ultimo_push": "2024-12-30"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "gotson/komga",
+   "url": "https://github.com/gotson/komga",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 6953,
+   "forks_declarados": 452,
+   "issues_abiertos": 23,
+   "licencia": "MIT",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2019-08-08",
+   "descripcion": "Media server for comics/mangas/BDs/magazines/eBooks with API, OPDS, Kobo Sync and KOReader Sync support",
+   "homepage": "https://komga.org",
+   "es_fork": false,
+   "documentacion": "README presente (3,059 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "wushuo894/komga-cn",
+     "url": "https://github.com/wushuo894/komga-cn",
+     "rama_principal": "master",
+     "estrellas": 86,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-04-19"
+    },
+    {
+     "recurso": "huihuimoe/komga-riir",
+     "url": "https://github.com/huihuimoe/komga-riir",
+     "rama_principal": "riir",
+     "estrellas": 10,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "weblate/komga",
+     "url": "https://github.com/weblate/komga",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-11-05"
+    },
+    {
+     "recurso": "sangdt-spkt/komga",
+     "url": "https://github.com/sangdt-spkt/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-06-06"
+    },
+    {
+     "recurso": "xup6m6fu04/komga",
+     "url": "https://github.com/xup6m6fu04/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2023-09-05"
+    },
+    {
+     "recurso": "Snd-R/komga",
+     "url": "https://github.com/Snd-R/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-10-21"
+    },
+    {
+     "recurso": "prostoprojekt/komga",
+     "url": "https://github.com/prostoprojekt/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2023-09-18"
+    },
+    {
+     "recurso": "mashiro01/komga",
+     "url": "https://github.com/mashiro01/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-03-20"
+    },
+    {
+     "recurso": "sandraschi/komga",
+     "url": "https://github.com/sandraschi/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-12-01"
+    },
+    {
+     "recurso": "yudabao44/komga",
+     "url": "https://github.com/yudabao44/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2022-05-18"
+    },
+    {
+     "recurso": "Kadantte/komga",
+     "url": "https://github.com/Kadantte/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-08-21"
+    },
+    {
+     "recurso": "1cucer/komga",
+     "url": "https://github.com/1cucer/komga",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2022-10-24"
+    },
+    {
+     "recurso": "basdp/komga",
+     "url": "https://github.com/basdp/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": true,
+     "ultimo_push": "2020-07-17"
+    },
+    {
+     "recurso": "killa-kyle/komga",
+     "url": "https://github.com/killa-kyle/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-03-12"
+    },
+    {
+     "recurso": "testingrepo2/komga",
+     "url": "https://github.com/testingrepo2/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-07-08"
+    },
+    {
+     "recurso": "lifc52/gotson-komga",
+     "url": "https://github.com/lifc52/gotson-komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-12-01"
+    },
+    {
+     "recurso": "rxp8578/komga",
+     "url": "https://github.com/rxp8578/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2023-07-09"
+    },
+    {
+     "recurso": "t0saki/komga",
+     "url": "https://github.com/t0saki/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-12-18"
+    },
+    {
+     "recurso": "manhvuarchitect/komga",
+     "url": "https://github.com/manhvuarchitect/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-09-03"
+    },
+    {
+     "recurso": "deltacore-pl/komga",
+     "url": "https://github.com/deltacore-pl/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2020-07-29"
+    },
+    {
+     "recurso": "fordyangel/komga",
+     "url": "https://github.com/fordyangel/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-06-16"
+    },
+    {
+     "recurso": "problemo57/komga",
+     "url": "https://github.com/problemo57/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-07-21"
+    },
+    {
+     "recurso": "chocoboSan/komga",
+     "url": "https://github.com/chocoboSan/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2020-08-15"
+    },
+    {
+     "recurso": "claym/komga",
+     "url": "https://github.com/claym/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-12-01"
+    },
+    {
+     "recurso": "rohaan-tech/komga",
+     "url": "https://github.com/rohaan-tech/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-08-17"
+    },
+    {
+     "recurso": "intro0520/komga",
+     "url": "https://github.com/intro0520/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-10-02"
+    },
+    {
+     "recurso": "richsoap/komga",
+     "url": "https://github.com/richsoap/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-08-06"
+    },
+    {
+     "recurso": "hj3938/komga",
+     "url": "https://github.com/hj3938/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2023-01-19"
+    },
+    {
+     "recurso": "Eskuero/komga",
+     "url": "https://github.com/Eskuero/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-04-27"
+    },
+    {
+     "recurso": "ptitbasou/bibliomeriau",
+     "url": "https://github.com/ptitbasou/bibliomeriau",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-12-19"
+    },
+    {
+     "recurso": "parz3val/komga",
+     "url": "https://github.com/parz3val/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2020-12-03"
+    },
+    {
+     "recurso": "mahcialet/komga",
+     "url": "https://github.com/mahcialet/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-07-19"
+    },
+    {
+     "recurso": "zonewancheng/komga",
+     "url": "https://github.com/zonewancheng/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-09-11"
+    },
+    {
+     "recurso": "mbrolio/komga",
+     "url": "https://github.com/mbrolio/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-12-02"
+    },
+    {
+     "recurso": "rosystain/komga",
+     "url": "https://github.com/rosystain/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2021-02-25"
+    },
+    {
+     "recurso": "Kshitij-0123/komga",
+     "url": "https://github.com/Kshitij-0123/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-04-08"
+    },
+    {
+     "recurso": "p1h2o3e4n5i6x/komga",
+     "url": "https://github.com/p1h2o3e4n5i6x/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-03-03"
+    },
+    {
+     "recurso": "louisdelphie/komga",
+     "url": "https://github.com/louisdelphie/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2021-08-11"
+    },
+    {
+     "recurso": "robzimpulse/komga",
+     "url": "https://github.com/robzimpulse/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2021-03-22"
+    },
+    {
+     "recurso": "thephpman/komga",
+     "url": "https://github.com/thephpman/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2021-04-13"
+    },
+    {
+     "recurso": "MaestroJAL/komga",
+     "url": "https://github.com/MaestroJAL/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2021-04-30"
+    },
+    {
+     "recurso": "JamesDAdams/komga",
+     "url": "https://github.com/JamesDAdams/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-10-11"
+    },
+    {
+     "recurso": "mhampson31/komga",
+     "url": "https://github.com/mhampson31/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2023-12-22"
+    },
+    {
+     "recurso": "neocafe/komga",
+     "url": "https://github.com/neocafe/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-01-28"
+    },
+    {
+     "recurso": "JerryForNet/komga",
+     "url": "https://github.com/JerryForNet/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-09-16"
+    },
+    {
+     "recurso": "SecretDeveloper/komga",
+     "url": "https://github.com/SecretDeveloper/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-09-25"
+    },
+    {
+     "recurso": "Jeremiegmoore/komga",
+     "url": "https://github.com/Jeremiegmoore/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2024-12-19"
+    },
+    {
+     "recurso": "RobertoMalatesta/komga-kotlin-book-reader-manager",
+     "url": "https://github.com/RobertoMalatesta/komga-kotlin-book-reader-manager",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-09-03"
+    },
+    {
+     "recurso": "liuyunhong123/komga",
+     "url": "https://github.com/liuyunhong123/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2025-05-23"
+    },
+    {
+     "recurso": "DumoeDss/komga",
+     "url": "https://github.com/DumoeDss/komga",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MIT",
+     "archivado": false,
+     "ultimo_push": "2026-10-12"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "Kareadita/Kavita",
+   "url": "https://github.com/Kareadita/Kavita",
+   "plataforma": "GitHub",
+   "rama_principal": "develop",
+   "estrellas": 12362,
+   "forks_declarados": 723,
+   "issues_abiertos": 144,
+   "licencia": "GPL-3.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2020-12-12",
+   "descripcion": "Kavita is a fast, feature rich, cross platform reading server. Built with the goal of being a full solution for all your reading needs. Setup your own server and share your reading collection with your friends and family.",
+   "homepage": "http://www.kavitareader.com",
+   "es_fork": false,
+   "documentacion": "README presente (6,631 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "soju6jan/Kavita",
+     "url": "https://github.com/soju6jan/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-09-22"
+    },
+    {
+     "recurso": "LeviBickel/Kavita",
+     "url": "https://github.com/LeviBickel/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 3,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-01"
+    },
+    {
+     "recurso": "microtherion/Kavita",
+     "url": "https://github.com/microtherion/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-15"
+    },
+    {
+     "recurso": "Squirreljetpack/Kavita",
+     "url": "https://github.com/Squirreljetpack/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-06-29"
+    },
+    {
+     "recurso": "Master-Dipankar/KavitaWebEbook",
+     "url": "https://github.com/Master-Dipankar/KavitaWebEbook",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-04-20"
+    },
+    {
+     "recurso": "milkandpotato/Kavita",
+     "url": "https://github.com/milkandpotato/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-29"
+    },
+    {
+     "recurso": "mrdotkg/Kavita",
+     "url": "https://github.com/mrdotkg/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-10-17"
+    },
+    {
+     "recurso": "yuanxiaoming8899/Kavita-cn",
+     "url": "https://github.com/yuanxiaoming8899/Kavita-cn",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-23"
+    },
+    {
+     "recurso": "burnshroom/Kavita-Guided",
+     "url": "https://github.com/burnshroom/Kavita-Guided",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-16"
+    },
+    {
+     "recurso": "mjunaidca/Kavita",
+     "url": "https://github.com/mjunaidca/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-18"
+    },
+    {
+     "recurso": "Hector47/Kavita",
+     "url": "https://github.com/Hector47/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-08-30"
+    },
+    {
+     "recurso": "ocgineer/Kavita",
+     "url": "https://github.com/ocgineer/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2022-09-15"
+    },
+    {
+     "recurso": "Kadantte/Kavita",
+     "url": "https://github.com/Kadantte/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-08-21"
+    },
+    {
+     "recurso": "arition/Kavita",
+     "url": "https://github.com/arition/Kavita",
+     "rama_principal": "arition-feature-rebase",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-06"
+    },
+    {
+     "recurso": "aligundogar/Kavita",
+     "url": "https://github.com/aligundogar/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-01"
+    },
+    {
+     "recurso": "weblate/Kavita",
+     "url": "https://github.com/weblate/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-02"
+    },
+    {
+     "recurso": "cedececa/Kavita-book-reader",
+     "url": "https://github.com/cedececa/Kavita-book-reader",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-11-08"
+    },
+    {
+     "recurso": "RPLgrime/Kavita",
+     "url": "https://github.com/RPLgrime/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-08-14"
+    },
+    {
+     "recurso": "swimmingsea/Kavita",
+     "url": "https://github.com/swimmingsea/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-01-18"
+    },
+    {
+     "recurso": "bettyq43/Kavita",
+     "url": "https://github.com/bettyq43/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-04-20"
+    },
+    {
+     "recurso": "LucasBrandenburg/Kavita",
+     "url": "https://github.com/LucasBrandenburg/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-08"
+    },
+    {
+     "recurso": "Iyadh-Sahli/Kavita",
+     "url": "https://github.com/Iyadh-Sahli/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-11-28"
+    },
+    {
+     "recurso": "Zackareee/Kavita",
+     "url": "https://github.com/Zackareee/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-05"
+    },
+    {
+     "recurso": "hillmanation/Kavita-cusom-favi",
+     "url": "https://github.com/hillmanation/Kavita-cusom-favi",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-10-13"
+    },
+    {
+     "recurso": "milindpatel63/Kavita",
+     "url": "https://github.com/milindpatel63/Kavita",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-02-23"
+    },
+    {
+     "recurso": "herclogon/Kavita",
+     "url": "https://github.com/herclogon/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-09-24"
+    },
+    {
+     "recurso": "halkeye/Kavita",
+     "url": "https://github.com/halkeye/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-08-23"
+    },
+    {
+     "recurso": "JUMBUZI/Kavita",
+     "url": "https://github.com/JUMBUZI/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-11"
+    },
+    {
+     "recurso": "qigedashen/Kavita",
+     "url": "https://github.com/qigedashen/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-01-04"
+    },
+    {
+     "recurso": "harshit-sharma44/Kavita",
+     "url": "https://github.com/harshit-sharma44/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-13"
+    },
+    {
+     "recurso": "Martin9494/Kavita-Fork",
+     "url": "https://github.com/Martin9494/Kavita-Fork",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-08-18"
+    },
+    {
+     "recurso": "Neshura87/Kavita",
+     "url": "https://github.com/Neshura87/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-11"
+    },
+    {
+     "recurso": "saulbravo/Kavita",
+     "url": "https://github.com/saulbravo/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-01"
+    },
+    {
+     "recurso": "mbrukman/Kavita",
+     "url": "https://github.com/mbrukman/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-05-10"
+    },
+    {
+     "recurso": "dstice/Kavita",
+     "url": "https://github.com/dstice/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-16"
+    },
+    {
+     "recurso": "The-Running-Dev/Kavita",
+     "url": "https://github.com/The-Running-Dev/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-09-15"
+    },
+    {
+     "recurso": "moriHex/Kavita",
+     "url": "https://github.com/moriHex/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-23"
+    },
+    {
+     "recurso": "sz4ni5z/Kavita",
+     "url": "https://github.com/sz4ni5z/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-10-03"
+    },
+    {
+     "recurso": "hanxiao123/Kavita--",
+     "url": "https://github.com/hanxiao123/Kavita--",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-12-26"
+    },
+    {
+     "recurso": "Cinddel/Kavita",
+     "url": "https://github.com/Cinddel/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-04-22"
+    },
+    {
+     "recurso": "mesa-verde/Kavita",
+     "url": "https://github.com/mesa-verde/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-10-15"
+    },
+    {
+     "recurso": "joonhuiwong/Kavita",
+     "url": "https://github.com/joonhuiwong/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-03-23"
+    },
+    {
+     "recurso": "sunkardev/Kavita",
+     "url": "https://github.com/sunkardev/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-12"
+    },
+    {
+     "recurso": "darkraise/Kavita",
+     "url": "https://github.com/darkraise/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-01-01"
+    },
+    {
+     "recurso": "merlinmarijn/Kavita",
+     "url": "https://github.com/merlinmarijn/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-31"
+    },
+    {
+     "recurso": "will32/Kavita",
+     "url": "https://github.com/will32/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2023-07-29"
+    },
+    {
+     "recurso": "ottk3/Kavita",
+     "url": "https://github.com/ottk3/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2024-06-19"
+    },
+    {
+     "recurso": "dpcosta/Kavita",
+     "url": "https://github.com/dpcosta/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2025-03-06"
+    },
+    {
+     "recurso": "branchial/Kavita",
+     "url": "https://github.com/branchial/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2022-04-29"
+    },
+    {
+     "recurso": "KobraKid/Kavita",
+     "url": "https://github.com/KobraKid/Kavita",
+     "rama_principal": "develop",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "Suwayomi/Suwayomi-Server",
+   "url": "https://github.com/Suwayomi/Suwayomi-Server",
+   "plataforma": "GitHub",
+   "rama_principal": "master",
+   "estrellas": 8233,
+   "forks_declarados": 531,
+   "issues_abiertos": 237,
+   "licencia": "MPL-2.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-22",
+   "creado": "2020-12-23",
+   "descripcion": "A rewrite of Tachiyomi for the Desktop",
+   "homepage": "",
+   "es_fork": false,
+   "documentacion": "README presente (15,997 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "tachimanga/Tachidesk-Server",
+     "url": "https://github.com/tachimanga/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 45,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-15"
+    },
+    {
+     "recurso": "fastweedcat/Tachidesk",
+     "url": "https://github.com/fastweedcat/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 17,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-06-26"
+    },
+    {
+     "recurso": "jt-ito/tsundoku",
+     "url": "https://github.com/jt-ito/tsundoku",
+     "rama_principal": "master",
+     "estrellas": 3,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-03"
+    },
+    {
+     "recurso": "Syer10/Tachidesk",
+     "url": "https://github.com/Syer10/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "Manchewable/Tachidesk",
+     "url": "https://github.com/Manchewable/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-05-29"
+    },
+    {
+     "recurso": "myselfrakeshrai/Suwayomi-Server",
+     "url": "https://github.com/myselfrakeshrai/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 2,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-02-13"
+    },
+    {
+     "recurso": "Yukaii/Suwayomi-Server",
+     "url": "https://github.com/Yukaii/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-10-08"
+    },
+    {
+     "recurso": "rumanstheddy/Tachidesk",
+     "url": "https://github.com/rumanstheddy/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-04-02"
+    },
+    {
+     "recurso": "Arias800/Tachidesk",
+     "url": "https://github.com/Arias800/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-04-10"
+    },
+    {
+     "recurso": "BrutuZ/Suwayomi-Server",
+     "url": "https://github.com/BrutuZ/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-05-07"
+    },
+    {
+     "recurso": "koko0ilovecats-oss/Suwayomi-Server",
+     "url": "https://github.com/koko0ilovecats-oss/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-03"
+    },
+    {
+     "recurso": "vtorres-t/Suwayomi-Server",
+     "url": "https://github.com/vtorres-t/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "reed-overflow/Tachidesk-Server",
+     "url": "https://github.com/reed-overflow/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2022-01-22"
+    },
+    {
+     "recurso": "Bigotaku/Suwayomi-Server",
+     "url": "https://github.com/Bigotaku/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-21"
+    },
+    {
+     "recurso": "Kunj1612/Tachidesk-Server",
+     "url": "https://github.com/Kunj1612/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2022-04-08"
+    },
+    {
+     "recurso": "Faadred/Suwayomi-Server",
+     "url": "https://github.com/Faadred/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-11"
+    },
+    {
+     "recurso": "Mantton/Tachidesk-Server",
+     "url": "https://github.com/Mantton/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2023-09-12"
+    },
+    {
+     "recurso": "gnoling/Suwayomi-Server",
+     "url": "https://github.com/gnoling/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-23"
+    },
+    {
+     "recurso": "mr-glemsi/BetterSuwayomi",
+     "url": "https://github.com/mr-glemsi/BetterSuwayomi",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "SwimmingSoars/Suwayomi-Server",
+     "url": "https://github.com/SwimmingSoars/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-12-06"
+    },
+    {
+     "recurso": "vargr59/Suwayomi-Server",
+     "url": "https://github.com/vargr59/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "manuelapetsi/Suwayomi-Server",
+     "url": "https://github.com/manuelapetsi/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-13"
+    },
+    {
+     "recurso": "williamspiegel/Suwayomi-Tauri",
+     "url": "https://github.com/williamspiegel/Suwayomi-Tauri",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-02-18"
+    },
+    {
+     "recurso": "Juancro99/Suwayomi-Server",
+     "url": "https://github.com/Juancro99/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-24"
+    },
+    {
+     "recurso": "Su-long-ai/Suwayomi-Server",
+     "url": "https://github.com/Su-long-ai/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 1,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-02"
+    },
+    {
+     "recurso": "SoaringWinds/Suwayomi-Server",
+     "url": "https://github.com/SoaringWinds/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-21"
+    },
+    {
+     "recurso": "victorlira/Suwayomi-Server",
+     "url": "https://github.com/victorlira/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-16"
+    },
+    {
+     "recurso": "EranTenenboim/Suwayomi-Server",
+     "url": "https://github.com/EranTenenboim/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-07-12"
+    },
+    {
+     "recurso": "yukiime/Suwayomi-Server",
+     "url": "https://github.com/yukiime/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-02-24"
+    },
+    {
+     "recurso": "inverce/Tachidesk-Server",
+     "url": "https://github.com/inverce/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2023-12-02"
+    },
+    {
+     "recurso": "kk580kk/Suwayomi-Server",
+     "url": "https://github.com/kk580kk/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-02-16"
+    },
+    {
+     "recurso": "zarwin/Tachidesk",
+     "url": "https://github.com/zarwin/Tachidesk",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-05-30"
+    },
+    {
+     "recurso": "bitilk/Suwayomi-Server",
+     "url": "https://github.com/bitilk/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-05-16"
+    },
+    {
+     "recurso": "Rexsunon/Suwayomi-Server",
+     "url": "https://github.com/Rexsunon/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-04-21"
+    },
+    {
+     "recurso": "xpnsive-hanhaoyu/Suwayomi-Server-FOR-EQUAL-SECRETS",
+     "url": "https://github.com/xpnsive-hanhaoyu/Suwayomi-Server-FOR-EQUAL-SECRETS",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-21"
+    },
+    {
+     "recurso": "htebiram/Suwayomi-Server",
+     "url": "https://github.com/htebiram/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-01"
+    },
+    {
+     "recurso": "guan-mian/Suwayomi-Server",
+     "url": "https://github.com/guan-mian/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-03-22"
+    },
+    {
+     "recurso": "StefanAbrudan/Suwayomi-Server",
+     "url": "https://github.com/StefanAbrudan/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-01"
+    },
+    {
+     "recurso": "ripg/Tachidesk-Server",
+     "url": "https://github.com/ripg/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2021-10-26"
+    },
+    {
+     "recurso": "xujiantop-crypto/Suwayomi-Server",
+     "url": "https://github.com/xujiantop-crypto/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-21"
+    },
+    {
+     "recurso": "ebnautomate/Suwayomi-Server",
+     "url": "https://github.com/ebnautomate/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-09-17"
+    },
+    {
+     "recurso": "nktraff/Tachidesk-Server",
+     "url": "https://github.com/nktraff/Tachidesk-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-06"
+    },
+    {
+     "recurso": "Yatori/Suwayomi-Server",
+     "url": "https://github.com/Yatori/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-01-27"
+    },
+    {
+     "recurso": "areyouokani/Suwayomi-Server-cookie-fix",
+     "url": "https://github.com/areyouokani/Suwayomi-Server-cookie-fix",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "kirirei/Suwayomi-Aniyomi-Server",
+     "url": "https://github.com/kirirei/Suwayomi-Aniyomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-29"
+    },
+    {
+     "recurso": "me9073/Suwayomi-Server",
+     "url": "https://github.com/me9073/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2025-11-28"
+    },
+    {
+     "recurso": "l3gitpanda/Suwayomi-Server",
+     "url": "https://github.com/l3gitpanda/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-01"
+    },
+    {
+     "recurso": "BillyBob1354/Suwayomi-Server",
+     "url": "https://github.com/BillyBob1354/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-08"
+    },
+    {
+     "recurso": "bkymnk96-cpu/Suwayomi-Server",
+     "url": "https://github.com/bkymnk96-cpu/Suwayomi-Server",
+     "rama_principal": "main",
+     "estrellas": 0,
+     "licencia": "sin licencia declarada",
+     "archivado": false,
+     "ultimo_push": "2026-07-24"
+    },
+    {
+     "recurso": "Jokism/Suwayomi-Server",
+     "url": "https://github.com/Jokism/Suwayomi-Server",
+     "rama_principal": "master",
+     "estrellas": 0,
+     "licencia": "MPL-2.0",
+     "archivado": false,
+     "ultimo_push": "2024-04-18"
+    }
+   ],
+   "forks_tope": 50
+  },
+  {
+   "recurso": "UsagiApp/Usagi",
+   "url": "https://github.com/UsagiApp/Usagi",
+   "plataforma": "GitHub",
+   "rama_principal": "devel",
+   "estrellas": 323,
+   "forks_declarados": 74,
+   "issues_abiertos": 24,
+   "licencia": "GPL-3.0",
+   "archivado": false,
+   "ultimo_push": "2026-12-21",
+   "creado": "2026-03-20",
+   "descripcion": "Just a simple, free and open-source manga reader for Android 5.0+",
+   "homepage": "https://yumemi.moe/usagi",
+   "es_fork": false,
+   "documentacion": "README presente (6,565 bytes)",
+   "calidad_codigo": "no medido en esta app (requiere clonar)",
+   "dependencias_externas": "no medido",
+   "estado": "activo",
+   "forks_listados": [
+    {
+     "recurso": "dragonx943/Usagi",
+     "url": "https://github.com/dragonx943/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 4,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-28"
+    },
+    {
+     "recurso": "freyjawionq/Usagi",
+     "url": "https://github.com/freyjawionq/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-22"
+    },
+    {
+     "recurso": "phong711/usagi",
+     "url": "https://github.com/phong711/usagi",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-13"
+    },
+    {
+     "recurso": "mahammad1990514-hash/Usagi",
+     "url": "https://github.com/mahammad1990514-hash/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 1,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-06-26"
+    },
+    {
+     "recurso": "siritami/Usagi",
+     "url": "https://github.com/siritami/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-28"
+    },
+    {
+     "recurso": "Sanjay-Ganeshan/Usagi",
+     "url": "https://github.com/Sanjay-Ganeshan/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-22"
+    },
+    {
+     "recurso": "akunbaru5326364-star/Usagi",
+     "url": "https://github.com/akunbaru5326364-star/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-05"
+    },
+    {
+     "recurso": "Shiho-Patch/Usagi",
+     "url": "https://github.com/Shiho-Patch/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-05"
+    },
+    {
+     "recurso": "C0d3ItBr0444/Usagi",
+     "url": "https://github.com/C0d3ItBr0444/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-05"
+    },
+    {
+     "recurso": "biglag/Usagi",
+     "url": "https://github.com/biglag/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-07"
+    },
+    {
+     "recurso": "kevinma001-cmyk/Usagi",
+     "url": "https://github.com/kevinma001-cmyk/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-04"
+    },
+    {
+     "recurso": "RokieerTask25/Usagi",
+     "url": "https://github.com/RokieerTask25/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-08-04"
+    },
+    {
+     "recurso": "thatagent/Usagi",
+     "url": "https://github.com/thatagent/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-05"
+    },
+    {
+     "recurso": "caikhongnenhoi/Usagi",
+     "url": "https://github.com/caikhongnenhoi/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-11"
+    },
+    {
+     "recurso": "MrDfour/Usagi",
+     "url": "https://github.com/MrDfour/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-24"
+    },
+    {
+     "recurso": "mommysalsa18-sudo/Usagi",
+     "url": "https://github.com/mommysalsa18-sudo/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-24"
+    },
+    {
+     "recurso": "Anni-s-Forks/Usagi",
+     "url": "https://github.com/Anni-s-Forks/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-21"
+    },
+    {
+     "recurso": "arup7646/Usagi77",
+     "url": "https://github.com/arup7646/Usagi77",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-20"
+    },
+    {
+     "recurso": "ayankandar2-ux/Usagi",
+     "url": "https://github.com/ayankandar2-ux/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-30"
+    },
+    {
+     "recurso": "nguoianphu/Usagi",
+     "url": "https://github.com/nguoianphu/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-15"
+    },
+    {
+     "recurso": "yudhapstar/Usagi",
+     "url": "https://github.com/yudhapstar/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-03-31"
+    },
+    {
+     "recurso": "expvn/Usagi",
+     "url": "https://github.com/expvn/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-14"
+    },
+    {
+     "recurso": "nekoshirro/Usagi",
+     "url": "https://github.com/nekoshirro/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-17"
+    },
+    {
+     "recurso": "bittin/Usagi",
+     "url": "https://github.com/bittin/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-21"
+    },
+    {
+     "recurso": "AgentKush/Usagi",
+     "url": "https://github.com/AgentKush/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-20"
+    },
+    {
+     "recurso": "TheUnknownEngima/Usagi",
+     "url": "https://github.com/TheUnknownEngima/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-14"
+    },
+    {
+     "recurso": "fluxxex90etc/Usagi",
+     "url": "https://github.com/fluxxex90etc/Usagi",
+     "rama_principal": "clone",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-10"
+    },
+    {
+     "recurso": "mhmdhmydh294/Usagi",
+     "url": "https://github.com/mhmdhmydh294/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-04"
+    },
+    {
+     "recurso": "gflahaut/Usagi",
+     "url": "https://github.com/gflahaut/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-24"
+    },
+    {
+     "recurso": "6zev/Usagi",
+     "url": "https://github.com/6zev/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-04"
+    },
+    {
+     "recurso": "bubz727/Usagi",
+     "url": "https://github.com/bubz727/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-30"
+    },
+    {
+     "recurso": "phanquocviet8x/Usagi",
+     "url": "https://github.com/phanquocviet8x/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-07-14"
+    },
+    {
+     "recurso": "thanh123455787-hub/Usagi",
+     "url": "https://github.com/thanh123455787-hub/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-15"
+    },
+    {
+     "recurso": "Nekomo-App/Nekozumi",
+     "url": "https://github.com/Nekomo-App/Nekozumi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-21"
+    },
+    {
+     "recurso": "elijhrius-blip/Usagi",
+     "url": "https://github.com/elijhrius-blip/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-30"
+    },
+    {
+     "recurso": "faam05/Usagi",
+     "url": "https://github.com/faam05/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-25"
+    },
+    {
+     "recurso": "nichind/Usagi",
+     "url": "https://github.com/nichind/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-11-08"
+    },
+    {
+     "recurso": "knoxskie/Usagi",
+     "url": "https://github.com/knoxskie/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-14"
+    },
+    {
+     "recurso": "OmfgItsJesus/Usagi",
+     "url": "https://github.com/OmfgItsJesus/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-07"
+    },
+    {
+     "recurso": "andryan0001/Usagi",
+     "url": "https://github.com/andryan0001/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-10-20"
+    },
+    {
+     "recurso": "Ero-gamer/Usagi",
+     "url": "https://github.com/Ero-gamer/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-09-16"
+    },
+    {
+     "recurso": "goofymishi/Usagi",
+     "url": "https://github.com/goofymishi/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-17"
+    },
+    {
+     "recurso": "agueloedzel8-lang/Usagi",
+     "url": "https://github.com/agueloedzel8-lang/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-17"
+    },
+    {
+     "recurso": "yudadianfebriansyah/Usagi",
+     "url": "https://github.com/yudadianfebriansyah/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-16"
+    },
+    {
+     "recurso": "exostansdyelxxx/Usagi",
+     "url": "https://github.com/exostansdyelxxx/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-14"
+    },
+    {
+     "recurso": "mrizkiakbar-kez/Usagi",
+     "url": "https://github.com/mrizkiakbar-kez/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-14"
+    },
+    {
+     "recurso": "Yan-0001/Usagi",
+     "url": "https://github.com/Yan-0001/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-10"
+    },
+    {
+     "recurso": "DrShahzad784/Usagi",
+     "url": "https://github.com/DrShahzad784/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-12-09"
+    },
+    {
+     "recurso": "Shero-starr/Usagi",
+     "url": "https://github.com/Shero-starr/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-04-23"
+    },
+    {
+     "recurso": "AhmadNaruto/Usagi",
+     "url": "https://github.com/AhmadNaruto/Usagi",
+     "rama_principal": "devel",
+     "estrellas": 0,
+     "licencia": "GPL-3.0",
+     "archivado": false,
+     "ultimo_push": "2026-05-24"
+    }
+   ],
+   "forks_tope": 50
+  }
+ ],
+ "tope_de_forks": 50
+}
