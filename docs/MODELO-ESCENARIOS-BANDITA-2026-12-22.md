@@ -46,7 +46,11 @@ Con 4 canciones nuevas al mes y cada una ingresando su tarifa cada mes:
 - La verificación de fuentes de la 06 (MusicBrainz, Deezer, iTunes y análisis de blogs).
 - El chequeo automático de disponibilidad de MusicBrainz cada 8 horas (`aut_29d84eb7e001320nGHY1zs5vj5`), que avisa si el servicio cae.
 
-## 6 · Huecos declarados
+## 6 · La calculadora
+
+`taller-rust/escenarios` reproduce estas tablas y la sensibilidad con los parámetros que se le den: `./bin/escenarios --tarifa 1250 --permanencia 12 --coste-por-cancion 100`. Sus pruebas fijan la aritmética del documento.
+
+## 7 · Huecos declarados
 
 - No hay dato de ingresos, costes ni retención: este documento no inventa ninguno.
 - La estimación «1.000–1.500 por canción» no tiene fuente en el material; si la tiene fuera, hay que traerla y citarla.

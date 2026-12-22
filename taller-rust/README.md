@@ -80,6 +80,7 @@ taller-rust/
 | `historial` | mide un repo git: commits, autores y ficheros con más movimiento | raíz |
 | `vulnerabilidades` | escáner estático de patrones inseguros por severidad | raíz |
 | `plugins` | núcleo de plugins: registro, dependencias, ejecución aislada y métricas | raíz |
+| `escenarios` | calculadora de escenarios de ingresos (no un pronóstico) | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
