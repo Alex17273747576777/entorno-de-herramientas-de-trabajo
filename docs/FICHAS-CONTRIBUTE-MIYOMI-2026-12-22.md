@@ -69,3 +69,35 @@ Un fork entra como candidato solo si: (a) tiene releases propias, (b) su README 
 ## 4 · Cómo enviarlas
 
 Por `https://miyomi.app/contribute` (Turnstile) o, si se pide, por issue en `miyomiorg/Miyomi`. Cada envío admite notas para el administrador (aquí van las anomalías). **Nada enviado todavía.**
+
+---
+
+## 5 · Segunda revisión (2026-12-22): decisiones del dueño y medidas nuevas
+
+Tras la lista completa de reglas del servidor de Discord y las indicaciones del dueño:
+
+### Reglas de Discord que afectan al catálogo (las demás son de conducta)
+
+- **§3.4-3.5:** Miyomi solo da soporte a su directorio y a su app; no a apps de terceros.
+- **§3.1-3.2:** prohibido compartir o recomendar contenido pirateado o fuentes no autorizadas.
+- **§3.3:** no se recomiendan extensiones o repositorios que no estén listados oficialmente.
+- **§4.3:** aparecer en Miyomi **no** implica afiliación ni respaldo.
+- **§1.5:** el inglés es el idioma de las discusiones públicas (nuestros issues van en inglés).
+- **§5.3:** crítica constructiva y respetuosa.
+Las demás reglas (privacidad, NSFW, spam, moderación) rigen la conducta en Discord, no la admisión de recursos.
+
+### Decisiones del dueño registradas
+
+- **Excluir** `mihon_img_upscale`, `mihon-eink` y `mihon-harmony`.
+- **Incluir** `Nessu` como caso ejemplar.
+
+### Lo que dicen las medidas de hoy (para que el registro sea completo)
+
+| Repo | Releases | Commits 6 meses | README | Lectura |
+|---|---:|---:|---|---|
+| HaoweiLi97/mihon_img_upscale | **53** | **524** | Mejora de imagen con Vulkan GPU, NPU Qualcomm/MediaTek y giro de página | Muy activo y original: la exclusión es una **decisión**, no un resultado del filtro |
+| paperjin/mihon-eink | 4 | 116 | Lector optimizado para E-Ink (Boox, Hisense, reMarkable…) | Activo: la exclusión es una **decisión** |
+| zsyou/mihon-harmony | 6 | **6** | Rama no oficial para HarmonyOS (en chino) | El más débil por actividad; exclusión defendible, aunque no supera los 6 meses de inactividad |
+| churchesyt/Nessu | **1** | **349** | Fork de Komikku con un rastreador para títulos manuales | **Corrijo mi veredicto anterior**: sí tiene release (mi «sin release» venía de que `releases/latest` da 404) y está muy activo |
+
+**Conclusión honesta:** las medidas respaldan la inclusión de Nessu, y no respaldan por sí solas la exclusión de `mihon_img_upscale` ni de `mihon-eink`. Se aplican como decisión del dueño y así quedan anotadas; si en el futuro se pregunta por qué se excluyeron, la respuesta debe ser «decisión» y no «no cumplían».
