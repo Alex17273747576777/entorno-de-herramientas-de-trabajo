@@ -71,3 +71,10 @@ Medido con `curl` y un UA de navegador:
 - **Pública 50.937 · privada 50.810 · Meta 47.060**: las tres **VERDE** con el mínimo real (50.000 / 50.000 / máximo 48.000).
 - Ya no hay VENTANA: la pieza se cierra completa con lecturas propias atribuidas (18 canciones estudiadas entre fuentes externas y lecturas propias), sin relleno.
 - Rama `fork/06-cierre`, último commit con las tres variantes corregidas. El árbol del original sigue sin tocarse.
+
+## Incidencia de MusicBrainz (2026-12-22)
+
+- Aviso recibido: HTTP 503 en el chequeo de disponibilidad.
+- Comprobado a mano (3 intentos): **503, 200, 503**. El servicio está degradado de forma intermitente, no caído del todo. La página de estado (`status.musicbrainz.org`) no responde desde aquí (HTTP 000).
+- La automatización `aut_29d84eb7e001320nGHY1zs5vj5` se endureció: 5 reintentos por chequeo, aviso solo tras **2 chequeos consecutivos fallidos** (~16 h) y aviso de recuperación cuando vuelve. Así un 503 pasajero no genera ruido y una interrupción prolongada sí avisa.
+- Mientras dure la inestabilidad, la 06 puede seguir con Genius o Deezer; MusicBrainz se usa solo para lo que ya está verificado.
