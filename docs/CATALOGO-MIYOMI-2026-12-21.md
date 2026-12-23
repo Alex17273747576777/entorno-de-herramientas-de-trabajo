@@ -60,6 +60,8 @@ Este cuadro no ejecuta nada: es análisis estático de texto. No mide cobertura 
 ## 4 · Propuestas derivadas
 
 ### P-1 · OCR de página en ShinKu (reutilizando ML Kit)
+
+**RETIRADA el 23-dic:** ShinKu ya tiene OCR on-device (`TextRecognitionInteractor.kt`, verificado en `1866d8e`). Mi búsqueda de la palabra «ocr» no lo encontró porque el código usa «TextRecognition». No se propone.
 - **Referencia:** Yomihon («Mihon but with OCR») y Kototoro (14 ficheros con `ocr`).
 - **Medición:** ShinKu tiene **ML Kit en 10 ficheros** pero **ninguna mención de OCR** (`\bocr\b` = 0).
 - **Propuesta:** reconocimiento de texto en la página visible, con selección, copiar, traducir (el pipeline de traducción ya existe) y accesibilidad. Todo on-device.
@@ -68,6 +70,8 @@ Este cuadro no ejecuta nada: es análisis estático de texto. No mide cobertura 
 - **Éxito:** copiar el texto de una página real sin salir del lector.
 
 ### P-2 · Exportar un capítulo a PDF en ShinKu
+
+**HECHA upstream el 23-dic:** ShinKu 2.8.13-preview.1 incluye `data/export/ChapterPdfExporter.kt` (issue #95). No hay nada que proponer.
 - **Referencia:** Kihon y Kototoro (`PdfDocument` en 3 ficheros).
 - **Medición:** ShinKu: `pdf` 0, `PdfDocument` 0.
 - **Propuesta:** exportar el capítulo (o la biblioteca) a PDF con `android.graphics.pdf.PdfDocument`, sin dependencia nueva, respetando orden y calidad de página, con metadatos (título, capítulo, fecha).
