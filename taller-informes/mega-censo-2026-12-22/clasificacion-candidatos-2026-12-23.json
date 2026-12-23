@@ -1,0 +1,698 @@
+{
+ "fecha": "2026-12-23",
+ "candidatos_totales": 416,
+ "clasificados": [
+  {
+   "repo": "luqmanfadlli/NuvioMobile-Enhanced",
+   "clase": "proyecto propio",
+   "estrellas": 1038,
+   "push": "2026-12-22",
+   "dias": 1,
+   "release": "1.0.0\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "An unofficial fork of <a href=\"https://github.com/NuvioMedia/NuvioMobile\">Nuvio ",
+   "resumen": "upstream and adds the features and platform polish on top of it. Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on e",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream",
+    "personal",
+    "experimental"
+   ],
+   "readme_bytes": 31151
+  },
+  {
+   "repo": "yesnt10/NuvioMobile-Enhanced",
+   "clase": "inactivo",
+   "estrellas": 366,
+   "push": "2026-09-02",
+   "dias": 112,
+   "release": "enhanced-v0.4.13-build117\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "A community-maintained, polished build of NuvioMobile with a stronger focus on p",
+   "resumen": "Overview NuvioMobile Enhanced is our tuned fork of NuvioMobile, built to keep pace with upstream while adding the kind of polish that makes the app feel more deliberate in day-to-d",
+   "senales": [
+    "fork",
+    "features",
+    "upstream"
+   ],
+   "readme_bytes": 6036
+  },
+  {
+   "repo": "HaoweiLi97/mihon_img_upscale",
+   "clase": "proyecto propio",
+   "estrellas": 281,
+   "push": "2026-12-09",
+   "dias": 14,
+   "release": "v1.3.24\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Mihon_img_upscale",
+   "resumen": "English | [简体中文](README.zh-CN.md) A [Mihon](https://github.com/mihonapp/mihon) fork with AI image enhancement, Vulkan GPU acceleration, Qualcomm and MediaTek NPU backends, and book",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream"
+   ],
+   "readme_bytes": 8187
+  },
+  {
+   "repo": "homelessbrian/NuvioPlusIPTV-Mobile",
+   "clase": "proyecto propio",
+   "estrellas": 132,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "1.1.0\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "Nuvio + IPTV Mobile",
+   "resumen": "Live TV, Sports, On Demand, Music and videos, all in one app for your phone **Everything in Nuvio Mobile, plus everything IPTV.** A Live TV guide, a Sports hub that finds every gam",
+   "senales": [
+    "based on",
+    "features",
+    "changes",
+    "upstream",
+    "unstable"
+   ],
+   "readme_bytes": 32896
+  },
+  {
+   "repo": "Saud-97/TachiyomiS97",
+   "clase": "proyecto propio",
+   "estrellas": 126,
+   "push": "2026-08-01",
+   "dias": 144,
+   "release": "v1.7.5\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "Jays2Kings/tachiyomiJ2K",
+   "titulo": ">[!WARNING]",
+   "resumen": "Development of TachiyomiS97 will be significantly reduced going forward due to the slower pace of development of TachiyomiJ2K, which this project is based on. I am now focusing dev",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "experimental"
+   ],
+   "readme_bytes": 4784
+  },
+  {
+   "repo": "CreepsoOff/NuvioDesktop-Unofficial",
+   "clase": "proyecto propio",
+   "estrellas": 125,
+   "push": "2026-07-04",
+   "dias": 172,
+   "release": "0.2.6\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "A desktop media app for Windows, macOS, and Linux.",
+   "resumen": "Browse, organize, and play media from sources you add. About",
+   "senales": [
+    "fork",
+    "features"
+   ],
+   "readme_bytes": 4511
+  },
+  {
+   "repo": "DavidVamaiotu/NuvioMobile-Reshaped",
+   "clase": "proyecto propio",
+   "estrellas": 122,
+   "push": "2026-12-20",
+   "dias": 3,
+   "release": "1.1.0-beta.3-autosync.2\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "The Android phone and tablet edition of <a href=\"https://github.com/DavidVamaiot",
+   "resumen": "Adds subtitle AutoSync, seek previews and buffering, volume boost, pill navigation and Live TV. [Download](https://github.com/DavidVamaiotu/NuvioMobile-Reshaped/releases/latest) · ",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream"
+   ],
+   "readme_bytes": 4386
+  },
+  {
+   "repo": "CrissZollo/NuvioStreamingTV",
+   "clase": "inactivo",
+   "estrellas": 103,
+   "push": "2026-02-23",
+   "dias": 303,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "> [!WARNING]",
+   "resumen": "> # No longer being developed > ## please go to link below for The continued development",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 6660
+  },
+  {
+   "repo": "zainamery/hakuneko",
+   "clase": "sin acceso",
+   "evidencia": "404 o límite de API"
+  },
+  {
+   "repo": "zoga2o3-ops/Nuvio-One-M",
+   "clase": "proyecto propio",
+   "estrellas": 102,
+   "push": "2026-12-22",
+   "dias": 1,
+   "release": "1.1.0-beta10\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "Nuvio One M",
+   "resumen": "**Movies and shows, music, live TV, sports, OneTube and WireGuard VPN in one app for Android phones and tablets.** [What is it](#what-is-it) · [What you get](#what-you-get) · [Inst",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream",
+    "personal"
+   ],
+   "readme_bytes": 12144
+  },
+  {
+   "repo": "m-tky/koreader-tategumi",
+   "clase": "proyecto propio",
+   "estrellas": 93,
+   "push": "2026-12-19",
+   "dias": 4,
+   "release": "v2026.10.1\n",
+   "licencia": "AGPL-3.0",
+   "fork_de": "koreader/koreader",
+   "titulo": "koreader-tategumi",
+   "resumen": "**English** | [日本語](#日本語) **KOReader fork for Japanese vertical text (縦書き) and right-to-left manga.**",
+   "senales": [
+    "fork",
+    "features",
+    "upstream",
+    "personal"
+   ],
+   "readme_bytes": 18625
+  },
+  {
+   "repo": "wushuo894/komga-cn",
+   "clase": "inactivo",
+   "estrellas": 86,
+   "push": "2026-04-19",
+   "dias": 248,
+   "release": "v1.21.3\n",
+   "licencia": "MIT",
+   "fork_de": "gotson/komga",
+   "titulo": "![app icon](https://github.com/gotson/komga/raw/master/.github/readme-images/app",
+   "resumen": "在原版基础上对 MOBI 格式的漫画 做了支持 修复了中文 EPUB 问题",
+   "senales": [],
+   "readme_bytes": 1295
+  },
+  {
+   "repo": "IllusionElements/Tachiyomi",
+   "clase": "inactivo",
+   "estrellas": 69,
+   "push": "2024-02-03",
+   "dias": 1054,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "jobobby04/TachiyomiSY",
+   "titulo": "![app icon](./.github/readme-images/app-icon.png)TachiyomiSY",
+   "resumen": "Tachiyomi is a free and open source manga reader for Android 6.0 and above. This version of Tachiyomi, TachiyomiSY was based off TachiyomiAZ. This version is meant to push forward ",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 5971
+  },
+  {
+   "repo": "sam-reza/Github-Store",
+   "clase": "inactivo",
+   "estrellas": 51,
+   "push": "2025-12-14",
+   "dias": 374,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "komi-store/komi-store",
+   "titulo": "Github Store is a cross‑platform “play store” for GitHub releases.",
+   "resumen": "It discovers repositories that ship real installable binaries and lets you install the latest release in one click. ---",
+   "senales": [
+    "fork",
+    "based on",
+    "features"
+   ],
+   "readme_bytes": 10907
+  },
+  {
+   "repo": "tachimanga/Tachidesk-Server",
+   "clase": "revisar",
+   "estrellas": 45,
+   "push": "2026-07-15",
+   "dias": 161,
+   "release": "-",
+   "licencia": "MPL-2.0",
+   "fork_de": "Suwayomi/Suwayomi-Server",
+   "titulo": "Table of Content",
+   "resumen": "- [What is Tachidesk?](#what-is-tachidesk) - [Tachidesk client projects](#tachidesk-client-projects)",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 10660
+  },
+  {
+   "repo": "joyeli/Yakuyomi",
+   "clase": "proyecto propio",
+   "estrellas": 45,
+   "push": "2026-12-21",
+   "dias": 2,
+   "release": "v0.23.0\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Yakuyomi",
+   "resumen": "**A manga reader with on-device AI translation.** English ｜ [中文](README_zh.md)",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 30017
+  },
+  {
+   "repo": "CrepeTF/Takoyomi",
+   "clase": "inactivo",
+   "estrellas": 43,
+   "push": "2022-06-25",
+   "dias": 1642,
+   "release": "3.2.7\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "jobobby04/TachiyomiSY",
+   "titulo": "![app icon](./.github/readme-images/icon-small.png)Takoyomi",
+   "resumen": "Tachiyomi is a free and open source manga reader for Android 6.0 and above. Takoyomi is a fork of TachiyomiSY which aims to implement UI changes which TachiyomiSY did or have not. ",
+   "senales": [
+    "fork",
+    "changes"
+   ],
+   "readme_bytes": 1277
+  },
+  {
+   "repo": "mrcanelas/aiolivetv",
+   "clase": "proyecto propio",
+   "estrellas": 42,
+   "push": "2026-12-16",
+   "dias": 7,
+   "release": "v1.10.0\n",
+   "licencia": "AGPL-3.0",
+   "fork_de": "Viren070/AIOStreams",
+   "titulo": "Combine playlists, TV guides and live addons. Review your channels, choose your ",
+   "resumen": "What is AIOLiveTV? AIOLiveTV is an open-source Live TV aggregator for [Stremio](https://www.stremio.com/), adapted from [AIOStreams](https://github.com/Viren070/AIOStreams). It bri",
+   "senales": [
+    "changes",
+    "personal"
+   ],
+   "readme_bytes": 18877
+  },
+  {
+   "repo": "quicklywilliam/ereader",
+   "clase": "inactivo",
+   "estrellas": 36,
+   "push": "2025-07-31",
+   "dias": 510,
+   "release": "-",
+   "licencia": "AGPL-3.0",
+   "fork_de": "koreader/koreader",
+   "titulo": "The eReader Project",
+   "resumen": "eReader is an open source client application for read it later services (currently just Instapaper). eReader is based on KOReader, so it works with Kobo/Kindle/etc. eReader is desi",
+   "senales": [
+    "based on",
+    "features"
+   ],
+   "readme_bytes": 3974
+  },
+  {
+   "repo": "AryanMir15/cloudcache",
+   "clase": "proyecto propio",
+   "estrellas": 31,
+   "push": "2026-12-19",
+   "dias": 4,
+   "release": "v4.11.0\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "recloudstream/cloudstream",
+   "titulo": "CloudStream",
+   "resumen": "**⚠️ Warning: By default, this app doesn't provide any video sources; you have to install extensions to add functionality to the app.** Table of Contents:",
+   "senales": [
+    "features",
+    "personal"
+   ],
+   "readme_bytes": 4798
+  },
+  {
+   "repo": "xkana-shii/komikku",
+   "clase": "proyecto propio",
+   "estrellas": 29,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "v1.28.7\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "komikku-app/komikku",
+   "titulo": "*Requires Android 8.0 or higher.*",
+   "resumen": "> This fork WILL eventually break your library. Either have the auto backups on or don't use it. No support will be given.",
+   "senales": [
+    "fork",
+    "personal"
+   ],
+   "readme_bytes": 1828
+  },
+  {
+   "repo": "kazemcodes/IReader",
+   "clase": "inactivo",
+   "estrellas": 27,
+   "push": "2026-06-18",
+   "dias": 188,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "IReaderorg/IReader",
+   "titulo": "📖 IReader - Open Source Reader App for Android & Desktop",
+   "resumen": "**The best free and open-source reader app for novels, light novels, and web novels** [Download APK](https://github.com/IReaderorg/IReader/releases) • [Website](https://ireaderorg.",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 7413
+  },
+  {
+   "repo": "Sozo-app/sozo",
+   "clase": "revisar",
+   "estrellas": 27,
+   "push": "2026-11-14",
+   "dias": 39,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "professorDeveloper/sozo",
+   "titulo": "Please Note: This repo may have moved..",
+   "resumen": "Films, series, anime, manga and novels — in one app. Android, TV, iOS and desktop. &nbsp;",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 14623
+  },
+  {
+   "repo": "Fxy6969/Stremio-Plus",
+   "clase": "inactivo",
+   "estrellas": 25,
+   "push": "2026-06-06",
+   "dias": 200,
+   "release": "v26.0.1-HOTFIX\n",
+   "licencia": "MIT",
+   "fork_de": "REVENGE977/stremio-enhanced",
+   "titulo": "Stremio Plus",
+   "resumen": "**Stremio Plus** is a feature-rich Electron desktop client for Stremio. It wraps [Stremio Web](https://web.stremio.com/) with a full plugin and theme system, Discord Rich Presence,",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 7893
+  },
+  {
+   "repo": "Zykrave/aniyomi-Kuro",
+   "clase": "inactivo",
+   "estrellas": 25,
+   "push": "2026-08-13",
+   "dias": 132,
+   "release": "v1.0.0\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "aniyomiorg/aniyomi",
+   "titulo": "Kuro",
+   "resumen": "A modern, redesigned media library manager and player for Android. About",
+   "senales": [
+    "fork",
+    "features"
+   ],
+   "readme_bytes": 2408
+  },
+  {
+   "repo": "Jays2Kings/Neko",
+   "clase": "inactivo",
+   "estrellas": 25,
+   "push": "2021-08-30",
+   "dias": 1941,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "nekomangaorg/Neko",
+   "titulo": "Neko",
+   "resumen": "--- ---",
+   "senales": [
+    "fork",
+    "features"
+   ],
+   "readme_bytes": 2914
+  },
+  {
+   "repo": "mis0suppe/mihon-ds",
+   "clase": "proyecto propio",
+   "estrellas": 24,
+   "push": "2026-06-30",
+   "dias": 176,
+   "release": "v0.1.1\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Mihon DS",
+   "resumen": "Dual-Screen Fork of Mihon A specialized fork of [Mihon](https://mihon.app) optimized for devices with secondary physical displays (like the AYN Thor, AYANEO Flip DS, and external m",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 4086
+  },
+  {
+   "repo": "Kdroidwin/extensions",
+   "clase": "proyecto propio",
+   "estrellas": 22,
+   "push": "2026-08-01",
+   "dias": 144,
+   "release": "20260325\n",
+   "licencia": null,
+   "fork_de": "keiyoushi/extensions",
+   "titulo": "Keiyoushi Extensions",
+   "resumen": "Please give the repo a :star: Usage",
+   "senales": [
+    "fork"
+   ],
+   "readme_bytes": 1154
+  },
+  {
+   "repo": "Hynf5/Hitori",
+   "clase": "proyecto propio",
+   "estrellas": 21,
+   "push": "2026-12-20",
+   "dias": 3,
+   "release": "v9.3.2\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "Kotatsu-Redo/Kotatsu-Redo",
+   "titulo": "> [!IMPORTANT]",
+   "resumen": "> **[Hitori](https://github.com/Hynf5/Hitori) is a fork of [Kotatsu-Redo](https://github.com/Kotatsu-Redo/Kotatsu-Redo).** >",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 4349
+  },
+  {
+   "repo": "paradox-kush/TuvoraMobile",
+   "clase": "proyecto propio",
+   "estrellas": 21,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "v1.30.1\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "One media app for your phone, tablet and Apple TV.",
+   "resumen": "IPTV • Live TV guide • Sports Centre • Your own media servers • One account, every screen About",
+   "senales": [
+    "fork",
+    "features",
+    "upstream"
+   ],
+   "readme_bytes": 5861
+  },
+  {
+   "repo": "Tokyonth/moru-app",
+   "clase": "inactivo",
+   "estrellas": 21,
+   "push": "2025-05-06",
+   "dias": 596,
+   "release": "-",
+   "licencia": "AGPL-3.0",
+   "fork_de": "miru-project/miru-app",
+   "titulo": "**简体中文** | [English](README-en.md) | [日本語](README-ja.md) | [うちなーぐち](README-ryu.m",
+   "resumen": "Moru - 重构了Runtime，优化原Miru内存资源占用过高",
+   "senales": [
+    "fork"
+   ],
+   "readme_bytes": 1941
+  },
+  {
+   "repo": "ByteFlipper-58/book-story",
+   "clase": "proyecto propio",
+   "estrellas": 20,
+   "push": "2026-12-21",
+   "dias": 2,
+   "release": "v1.7.0\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "Acclorite/book-story",
+   "titulo": "<p align=\"center\">EverBook</p>",
+   "resumen": "<p align=\"center\">Material3 Book Reader for Android</p> <p align=\"center\">Overview</p>",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 9452
+  },
+  {
+   "repo": "mbpictures/NuvioMobile",
+   "clase": "proyecto propio",
+   "estrellas": 20,
+   "push": "2026-12-17",
+   "dias": 6,
+   "release": "v1.0.0\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "A modern media hub for Android and iOS built with Kotlin Multiplatform and Compo",
+   "resumen": "Stremio addon ecosystem • Cross-platform > **Unofficial Fork Notice**",
+   "senales": [
+    "fork",
+    "features",
+    "upstream"
+   ],
+   "readme_bytes": 4693
+  },
+  {
+   "repo": "edo198320/NuvioMobile",
+   "clase": "inactivo",
+   "estrellas": 18,
+   "push": "2026-06-07",
+   "dias": 199,
+   "release": "0.1.23\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "A modern media hub for Android and iOS built with Kotlin Multiplatform and Compo",
+   "resumen": "Stremio addon ecosystem • Cross-platform About",
+   "senales": [
+    "fork",
+    "features"
+   ],
+   "readme_bytes": 4354
+  },
+  {
+   "repo": "topgatechstudent/NuvioMacOS",
+   "clase": "inactivo",
+   "estrellas": 18,
+   "push": "2026-04-02",
+   "dias": 265,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "Native macOS port of Nuvio built with Mac Catalyst.",
+   "resumen": "This project is still in its early stages. Most of the development effort so far has gone into getting the application to build successfully. The KSPlayer video player UI has been ",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 627
+  },
+  {
+   "repo": "mannu691/TachiyomiSY",
+   "clase": "inactivo",
+   "estrellas": 18,
+   "push": "2024-07-08",
+   "dias": 898,
+   "release": "release\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "jobobby04/TachiyomiSY",
+   "titulo": "![app icon](./.github/readme-images/app-icon.png)TachiyomiSY + Auto Translations",
+   "resumen": "TachiyomiSY is a free and open source manga reader for Android 6.0 and above. This version of TachiyomiSY, has a feature to automaticaly translate chapters on download This Projeec",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 3295
+  },
+  {
+   "repo": "yuzono/manga-repo",
+   "clase": "revisar",
+   "estrellas": 18,
+   "push": "2026-08-18",
+   "dias": 127,
+   "release": "-",
+   "licencia": null,
+   "fork_de": "keiyoushi/extensions",
+   "titulo": "Keiyoushi Extensions",
+   "resumen": "Please give the repo a :star: Usage",
+   "senales": [
+    "fork"
+   ],
+   "readme_bytes": 1154
+  },
+  {
+   "repo": "Radhe-9126/CloudX",
+   "clase": "proyecto propio",
+   "estrellas": 18,
+   "push": "2026-10-12",
+   "dias": 72,
+   "release": "v1.0.3\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "recloudstream/cloudstream",
+   "titulo": "CloudX",
+   "resumen": "> ⚡ A performance-focused fork of CloudStream with improved branding, UI polish, and continuous enhancements. **Current Version:** **v1.0.1**",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 2425
+  },
+  {
+   "repo": "fastweedcat/Tachidesk",
+   "clase": "inactivo",
+   "estrellas": 17,
+   "push": "2021-06-26",
+   "dias": 2006,
+   "release": "-",
+   "licencia": "MPL-2.0",
+   "fork_de": "Suwayomi/Suwayomi-Server",
+   "titulo": "Tachidesk",
+   "resumen": "A free and open source manga reader that runs extensions built for [Tachiyomi](https://tachiyomi.org/). Tachidesk is an independent Tachiyomi compatible software and is **not a For",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 6299
+  },
+  {
+   "repo": "farfromrefug/koma",
+   "clase": "proyecto propio",
+   "estrellas": 17,
+   "push": "2026-09-09",
+   "dias": 105,
+   "release": "v1.3.9\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Koma [App](#)",
+   "resumen": "Full-featured comics reader Discover and read comics, Bds, but also manga, webtoons, and more – easier than ever on your Android device.",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 4313
+  }
+ ]
+}
