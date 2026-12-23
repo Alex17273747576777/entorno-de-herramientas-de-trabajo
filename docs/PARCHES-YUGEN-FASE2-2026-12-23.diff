@@ -1,0 +1,137 @@
+--- /data/user/0/ai.antialp/files/usr/tmp/parches/orig/GithubSignIn.kt	2026-12-23 14:06:55.760755655 -0400
++++ android/app/src/main/kotlin/org/koitharu/kotatsu/sync/backend/github/GithubSignIn.kt	2026-12-23 17:11:22.576756315 -0400
+@@ -5,6 +5,7 @@
+ import org.koitharu.kotatsu.sync.backend.SyncProvider
+ import org.koitharu.kotatsu.sync.backend.SecretStore
+ import org.koitharu.kotatsu.sync.domain.SyncRepository
++import org.koitharu.kotatsu.sync.domain.SyncApiException
+ import javax.inject.Inject
+ import javax.inject.Singleton
+ 
+@@ -70,6 +71,27 @@
+ 		finish(token)
+ 	}
+ 
++	/**
++	 * Alternative to the device flow: paste a personal access token (classic or fine-grained).
++	 * It is validated against /user and then the same provisioning as the device flow runs, which
++	 * is what really checks the repository permission. The token is stored encrypted (SecretStore)
++	 * and never logged.
++	 */
++	suspend fun signInWithToken(token: String) {
++		val limpio = token.trim()
++		if (limpio.isEmpty()) throw GithubSignInException("Paste a token first")
++		try {
++			api.user(limpio)
++		} catch (e: SyncApiException) {
++			throw GithubSignInException(mensajeDeTokenFallido(e.code, e.message))
++		}
++		try {
++			finish(limpio)
++		} catch (e: SyncApiException) {
++			throw GithubSignInException(mensajeDeTokenFallido(e.code, e.message))
++		}
++	}
++
+ 	private suspend fun finish(token: String) {
+ 		// Provision first: a public name clash must fail before anything is stored.
+ 		val (user, _) = provisioner.ensure(token)
+@@ -80,5 +102,13 @@
+ 	private companion object {
+ 
+ 		const val SCOPE = "repo"
++
++		/** Message for a failed token: names the missing permission, never the token. */
++		internal fun mensajeDeTokenFallido(codigo: Int, detalle: String?): String = when (codigo) {
++			401 -> "GitHub rejected the token (401). Check it or create a new one."
++			403 -> "The token lacks permission to create or write the repository (403)." + (detalle?.let { " $it" } ?: "")
++			404 -> "The token cannot see the repository (404)."
++			else -> "GitHub answered $codigo" + (detalle?.let { ": $it" } ?: "")
++		}
+ 	}
+ }
+--- /data/user/0/ai.antialp/files/usr/tmp/parches/orig/SyncSettingsViewModel.kt	2026-12-23 14:06:55.828755655 -0400
++++ android/app/src/main/kotlin/org/koitharu/kotatsu/sync/ui/SyncSettingsViewModel.kt	2026-12-23 17:11:22.584756315 -0400
+@@ -148,6 +148,22 @@
+ 		}
+ 	}
+ 
++	/** Paste-a-token path: the same end result as the device flow, without the code. */
++	fun signInWithGithubToken(token: String) {
++		githubJob?.cancel()
++		githubJob = launchJob(Dispatchers.Default) {
++			try {
++				githubSignIn.signInWithToken(token)
++			} catch (e: kotlinx.coroutines.CancellationException) {
++				throw e
++			} catch (e: Exception) {
++				events.call(SyncEvent.Error(e.message ?: e.javaClass.simpleName))
++				return@launchJob
++			}
++			onSignedIn()
++		}
++	}
++
+ 	fun cancelGithubSignIn() {
+ 		githubJob?.cancel()
+ 		githubChallenge.value = null
+--- /data/user/0/ai.antialp/files/usr/tmp/parches/orig/SyncProviderUi.kt	2026-12-23 14:06:55.892755655 -0400
++++ android/app/src/main/kotlin/org/koitharu/kotatsu/sync/ui/SyncProviderUi.kt	2026-12-23 17:11:22.588756315 -0400
+@@ -90,6 +90,45 @@
+ 	)
+ }
+ 
++/** Paste a personal access token instead of approving a device code; it is never shown again. */
++@Composable
++internal fun GithubTokenDialog(
++	onConnect: (String) -> Unit,
++	onUseCode: () -> Unit,
++	onDismiss: () -> Unit,
++) {
++	var token by rememberSaveable { mutableStateOf("") }
++	AlertDialog(
++		onDismissRequest = onDismiss,
++		title = { Text(stringResource(R.string.sync_github_token)) },
++		text = {
++			Column {
++				OutlinedTextField(
++					value = token,
++					onValueChange = { token = it },
++					label = { Text(stringResource(R.string.sync_github_token_label)) },
++					visualTransformation = PasswordVisualTransformation(),
++					singleLine = true,
++				)
++				Spacer(Modifier.height(12.dp))
++				Text(
++					text = stringResource(R.string.sync_github_token_hint),
++					style = MaterialTheme.typography.bodySmall,
++					color = MaterialTheme.colorScheme.onSurfaceVariant,
++				)
++			}
++		},
++		confirmButton = {
++			TextButton(onClick = { onConnect(token) }, enabled = token.isNotBlank()) {
++				Text(stringResource(R.string.sync_github_token_connect))
++			}
++		},
++		dismissButton = {
++			TextButton(onClick = onUseCode) { Text(stringResource(R.string.sync_github_token_use_code)) }
++		},
++	)
++}
++
+ /** Address, user and password of a WebDAV server; the password is kept encrypted once connected. */
+ @Composable
+ internal fun WebDavDialog(
+--- /data/user/0/ai.antialp/files/usr/tmp/parches/orig/strings.xml	2026-12-23 14:06:55.960755655 -0400
++++ android/app/src/main/res/values/strings.xml	2026-12-23 17:11:22.608756315 -0400
+@@ -1905,4 +1905,9 @@
+     <string name="onboarding_import_anime_summary">Import your anime library, episode progress, history and tracking from Anikku or a compatible legacy Aniyomi backup.</string>
+     <string name="onboarding_import_manga">Tachiyomi / Mihon</string>
+     <string name="onboarding_import_manga_summary">Import your manga library and reading progress.</string>
++    <string name="sync_github_token">Use a personal access token</string>
++    <string name="sync_github_token_label">Token</string>
++    <string name="sync_github_token_hint">A classic token needs the «repo» scope; a fine-grained one needs Contents read/write on the deepsync-sync repository. It is stored encrypted on this device and is never shown again.</string>
++    <string name="sync_github_token_connect">Connect</string>
++    <string name="sync_github_token_use_code">Use a code instead</string>
+ </resources>
