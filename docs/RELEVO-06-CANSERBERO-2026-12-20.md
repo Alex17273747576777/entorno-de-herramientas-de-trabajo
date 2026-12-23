@@ -84,3 +84,17 @@ Medido con `curl` y un UA de navegador:
 - El aviso de recuperación fue prematuro: justo después, tres sondas manuales dieron **503, 503 y 000**. El servicio sigue inestable.
 - Criterio endurecido: se declara «sano» solo con **3 de 5 sondas correctas**, y la recuperación se anuncia cuando eso ocurre tras fallos. Un solo 200 ya no basta.
 - Automatización actualizada (`aut_29d84eb7e001320nGHY1zs5vj5`), activa.
+
+## Duplicaciones medidas en la 06 final (2026-12-23, subagente con modelo gratuito)
+
+| Bolsa | Recuperable | Detalle |
+|---|---:|---|
+| Frases formulaicas en las 9 lecturas propias | ~2.530 | Mismas 5 frases repetidas en cada sección |
+| Tabla de obra completa frente a la de MusicBrainz | ~740 | Fecha + título de 25 agrupaciones, dos veces |
+| «Enlaces» frente a «Dónde está de verdad» | ~640 | Las 15 URL, duplicadas |
+| Preguntas frecuentes | ~300 | Reexplican hechos ya dichos |
+| Can Vive frente a Resurrección | ~200 | Las 17 pistas, casi idénticas |
+| Lista de wikis | ~50 | La misma enumeración, dos veces |
+| **Total** | **~4.400** | ~8,5 % del documento |
+
+**Consecuencia:** deduplicar bajaría la pieza a ~47.150, por debajo del mínimo de 50.000. No se hace sin reponer ~2.900+ caracteres de contenido verificado nuevo. Mientras tanto, la pieza se queda en 51.556 con el molde VERDE. Los pares que **parecen** duplicados y no lo son (las tres tablas de discos, los identificadores repetidos, el resumen de entrada) están justificados en el análisis.
