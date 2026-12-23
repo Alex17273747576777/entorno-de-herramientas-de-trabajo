@@ -9,11 +9,14 @@ unslothai/unsloth,5
 thevolecitor/beatboss,5
 grayjay-sources/grayjay-sources.github.io,5
 viren070/aiostreams,5
+fmhy/fmhy-safeguard,4
 get-iplayer/get_iplayer,4
 samidyfr/virgil,4
 qarmin/czkawka,4
 snozxyx/tatakai,4
 julmik647/sweet-tv-no-login,4
+tichau/fileconverter,3
+fmhy/fmhyfilterlist,3
 chatboxai/chatbox,3
 saddam213/amuseai,3
 tldraw/tldraw,3
@@ -33,7 +36,6 @@ heroic-games-launcher/heroicgameslauncher,3
 fuzzygrim/yamtrack,3
 neutraltone/awesome-stock-resources,3
 lgg/awesome-keepass,3
-fmhy/fmhy-safeguard,3
 vladimiry/electronmail,3
 arkenfox/user.js,3
 cloverhackycolor/cloverbootloader,3
@@ -48,6 +50,11 @@ vrienstudios/anime-dl,3
 typetype-video/typetype,3
 qbittorrent/qbittorrent,3
 mpv-player/mpv,3
+vord1080/clipboard2file,2
+daijro/clipboard2file-chrome,2
+livecontainer/livecontainer,2
+livecontainermirror/livecontainer,2
+adguardteam/adguardextra,2
 google/generative-ai-docs,2
 sillytavern/sillytavern,2
 cherryhq/cherry-studio-app,2
@@ -288,7 +295,6 @@ libreddit/libreddit-instances,2
 fmhy/bookmarks,2
 ublockorigin/uassets,2
 ajayyy/sponsorblock,2
-fmhy/fmhyfilterlist,2
 adguardteam/adguardsdnsfilter,2
 balzack/databag,2
 unredacted/freesocks-control-plane,2
@@ -333,6 +339,9 @@ wotakumoe/wotaku,2
 kevcui/animepahe-dl,2
 sportarr/sportarr,2
 vega-org/vega-desktop,2
+bepass-org/oblivion,1
+dessant/buster-client,1
+xp-technologies-dev/userscript,1
 composiohq/awesome-claude-skills,1
 behisecc/awesome-claude-skills,1
 lugia19/claude-usage-extension,1
@@ -1305,7 +1314,6 @@ xevrion/hatchzip,1
 fhanau/efficient-compression-tool,1
 ouch-org/ouch,1
 upx/upx,1
-tichau/fileconverter,1
 p2r3/convert,1
 docling-project/docling,1
 jgm/pandoc,1
@@ -2196,8 +2204,6 @@ catppuccin/userstyles,1
 darkreader/darkreader,1
 rneomy/auto-tab-discard,1
 tabwrangler/tabwrangler,1
-vord1080/clipboard2file,1
-daijro/clipboard2file-chrome,1
 philc/vimium,1
 brookhong/surfingkeys,1
 infokiller/web-search-navigator,1
@@ -3459,8 +3465,6 @@ theresonanceteam/trollapps,1
 donato-fiore/trolldecrypt,1
 frizzlem/sideinstaller,1
 nab138/iloader,1
-livecontainer/livecontainer,1
-livecontainermirror/livecontainer,1
 spananide/spanani-store,1
 nyamisty/altserver-linux,1
 claration/feather,1
@@ -3970,7 +3974,6 @@ stephenlb/twitch-tv-obs-subtitles,1
 seventv/chatterino7,1
 mxfia19/twitchunblock-web,1
 mikeyaworski/twitch-lurker,1
-adguardteam/adguardextra,1
 younesaassila/ttv-lol-pro,1
 arthurbolsoni/purple-adblock,1
 alyoshavasilieva/luminous-ttv,1

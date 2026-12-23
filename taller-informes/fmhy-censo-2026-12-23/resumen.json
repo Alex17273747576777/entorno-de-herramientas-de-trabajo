@@ -2,27 +2,27 @@
  "fecha": "2026-12-23",
  "repo": "/data/user/0/ai.antialp/files/home/projects/fmhy-edit",
  "ficheros_md": 195,
- "enlaces_totales": 31058,
- "urls_unicas": 28079,
- "dominios_unicos": 16415,
- "internos": 2792,
- "externos": 28266,
+ "enlaces_totales": 31128,
+ "urls_unicas": 28122,
+ "dominios_unicos": 16421,
+ "internos": 2801,
+ "externos": 28327,
  "top_dominios": [
   [
    "github.com",
-   5636
+   5648
   ],
   [
    "reddit.com",
-   1197
+   1198
   ],
   [
    "fmhy.net",
-   934
+   940
   ],
   [
    "discord.gg",
-   904
+   905
   ],
   [
    "discord.com",
@@ -34,7 +34,7 @@
   ],
   [
    "rentry.co",
-   275
+   276
   ],
   [
    "play.google.com",
@@ -42,19 +42,19 @@
   ],
   [
    "i.imgur.com",
-   154
+   157
+  ],
+  [
+   "i.ibb.co",
+   140
   ],
   [
    "x.com",
    140
   ],
   [
-   "i.ibb.co",
-   136
-  ],
-  [
    "gitlab.com",
-   131
+   132
   ],
   [
    "apps.apple.com",
@@ -86,7 +86,7 @@
   ],
   [
    "addons.mozilla.org",
-   60
+   68
   ]
  ],
  "top_urls": [
@@ -154,7 +154,7 @@
  "catalogo_apps": 186,
  "catalogo_con_repo": 171,
  "catalogo_repos_en_fmhy": 40,
- "fmhy_repos_fuera_del_catalogo": 4770,
+ "fmhy_repos_fuera_del_catalogo": 4773,
  "fmhy_repos_fuera_top": [
   [
    "fmhy/edit",
@@ -197,6 +197,10 @@
    5
   ],
   [
+   "fmhy/fmhy-safeguard",
+   4
+  ],
+  [
    "get-iplayer/get_iplayer",
    4
   ],
@@ -217,23 +221,19 @@
    4
   ],
   [
+   "tichau/fileconverter",
+   3
+  ],
+  [
+   "fmhy/fmhyfilterlist",
+   3
+  ],
+  [
    "chatboxai/chatbox",
    3
   ],
   [
    "saddam213/amuseai",
-   3
-  ],
-  [
-   "tldraw/tldraw",
-   3
-  ],
-  [
-   "podverse/podverse",
-   3
-  ],
-  [
-   "spicetify/cli",
    3
   ]
  ],

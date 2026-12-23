@@ -40,8 +40,7 @@ def main(repo: str, catalogo: str, salida: str) -> int:
     docs = sorted((raiz / 'docs').rglob('*.md'))
     entradas = []
     for f in docs:
-        if '.vitepress' in f.parts:
-            continue
+        # se incluye .vitepress: sus notas son contenido enlazado desde el wiki
         seccion = ''
         en_codigo = False
         for n, linea in enumerate(f.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
