@@ -78,3 +78,9 @@ Medido con `curl` y un UA de navegador:
 - Comprobado a mano (3 intentos): **503, 200, 503**. El servicio está degradado de forma intermitente, no caído del todo. La página de estado (`status.musicbrainz.org`) no responde desde aquí (HTTP 000).
 - La automatización `aut_29d84eb7e001320nGHY1zs5vj5` se endureció: 5 reintentos por chequeo, aviso solo tras **2 chequeos consecutivos fallidos** (~16 h) y aviso de recuperación cuando vuelve. Así un 503 pasajero no genera ruido y una interrupción prolongada sí avisa.
 - Mientras dure la inestabilidad, la 06 puede seguir con Genius o Deezer; MusicBrainz se usa solo para lo que ya está verificado.
+
+## MusicBrainz · 23-dic
+
+- El aviso de recuperación fue prematuro: justo después, tres sondas manuales dieron **503, 503 y 000**. El servicio sigue inestable.
+- Criterio endurecido: se declara «sano» solo con **3 de 5 sondas correctas**, y la recuperación se anuncia cuando eso ocurre tras fallos. Un solo 200 ya no basta.
+- Automatización actualizada (`aut_29d84eb7e001320nGHY1zs5vj5`), activa.
