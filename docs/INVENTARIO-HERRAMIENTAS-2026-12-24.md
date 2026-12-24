@@ -8,12 +8,12 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | Estado | Piezas |
 |---|---:|
 | COPIA DE PROYECTO | 46 |
-| SIN PAR | 31 |
-| CON PAR | 24 |
+| SIN PAR | 29 |
+| CON PAR | 25 |
 | ENVOLTURA/ENTORNO | 12 |
 | SUITE (oraculo Python) | 7 |
+| EN CURSO | 3 |
 | SIN PAR · taller-cargo | 3 |
-| EN CURSO | 2 |
 | INFRA | 2 |
 | PARCIAL | 1 |
 | Demo de bindings | 1 |
@@ -29,7 +29,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/porton.py | 119 |  | no |  |
 | equipo/habilidades/habilidades.py | 135 |  | no |  |
 | habilidades/comparar.py | 145 |  | no | local: compara repos Kotlin en disco; candidata pura |
-| habilidades/verificar_perfil.py | 155 |  | no |  |
 | taller-herramientas/censo-fmhy.py | 175 |  | no |  |
 | taller-herramientas/generar-censo-appteka-md.py | 181 |  | no |  |
 | habilidades/kit/reanudar.py | 187 |  | no |  |
@@ -46,7 +45,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller/verificar_enlaces.py | 99 |  | SI |  |
 | taller-herramientas/hora_mundial.py | 99 |  | SI | red HTTP + getprop |
 | taller-herramientas/empujar_por_api.py | 105 |  | SI |  |
-| equipo/habilidades/verificar.py | 112 |  | SI |  |
 | taller/empujar_carpeta.py | 113 |  | SI |  |
 | taller-herramientas/generar-mega-censo.py | 123 |  | SI |  |
 | taller-herramientas/verificar_enlaces.py | 123 |  | SI |  |
@@ -63,7 +61,8 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | herramienta | lineas | par_rust | red | nota |
 |---|---|---|---|---|
-| habilidades/localizar_riesgo.py | 63 | localizar_riesgo | no | subagente DeepSeek 24-dic |
+| equipo/habilidades/verificar.py | 112 | verificar | SI | subagente 24-dic |
+| habilidades/verificar_perfil.py | 155 | verificar_perfil | no | subagente 24-dic |
 | taller-herramientas/generar-indice-publicaciones.py | 97 | generar_indice_publicaciones | no | subagente Hy4.1 24-dic |
 
 ## PARCIAL
@@ -80,6 +79,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/pruebas-descubiertas.py | 56 | pruebas_descubiertas | no | migrada 24-dic-2026: salida identica, tests 4/4, ~3x |
 | bin/trasladar-issues.py | 98 | trasladar_issues | SI |  |
 | armeria/herramientas/ojo.py | 373 | ojo | SI |  |
+| habilidades/localizar_riesgo.py | 63 | localizar_riesgo | no | migrada 24-dic (DeepSeek): paridad byte a byte normal/--todas/sin-args, 9/9 tests, ~14x en fixture |
 | lib/auditoria.py | 52 | medir_pieza | no | biblioteca del par medir-pieza |
 | lib/medicion.py | 72 | medir_pieza | no | biblioteca del par medir-pieza |
 | taller/clasificar_arbol.py | 45 | clasificar_arbol | no |  |

@@ -18,14 +18,14 @@ equipo/habilidades/guard.py,python,210,,SIN PAR,no,
 equipo/habilidades/habilidades.py,python,135,,SIN PAR,no,
 equipo/habilidades/porton.py,python,119,,SIN PAR,no,
 equipo/habilidades/test_guard.py,python,99,,SUITE (oraculo Python),no,no es herramienta migrable
-equipo/habilidades/verificar.py,python,112,,SIN PAR,SI,
+equipo/habilidades/verificar.py,python,112,verificar,EN CURSO,SI,subagente 24-dic
 equipo/habilidades/verificar_issues.py,python,194,,SIN PAR,no,
 habilidades/comparar.py,python,145,,SIN PAR,no,local: compara repos Kotlin en disco; candidata pura
 habilidades/kit/anotaciones.py,python,138,,SIN PAR,SI,
 habilidades/kit/idiosincrasia.py,python,184,,SIN PAR,SI,
 habilidades/kit/reanudar.py,python,187,,SIN PAR,no,
-habilidades/localizar_riesgo.py,python,63,localizar_riesgo,EN CURSO,no,subagente DeepSeek 24-dic
-habilidades/verificar_perfil.py,python,155,,SIN PAR,no,
+habilidades/localizar_riesgo.py,python,63,localizar_riesgo,CON PAR,no,"migrada 24-dic (DeepSeek): paridad byte a byte normal/--todas/sin-args, 9/9 tests, ~14x en fixture"
+habilidades/verificar_perfil.py,python,155,verificar_perfil,EN CURSO,no,subagente 24-dic
 kit/clonar.py,python,103,,SIN PAR,no,
 kit/entorno.py,python,301,,SIN PAR,no,
 kit/reanudar.py,python,187,,SIN PAR,no,
