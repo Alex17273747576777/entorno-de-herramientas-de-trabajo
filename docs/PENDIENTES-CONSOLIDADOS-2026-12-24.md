@@ -142,3 +142,7 @@ Comprobación por tipos, sin valores: las exportaciones adjuntas ya contenían �
 ≥1 clave `sk-or-`. Acción del dueño: revocar/rotar cada uno en su plataforma y reemitir solo en
 el almacén local de credenciales fuera del repo (`~/.config/credenciales/`, 0600, ya existente
 según lista 12-dic J1), nunca en chats ni en git.
+**Decisión del dueño (24-dic):** no revocar hasta completar todo el trabajo. Queda registrada
+como riesgo aceptado por el dueño; la recomendación de revocar al cerrar se mantiene y ningún
+valor se almacena aquí. La reconstrucción byte a byte de ambas exportaciones quedó en
+`docs/CONTEXTO-RECONSTRUIDO-2026-12-24.md` (2.681 líneas, 0 secretos verificados).
