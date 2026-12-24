@@ -124,3 +124,21 @@ Sin roturas estáticas de compilación evidentes (símbolos e imports verificado
 **Siguiente paso (Pipeline 3 paso 3, Flint):** copia de respaldo en `$TMPDIR`, corregir Y2–Y4,
 cablear Y1 siguiendo el patrón de `GithubCodeDialog`, tests para Y5/Y6; sin `git init` ni commit
 hasta restaurar la historia desde `Project-DeepSync/Yugen` (decisión de base pendiente).
+
+## 7 · Contexto público consolidado del mensaje del dueño (24-dic) — sin secretos
+
+Repos de colaboración (URLs públicas). Ya documentados en el workspace: Suwayomi-Tsumiru,
+AniZen, Kototoro, hyoukan, Shinku, Miyorare, Yugen, NuvioMobile, katsuyori/Reikai y los índices
+`manga-extensoes`/`anime-extensoes`/`novel-extensoes` de ProjectNox-org. **Nuevos para el
+workspace** (no aparecían en `docs/`): `AnantPlay/android`, `RavenmireLAbs/Mikozora-anime`,
+`anshdeepofficial1/AniDash`, `varunsalian/debrify` — quedan registrados como contexto para las
+auditorías por tandas (G3), no como validados.
+
+**No almacenado a propósito:** correos, teléfono, contraseñas y tokens (GitHub fine-grained y
+clásico, GitLab, Codeberg) venían en el mensaje y en exportaciones anteriores. Por la política del
+repo y de seguridad no se escriben en docs, memoria ni commits. Estado: **expuestos = comprometidos
+hasta revocarlos y rotarlos** (ver §2-P6 para la clave OpenRouter, misma clase de problema).
+Comprobación por tipos, sin valores: las exportaciones adjuntas ya contenían ≥1 token `ghp_` y
+≥1 clave `sk-or-`. Acción del dueño: revocar/rotar cada uno en su plataforma y reemitir solo en
+el almacén local de credenciales fuera del repo (`~/.config/credenciales/`, 0600, ya existente
+según lista 12-dic J1), nunca en chats ni en git.
