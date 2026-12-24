@@ -20,7 +20,7 @@ equipo/habilidades/porton.py,python,119,,SIN PAR,no,
 equipo/habilidades/test_guard.py,python,99,,SUITE (oraculo Python),no,no es herramienta migrable
 equipo/habilidades/verificar.py,python,112,verificar,EN CURSO,SI,subagente 24-dic
 equipo/habilidades/verificar_issues.py,python,194,,SIN PAR,no,
-habilidades/comparar.py,python,145,,SIN PAR,no,local: compara repos Kotlin en disco; candidata pura
+habilidades/comparar.py,python,145,comparar_kotlin,CON PAR,no,"migrada 24-dic (principal): autoprueba y fixture identicos, 6/6 tests, ~14x"
 habilidades/kit/anotaciones.py,python,138,,SIN PAR,SI,
 habilidades/kit/idiosincrasia.py,python,184,,SIN PAR,SI,
 habilidades/kit/reanudar.py,python,187,,SIN PAR,no,
@@ -86,7 +86,7 @@ taller-herramientas/empujar_carpeta.py,python,166,,SIN PAR,SI,
 taller-herramientas/empujar_por_api.py,python,105,,SIN PAR,SI,
 taller-herramientas/escanear_linaje.py,python,101,escanear_linaje,CON PAR,no,
 taller-herramientas/generar-censo-appteka-md.py,python,181,,SIN PAR,no,
-taller-herramientas/generar-indice-publicaciones.py,python,97,generar_indice_publicaciones,EN CURSO,no,subagente Hy4.1 24-dic
+taller-herramientas/generar-indice-publicaciones.py,python,97,generar_indice_publicaciones,CON PAR,no,"migrada 24-dic (Hy4.1, reverificada): paridad salvo 1 linea documentada, 5/5 tests"
 taller-herramientas/generar-mega-censo.py,python,123,,SIN PAR,SI,
 taller-herramientas/generar_variantes.py,python,187,generar_variantes,CON PAR,SI,
 taller-herramientas/hora_mundial.py,python,99,,SIN PAR · taller-cargo,SI,red HTTP + getprop
