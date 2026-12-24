@@ -1,0 +1,130 @@
+herramienta,tipo,lineas,par_rust,estado,red,nota
+bin/checkpoint.sh,bin,37,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+bin/compuerta-canal-y-mision.py,bin,141,compuerta_canal,PARCIAL,no,verificar alcance: canal y mision vs solo canal
+bin/medir-pieza,bin,84,medir_pieza,CON PAR,no,Python + lib/medicion.py + lib/auditoria.py
+bin/preparar-espacio-trabajo.sh,bin,75,,ENVOLTURA/ENTORNO,SI,shell de entorno; candidata solo si crece logica
+bin/preparar-gradle.sh,bin,42,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+bin/pruebas-descubiertas.py,bin,56,pruebas_descubiertas,CON PAR,no,"migrada 24-dic-2026: salida identica, tests 4/4, ~3x"
+bin/trasladar-issues.py,bin,98,trasladar_issues,CON PAR,SI,
+armeria/herramientas/ojo.py,python,373,ojo,CON PAR,SI,
+entorno/buscar-v2.py,python,98,,SIN PAR,SI,
+entorno/medir-velocidad.py,python,83,,SIN PAR,SI,
+entorno/medir.py,python,83,,SIN PAR,SI,
+equipo/habilidades/cierre.py,python,252,,SIN PAR,no,
+equipo/habilidades/escanear.py,python,245,,SIN PAR,no,
+equipo/habilidades/espejar.py,python,199,,SIN PAR,SI,
+equipo/habilidades/gh.py,python,229,,SIN PAR,SI,
+equipo/habilidades/guard.py,python,210,,SIN PAR,no,
+equipo/habilidades/habilidades.py,python,135,,SIN PAR,no,
+equipo/habilidades/porton.py,python,119,,SIN PAR,no,
+equipo/habilidades/test_guard.py,python,99,,SUITE (oraculo Python),no,no es herramienta migrable
+equipo/habilidades/verificar.py,python,112,,SIN PAR,SI,
+equipo/habilidades/verificar_issues.py,python,194,,SIN PAR,no,
+habilidades/comparar.py,python,145,,SIN PAR,no,local: compara repos Kotlin en disco; candidata pura
+habilidades/kit/anotaciones.py,python,138,,SIN PAR,SI,
+habilidades/kit/idiosincrasia.py,python,184,,SIN PAR,SI,
+habilidades/kit/reanudar.py,python,187,,SIN PAR,no,
+habilidades/localizar_riesgo.py,python,63,localizar_riesgo,EN CURSO,no,subagente DeepSeek 24-dic
+habilidades/verificar_perfil.py,python,155,,SIN PAR,no,
+kit/clonar.py,python,103,,SIN PAR,no,
+kit/entorno.py,python,301,,SIN PAR,no,
+kit/reanudar.py,python,187,,SIN PAR,no,
+kit/validar_workflows.py,python,116,,SIN PAR · taller-cargo,no,requiere parser YAML
+lib/__init__.py,python,3,,INFRA,no,
+lib/auditoria.py,python,52,medir_pieza,CON PAR,no,biblioteca del par medir-pieza
+lib/medicion.py,python,72,medir_pieza,CON PAR,no,biblioteca del par medir-pieza
+proyectos/biblioteca-masiva/mediciones/compatibilidad_esquema_tabs.py,python,54,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/biblioteca-masiva/mediciones/medida_sql.py,python,34,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/biblioteca-masiva/mediciones/validar_migracion.py,python,64,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/biblioteca-masiva/validar_sql.py,python,60,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/auditar-referencias.py,python,536,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/comprobar_entorno.py,python,131,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/latido.py,python,506,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/equipo/herramientas/guard.py,python,192,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/equipo/herramientas/tokens.py,python,90,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/auditar_releases.py,python,136,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/censo_apk.py,python,102,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/preparar_firma.py,python,123,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/test_censo_apk.py,python,101,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/test_preparar_firma.py,python,79,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/gltools-reborn/herramientas/verificar_version.py,python,84,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/kisara/comparar.py,python,162,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/kisara/comprobar_tests.py,python,111,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/kisara/localizar_riesgo.py,python,68,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/guarda_lote.py,python,307,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/test_cierre_editorial.py,python,74,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/test_guarda_lote.py,python,118,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/test_manual_coverage.py,python,51,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/test_vara_bandita.py,python,105,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita/manual-v0.0.1/vara_bandita.py,python,231,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita-archivo/reestructura-idiomas/casa-sellada-2026-11-15/autoprueba.py,python,150,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita-archivo/reestructura-idiomas/derivar_plataformas.py,python,128,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita-archivo/reestructura-idiomas/vara.py,python,652,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/la-bandita-archivo/reestructura-idiomas/vara_idiomas.py,python,81,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/01-censar-catalogo-appteka.py,python,154,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/07-diff-de-censos.py,python,280,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/auditar_diseno_generico.py,python,692,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/shinku-harness/run.py,python,56,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+taller/clasificar_arbol.py,python,45,clasificar_arbol,CON PAR,no,
+taller/doctor.py,python,98,doctor,CON PAR,SI,
+taller/empujar_carpeta.py,python,113,,SIN PAR,SI,
+taller/empujar_por_api.py,python,77,,SIN PAR,SI,
+taller/inventario_entorno.py,python,112,inventario_entorno,CON PAR,SI,
+taller/ojo_indices.py,python,114,ojo,CON PAR,SI,duplicado de taller-herramientas/ojo_indices.py
+taller/verificar_enlaces.py,python,99,,SIN PAR,SI,
+taller-herramientas/__init__.py,python,2,,INFRA,no,
+taller-herramientas/anotar_emojis.py,python,51,anotar_emojis,CON PAR,no,
+taller-herramientas/censo-ecosistema.py,python,164,,SIN PAR,SI,
+taller-herramientas/censo-fmhy.py,python,175,,SIN PAR,no,
+taller-herramientas/censo_robusto.py,python,168,,SIN PAR,SI,
+taller-herramientas/clasificar_arbol.py,python,52,clasificar_arbol,CON PAR,no,
+taller-herramientas/clasificar_enlaces_meta.py,python,115,clasificar_enlaces_meta,CON PAR,SI,
+taller-herramientas/comparar.py,python,175,,SIN PAR · taller-cargo,SI,red/API GitHub; decision previa: taller-cargo
+taller-herramientas/consultar_forja.py,python,127,consulta,CON PAR,SI,consultar_forja vive en consulta.rs
+taller-herramientas/doctor.py,python,97,doctor,CON PAR,SI,
+taller-herramientas/empujar_carpeta.py,python,166,,SIN PAR,SI,
+taller-herramientas/empujar_por_api.py,python,105,,SIN PAR,SI,
+taller-herramientas/escanear_linaje.py,python,101,escanear_linaje,CON PAR,no,
+taller-herramientas/generar-censo-appteka-md.py,python,181,,SIN PAR,no,
+taller-herramientas/generar-indice-publicaciones.py,python,97,generar_indice_publicaciones,EN CURSO,no,subagente Hy4.1 24-dic
+taller-herramientas/generar-mega-censo.py,python,123,,SIN PAR,SI,
+taller-herramientas/generar_variantes.py,python,187,generar_variantes,CON PAR,SI,
+taller-herramientas/hora_mundial.py,python,99,,SIN PAR · taller-cargo,SI,red HTTP + getprop
+taller-herramientas/inventario_entorno.py,python,112,inventario_entorno,CON PAR,SI,
+taller-herramientas/ojo_indices.py,python,115,ojo,CON PAR,SI,ojo_indices vive en ojo.rs
+taller-herramientas/portero-taller.py,python,116,portero_taller,CON PAR,SI,
+taller-herramientas/recortar_meta.py,python,80,recortar_meta,CON PAR,no,
+taller-herramientas/revisar_contenido.py,python,300,revisar_contenido,CON PAR,no,
+taller-herramientas/tests/test_censo_robusto.py,python,161,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tests/test_revisar_contenido.py,python,75,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tests/test_validar_publicacion.py,python,155,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tonos_200.py,python,213,tonos_200,CON PAR,no,
+taller-herramientas/validar_publicacion.py,python,220,validar_publicacion,CON PAR,no,
+taller-herramientas/verificar_enlaces.py,python,123,,SIN PAR,SI,
+taller-rust/red-bindings/pruebas/demo.py,python,42,,Demo de bindings,no,"prueba de red-bindings, no herramienta del taller"
+tests/pruebas.py,python,71,,SUITE (oraculo Python),no,no es herramienta migrable
+tests/test_espacio_trabajo.py,python,50,,SUITE (oraculo Python),no,no es herramienta migrable
+tests/test_pruebas_descubiertas.py,python,59,,SUITE (oraculo Python),no,no es herramienta migrable
+entorno/gh-credential.sh,shell,10,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+entorno/restaurar-toolchain-kotlin.sh,shell,83,,ENVOLTURA/ENTORNO,SI,shell de entorno; candidata solo si crece logica
+equipo/habilidades/arranque.sh,shell,37,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+equipo/habilidades/montar_entorno.sh,shell,57,,ENVOLTURA/ENTORNO,SI,shell de entorno; candidata solo si crece logica
+proyectos/biblioteca-masiva/vigilar-frentes.sh,shell,72,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/bajar-referencias.sh,shell,158,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/preparar-entorno-android.sh,shell,102,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/cero-X/herramientas/rearmar-git.sh,shell,209,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/comprobar-copias.sh,shell,201,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/equipo/herramientas/cerrar-turno.sh,shell,81,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/equipo/herramientas/montar_entorno.sh,shell,48,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/la-bandita-archivo/reestructura-idiomas/reaplicar-estructura.sh,shell,68,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/02-elegir-y-desmontar.sh,shell,60,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/03-cerrar-tramo.sh,shell,182,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/04-incidencias.sh,shell,100,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/06-auditar-publicado.sh,shell,145,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/normas-de-diseno/herramientas/06-auditar-reglas.sh,shell,104,,COPIA DE PROYECTO,no,fuera del taller; par en su origen si aplica
+proyectos/restaurar-toolchain-kotlin.sh,shell,66,,COPIA DE PROYECTO,SI,fuera del taller; par en su origen si aplica
+taller/sincronizar.sh,shell,79,,ENVOLTURA/ENTORNO,SI,shell de entorno; candidata solo si crece logica
+taller-herramientas/retomar.sh,shell,71,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+taller-herramientas/sincronizar.sh,shell,94,,ENVOLTURA/ENTORNO,SI,shell de entorno; candidata solo si crece logica
+taller-herramientas/vigilar-proceso.sh,shell,89,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
+taller-trabajo/reverificar.sh,shell,15,,ENVOLTURA/ENTORNO,no,shell de entorno; candidata solo si crece logica
