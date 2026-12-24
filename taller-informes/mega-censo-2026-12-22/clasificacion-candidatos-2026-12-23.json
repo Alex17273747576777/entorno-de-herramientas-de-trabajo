@@ -2063,6 +2063,691 @@
     "personal"
    ],
    "readme_bytes": 5040
+  },
+  {
+   "repo": "Anthony00q/Seanime_Esp",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-12-13",
+   "dias": 10,
+   "release": "v3.10.5\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "5rahim/seanime",
+   "titulo": "Si te gusta el proyecto, ¡deja una estrella en este y en el <a href=\"https://git",
+   "resumen": "--- ¿Qué es este fork?",
+   "senales": [
+    "fork",
+    "upstream",
+    "personal"
+   ],
+   "readme_bytes": 8855
+  },
+  {
+   "repo": "mangadventure/aidoku-sources",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2025-09-22",
+   "dias": 457,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "Aidoku-Community/sources",
+   "titulo": "Aidoku Community Sources",
+   "resumen": "This repository hosts unofficial sources maintained by community members that are installable in [Aidoku](https://github.com/Aidoku/Aidoku). Usage",
+   "senales": [],
+   "readme_bytes": 1708
+  },
+  {
+   "repo": "addynoven/NeonHub",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "v0.22.18.0-custom\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "Animetailapp/Animetail",
+   "titulo": "Neon Hub",
+   "resumen": "**Read manga and novels, watch anime, movies, TV and live TV, in one Android app.** An easy app for manga, novels, anime, movies, TV and live TV. Pick what you like, and it sets ev",
+   "senales": [
+    "changes",
+    "upstream"
+   ],
+   "readme_bytes": 8601
+  },
+  {
+   "repo": "OTAKUWeBer/Unyo",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2026-01-17",
+   "dias": 340,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "K3vinb5/unyo-app",
+   "titulo": "About Unyo",
+   "resumen": "**Unyo** is a desktop application (inspired from [Dantotsu](https://github.com/rebelonion/dantotsu)) where you can watch and read your favourite animes and mangas, it is fully inte",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 9290
+  },
+  {
+   "repo": "abhi-m-jith/QuickNovel",
+   "clase": "revisar",
+   "estrellas": 5,
+   "push": "2026-12-19",
+   "dias": 4,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "LagradOst/QuickNovel",
+   "titulo": "QuickNovel",
+   "resumen": "**English** | [Русский](README_RU.md) Adfree FOSS Android app for downloading novels. It also functions as an Epub reader.",
+   "senales": [
+    "features",
+    "personal"
+   ],
+   "readme_bytes": 2741
+  },
+  {
+   "repo": "Dxrmy/stremio-enhanced-chrome",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-12-20",
+   "dias": 3,
+   "release": "v1.2.1\n",
+   "licencia": "MIT",
+   "fork_de": "REVENGE977/stremio-enhanced",
+   "titulo": "Stremio Enhanced (Web)",
+   "resumen": "I ported the [Stremio Enhanced](https://github.com/REVENGE977/stremio-enhanced) desktop app to a Chrome extension so you don't have to run the heavy Electron app. It injects commun",
+   "senales": [
+    "changes"
+   ],
+   "readme_bytes": 2149
+  },
+  {
+   "repo": "SebastianMorel/AIOStream",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2025-05-09",
+   "dias": 593,
+   "release": "-",
+   "licencia": "MIT",
+   "fork_de": "Viren070/AIOStreams",
+   "titulo": "📦 Description",
+   "resumen": "AIOStreams consolidates multiple Stremio addons and debrid services into a single, easily configurable addon. It allows highly customisable filtering, sorting, and formatting of re",
+   "senales": [
+    "based on",
+    "features",
+    "upstream",
+    "personal"
+   ],
+   "readme_bytes": 8706
+  },
+  {
+   "repo": "driftywinds/extensions",
+   "clase": "revisar",
+   "estrellas": 5,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "-",
+   "licencia": null,
+   "fork_de": "keiyoushi/extensions",
+   "titulo": "Keiyoushi Extensions",
+   "resumen": "Please give the repo a :star: Usage",
+   "senales": [
+    "fork"
+   ],
+   "readme_bytes": 1154
+  },
+  {
+   "repo": "sqwu/github-store",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2026-01-26",
+   "dias": 331,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "komi-store/komi-store",
+   "titulo": "GitHub Store is a cross‑platform “play store” for GitHub releases.",
+   "resumen": "It discovers repositories that ship real installable binaries and lets you install, track, and update them across platforms from one place. ---",
+   "senales": [
+    "fork",
+    "based on",
+    "features"
+   ],
+   "readme_bytes": 14635
+  },
+  {
+   "repo": "mKonic/komikku",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-12-22",
+   "dias": 1,
+   "release": "v1.22.0\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "komikku-app/komikku",
+   "titulo": "*Requires Android 8.0 or higher.*",
+   "resumen": "Download *Requires Android 8.0 or higher.*",
+   "senales": [
+    "fork",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 4085
+  },
+  {
+   "repo": "NIyueeE/free-koodo-reader",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-08-30",
+   "dias": 115,
+   "release": "v3.0.6\n",
+   "licencia": "AGPL-3.0",
+   "fork_de": "koodo-reader/koodo-reader",
+   "titulo": "Free Koodo Reader",
+   "resumen": "A local-first, privacy-friendly fork of [Koodo Reader](https://github.com/koodo-reader/koodo-reader). It keeps the powerful cross-platform ebook reading experience while removing o",
+   "senales": [
+    "fork",
+    "based on",
+    "features"
+   ],
+   "readme_bytes": 3997
+  },
+  {
+   "repo": "Z3phyr1s/haruneko",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2026-06-08",
+   "dias": 198,
+   "release": "-",
+   "licencia": "Unlicense",
+   "fork_de": "manga-download/haruneko",
+   "titulo": "HakuNeko",
+   "resumen": ":toc: :toc-placement!:",
+   "senales": [
+    "based on"
+   ],
+   "readme_bytes": 2673
+  },
+  {
+   "repo": "FooIbar/mihon",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2025-08-03",
+   "dias": 507,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Mihon [App](#)",
+   "resumen": "Full-featured reader Discover and read manga, webtoons, comics, and more – easier than ever on your Android device.",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 4237
+  },
+  {
+   "repo": "Kokuuuuuun/Mihon-desktop",
+   "clase": "revisar",
+   "estrellas": 5,
+   "push": "2026-07-07",
+   "dias": 169,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "mihonapp/mihon",
+   "titulo": "Mihon Desktop",
+   "resumen": "A community desktop fork of [Mihon](https://github.com/mihonapp/mihon) Mihon Desktop is an independent, community-driven effort to bring the Mihon manga reader",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream"
+   ],
+   "readme_bytes": 3780
+  },
+  {
+   "repo": "OshekharO/miru-app",
+   "clase": "revisar",
+   "estrellas": 5,
+   "push": "2026-11-01",
+   "dias": 52,
+   "release": "-",
+   "licencia": "AGPL-3.0",
+   "fork_de": "miru-project/miru-app",
+   "titulo": "**English** | [简体中文](README-zh.md) | [日本語](README-ja.md) | [うちなーぐち](README-ryu.m",
+   "resumen": "Features - Support for `windows` and `android`",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 2924
+  },
+  {
+   "repo": "chrox/readest-app",
+   "clase": "revisar",
+   "estrellas": 5,
+   "push": "2026-11-05",
+   "dias": 48,
+   "release": "-",
+   "licencia": "AGPL-3.0",
+   "fork_de": "readest/readest",
+   "titulo": "[Readest][link-website] is an open-source ebook reader designed for immersive an",
+   "resumen": "Features Planned Features",
+   "senales": [
+    "features",
+    "personal"
+   ],
+   "readme_bytes": 18299
+  },
+  {
+   "repo": "Domakingo/AL-san",
+   "clase": "inactivo",
+   "estrellas": 5,
+   "push": "2026-06-22",
+   "dias": 184,
+   "release": "v3.1.3\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "zend10/AL-chan",
+   "titulo": "Features so far",
+   "resumen": "- Manage your anime and manga lists. - Support various types of scoring method and custom lists.",
+   "senales": [
+    "fork",
+    "based on",
+    "features"
+   ],
+   "readme_bytes": 1663
+  },
+  {
+   "repo": "weblate/Aidoku",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-12-20",
+   "dias": 3,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "Aidoku/Aidoku",
+   "titulo": "Aidoku",
+   "resumen": "A free and open source manga reading application for iOS and iPadOS. Features",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 805
+  },
+  {
+   "repo": "dyphire/Aidoku",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-12-10",
+   "dias": 13,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "Aidoku/Aidoku",
+   "titulo": "Aidoku",
+   "resumen": "A free and open source manga reading application for iOS, iPadOS, and macOS. Features",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 2606
+  },
+  {
+   "repo": "RepoDevil/Animetail2",
+   "clase": "inactivo",
+   "estrellas": 4,
+   "push": "2025-09-04",
+   "dias": 475,
+   "release": "-",
+   "licencia": "Apache-2.0",
+   "fork_de": "Animetailapp/Animetail",
+   "titulo": "Animetail [App](#)",
+   "resumen": "Full-featured player and reader, based on ~~Tachiyomi~~ Mihon. Discover and watch anime, cartoons, series, and more – easier than ever on your Android device.",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 5424
+  },
+  {
+   "repo": "san9-dunes/Neyon",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-07-08",
+   "dias": 168,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "AppFuton/Futon",
+   "titulo": "**Futon is a free and open-source manga reader for Android with built-in online ",
+   "resumen": "](https://discord.gg/9sqBHXhwzz) Main Features",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 7560
+  },
+  {
+   "repo": "dyphire/EhPanda",
+   "clase": "proyecto propio",
+   "estrellas": 4,
+   "push": "2026-10-15",
+   "dias": 69,
+   "release": "3.1.1\n",
+   "licencia": "MIT",
+   "fork_de": "EhPanda-Team/EhPanda",
+   "titulo": "Installation",
+   "resumen": "1. Get the ipa file from [Releases](https://github.com/EhPanda-Team/EhPanda/releases). 2. Use some software like [AltStore](https://altstore.io) to install the ipa file on your dev",
+   "senales": [],
+   "readme_bytes": 1512
+  },
+  {
+   "repo": "K1ngfish3r/lnreader",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-07-29",
+   "dias": 147,
+   "release": "-",
+   "licencia": "MIT",
+   "fork_de": "lnreader/lnreader",
+   "titulo": "LNReader is a free and open source light novel reader for Android, inspired by T",
+   "resumen": "Get the app from our <a href=\"https://github.com/lnreader/lnreader/releases\">releases page</a>. Plugins",
+   "senales": [],
+   "readme_bytes": 2629
+  },
+  {
+   "repo": "TJMolina/QuickNovel",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-12-22",
+   "dias": 1,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "LagradOst/QuickNovel",
+   "titulo": "QuickNovel",
+   "resumen": "**English** | [Русский](README_RU.md) Adfree FOSS Android app for downloading novels. It also functions as an Epub reader.",
+   "senales": [
+    "personal"
+   ],
+   "readme_bytes": 2470
+  },
+  {
+   "repo": "paregi12/NuvioMobile",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-12-07",
+   "dias": 16,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "NuvioMedia/NuvioMobile",
+   "titulo": "A free, open-source media app for your phone, your desktop, and the TV you alrea",
+   "resumen": "Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen. [Website](https://nuvio.tv) · [GitHub releases](http",
+   "senales": [],
+   "readme_bytes": 1745
+  },
+  {
+   "repo": "dragonx943/Usagi",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-11-28",
+   "dias": 25,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "UsagiApp/Usagi",
+   "titulo": "**[Usagi](#) is a free and open-source manga reader for Android™**",
+   "resumen": "Download Features",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 6558
+  },
+  {
+   "repo": "Gaisberg/AIOStreams",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-11-22",
+   "dias": 31,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "Viren070/AIOStreams",
+   "titulo": "AIOStreams consolidates multiple Stremio addons and debrid services - including ",
+   "resumen": "--- ✨ What is AIOStreams?",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 13812
+  },
+  {
+   "repo": "Tam-Taro/TaroX",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-10-05",
+   "dias": 79,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "Viren070/AIOStreams",
+   "titulo": "AIOStreams consolidates multiple Stremio addons and debrid services - including ",
+   "resumen": "--- ✨ What is AIOStreams?",
+   "senales": [
+    "features",
+    "upstream"
+   ],
+   "readme_bytes": 15455
+  },
+  {
+   "repo": "g0ldyy/AIOStreams",
+   "clase": "inactivo",
+   "estrellas": 4,
+   "push": "2026-01-09",
+   "dias": 348,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "Viren070/AIOStreams",
+   "titulo": "AIOStreams consolidates multiple Stremio addons and debrid services - including ",
+   "resumen": "--- ✨ What is AIOStreams?",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 13812
+  },
+  {
+   "repo": "RyanYuuki/Dartotsu",
+   "clase": "inactivo",
+   "estrellas": 4,
+   "push": "2025-08-17",
+   "dias": 493,
+   "release": "-",
+   "licencia": "NOASSERTION",
+   "fork_de": "aayush2622/Dartotsu",
+   "titulo": "Dartotsu",
+   "resumen": "**Dartotsu** is a complete rewrite of [Dantotsu](https://github.com/rebelonion/Dantotsu/) in Flutter. It's a hybrid [**AniList**](https://anilist.co/) and [**MyAnimeList**](https:/",
+   "senales": [
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 8828
+  },
+  {
+   "repo": "trkhanh/readium-desktop",
+   "clase": "inactivo",
+   "estrellas": 4,
+   "push": "2020-04-17",
+   "dias": 2441,
+   "release": "-",
+   "licencia": "BSD-3-Clause",
+   "fork_de": "edrlab/thorium-reader",
+   "titulo": "Thorium Reader",
+   "resumen": "Thorium Reader is an easy to use EPUB reading application for Windows 10/10S, MacOS and Linux. After importing e-books from a directory or OPDS feed, you'll be able to read on any ",
+   "senales": [
+    "based on",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 8677
+  },
+  {
+   "repo": "Shebyyy/animestream",
+   "clase": "proyecto propio",
+   "estrellas": 4,
+   "push": "2026-07-16",
+   "dias": 160,
+   "release": "v1.4.2\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "frostnova721/animestream",
+   "titulo": "animestream",
+   "resumen": "A Flutter project made to stream and download Anime with Anilist tracking. Tech Stack",
+   "senales": [
+    "changes"
+   ],
+   "readme_bytes": 4164
+  },
+  {
+   "repo": "gabialonso/ytm-rs-android",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-11-09",
+   "dias": 44,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "grapedjuice/ytm-rs",
+   "titulo": "> [!IMPORTANT]",
+   "resumen": "> This is an unofficial fork, not affiliated with ytm-rs or with Google. It is an > experimental pilot, written largely with an AI coding assistant, so expect rough",
+   "senales": [
+    "fork",
+    "upstream",
+    "experimental"
+   ],
+   "readme_bytes": 3742
+  },
+  {
+   "repo": "Daniel-Geron/ytm-rs-plus",
+   "clase": "proyecto propio",
+   "estrellas": 5,
+   "push": "2026-12-11",
+   "dias": 12,
+   "release": "ytm-rs-plus-0.4.2\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "grapedjuice/ytm-rs",
+   "titulo": "In this fork",
+   "resumen": "This fork adds three browser extensions' features to the app itself: - **uBlock Origin:** nothing to add. ytm-rs plays YouTube's audio streams directly and never asks for, shows or",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "changes",
+    "personal",
+    "experimental"
+   ],
+   "readme_bytes": 31705
+  },
+  {
+   "repo": "thanhhungtn1/ytm-rs-android",
+   "clase": "proyecto propio",
+   "estrellas": 4,
+   "push": "2026-12-23",
+   "dias": 0,
+   "release": "android-v0.2.1\n",
+   "licencia": "GPL-3.0",
+   "fork_de": "grapedjuice/ytm-rs",
+   "titulo": "> [!NOTE]",
+   "resumen": "> This repository is a **fork** of [grapedjuice/ytm-rs](https://github.com/grapedjuice/ytm-rs), the native Rust YouTube Music desktop client by [grapedjuice](https://github.com/gra",
+   "senales": [
+    "fork",
+    "features",
+    "changes",
+    "upstream"
+   ],
+   "readme_bytes": 19449
+  },
+  {
+   "repo": "Fiaxpico/Faxyomi",
+   "clase": "proyecto propio",
+   "estrellas": 4,
+   "push": "2026-10-28",
+   "dias": 56,
+   "release": "v9\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "jobobby04/TachiyomiSY",
+   "titulo": "![app icon](./.github/readme-images/app-icon.png)Faxyomi",
+   "resumen": "Mihon is a free and open source manga reader for Android 6.0 and above. This version of Mihon, TachiyomiSY was based off TachiyomiAZ. This version is meant to push forward in the w",
+   "senales": [
+    "fork",
+    "based on",
+    "features",
+    "changes"
+   ],
+   "readme_bytes": 6225
+  },
+  {
+   "repo": "nekojin116/NeKoharu",
+   "clase": "personal",
+   "estrellas": 4,
+   "push": "2026-10-30",
+   "dias": 54,
+   "release": "v0.85.3-N\n",
+   "licencia": "Apache-2.0",
+   "fork_de": "koharu-rs/koharu",
+   "titulo": "Koharu introduces a local-first workflow for manga translation, utilizing the po",
+   "resumen": "> [!NOTE] > Koharu runs its vision models and LLMs **locally** on your machine to keep your data private and secure.",
+   "senales": [
+    "fork",
+    "features",
+    "upstream",
+    "personal"
+   ],
+   "readme_bytes": 12749
+  },
+  {
+   "repo": "NoteBlockMR/koharu-AMD-GPU",
+   "clase": "revisar",
+   "estrellas": 4,
+   "push": "2026-07-17",
+   "dias": 159,
+   "release": "-",
+   "licencia": "GPL-3.0",
+   "fork_de": "koharu-rs/koharu",
+   "titulo": "Koharu introduces a local-first workflow for manga translation, utilizing the po",
+   "resumen": "Under the hood, Koharu uses [candle](https://github.com/huggingface/candle) and [llama.cpp](https://github.com/ggml-org/llama.cpp) for high-performance inference, with [Tauri](http",
+   "senales": [
+    "based on",
+    "features",
+    "upstream",
+    "experimental"
+   ],
+   "readme_bytes": 19932
+  },
+  {
+   "repo": "chrox/koreader",
+   "clase": "inactivo",
+   "estrellas": 4,
+   "push": "2017-12-03",
+   "dias": 3307,
+   "release": "-",
+   "licencia": "AGPL-3.0",
+   "fork_de": "koreader/koreader",
+   "titulo": "KOReader",
+   "resumen": "======== KOReader is a document viewer application, originally created for Kindle",
+   "senales": [
+    "features"
+   ],
+   "readme_bytes": 9398
+  },
+  {
+   "repo": "okooo5km/koreader",
+   "clase": "proyecto propio",
+   "estrellas": 4,
+   "push": "2026-11-29",
+   "dias": 24,
+   "release": "ui-v2026.07.1-20261127\n",
+   "licencia": "AGPL-3.0",
+   "fork_de": "koreader/koreader",
+   "titulo": "kindle-koreader-setup",
+   "resumen": "**一句话，让 AI 把你的 Kindle 配成 KOReader + 中文电纸书界面** 这是一个 [Agent Skill](https://skills.sh)，适用于 Claude Code、Codex、Cursor 等 AI 编程工具。装好以后接上 Kindle，对 AI 说一句话，它会判断你的设备状态，从越狱、防自动更新、安装 KOReader，",
+   "senales": [
+    "upstream"
+   ],
+   "readme_bytes": 6531
   }
  ]
 }
