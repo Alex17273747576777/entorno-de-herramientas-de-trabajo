@@ -8,12 +8,11 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | Estado | Piezas |
 |---|---:|
 | COPIA DE PROYECTO | 46 |
+| CON PAR | 29 |
 | SIN PAR | 28 |
-| CON PAR | 27 |
 | ENVOLTURA/ENTORNO | 12 |
 | SUITE (oraculo Python) | 7 |
 | SIN PAR · taller-cargo | 3 |
-| EN CURSO | 2 |
 | INFRA | 2 |
 | PARCIAL | 1 |
 | Demo de bindings | 1 |
@@ -56,13 +55,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/espejar.py | 199 |  | SI |  |
 | equipo/habilidades/gh.py | 229 |  | SI |  |
 
-## EN CURSO
-
-| herramienta | lineas | par_rust | red | nota |
-|---|---|---|---|---|
-| equipo/habilidades/verificar.py | 112 | verificar | SI | subagente 24-dic |
-| habilidades/verificar_perfil.py | 155 | verificar_perfil | no | subagente 24-dic |
-
 ## PARCIAL
 
 | herramienta | lineas | par_rust | red | nota |
@@ -77,8 +69,10 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/pruebas-descubiertas.py | 56 | pruebas_descubiertas | no | migrada 24-dic-2026: salida identica, tests 4/4, ~3x |
 | bin/trasladar-issues.py | 98 | trasladar_issues | SI |  |
 | armeria/herramientas/ojo.py | 373 | ojo | SI |  |
+| equipo/habilidades/verificar.py | 112 | verificar | SI | migrada 24-dic: arnes de paridad 13/13 identicos reverificado, 9/9 tests |
 | habilidades/comparar.py | 145 | comparar_kotlin | no | migrada 24-dic (principal): autoprueba y fixture identicos, 6/6 tests, ~14x |
 | habilidades/localizar_riesgo.py | 63 | localizar_riesgo | no | migrada 24-dic (DeepSeek): paridad byte a byte normal/--todas/sin-args, 9/9 tests, ~14x en fixture |
+| habilidades/verificar_perfil.py | 155 | verificar_perfil | no | migrada 24-dic: autoprueba+fixture identicos reverificados, 13/13 tests |
 | lib/auditoria.py | 52 | medir_pieza | no | biblioteca del par medir-pieza |
 | lib/medicion.py | 72 | medir_pieza | no | biblioteca del par medir-pieza |
 | taller/clasificar_arbol.py | 45 | clasificar_arbol | no |  |
