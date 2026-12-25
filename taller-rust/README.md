@@ -81,6 +81,10 @@ taller-rust/
 | `vulnerabilidades` | escáner estático de patrones inseguros por severidad | raíz |
 | `plugins` | núcleo de plugins: registro, dependencias, ejecución aislada y métricas | raíz |
 | `escenarios` | calculadora de escenarios de ingresos (no un pronóstico) | raíz |
+| `censo_fmhy` | censo completo de enlaces de FMHY (`docs/**/*.md`) con cruce al catálogo | raíz |
+| `comparar_arboles` | compara dos carpetas por contenido (SHA-256): igual, modificado, solo en A/B | raíz |
+| `generar_censo_appteka_md` | genera el censo filtrado de Appteka (Markdown) desde los JSON de la cosecha | raíz |
+| `guard` | guardián previo al push: credenciales, llaves sin cerrar y prosa donde va código | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |
@@ -95,8 +99,8 @@ taller-rust/
 
 ```bash
 pkg install rust git make        # rustc + cargo (los binarios de la raíz no necesitan más)
-cd taller-rust && make todo      # compila las 17 herramientas std-only
-cd taller-cargo && cargo build --locked   # las 7 de red, con crates fijados
+cd taller-rust && make todo      # compila las herramientas std-only de la raíz
+cd taller-cargo && cargo build --locked   # las de red, con crates fijados
 ```
 
 ## Ejemplos de uso
