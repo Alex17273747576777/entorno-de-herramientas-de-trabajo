@@ -8,14 +8,26 @@ taller-rust/taller-cargo/target/
 taller-rust/red-bindings/target/
 
 # Credenciales y llaves: jamás viajan al remoto (mandato del dueño).
+# Solo viven en el entorno local (p. ej. ~/.config/sesion/tokens.json, 600);
+# la CI solo consume variables desde sus entornos seguros (secrets del runner),
+# nunca valores escritos en el repo.
 .cerox-keys/
 **/.cerox-keys/
 .env
 .env.*
 tokens.txt
 tokens*.txt
+tokens.json
+**/tokens.json
+.config/
+.netrc
+id_rsa*
 *.pem
 *.key
+*.keystore
 *.p12
 *.pfx
 credentials*.json
+# Excepción expresa del dueño (2026-12-25): .coverage SÍ se versiona
+# (informe de cobertura escaneado: sin patrones de secreto).
+!.coverage
