@@ -1,0 +1,242 @@
+# HIPER LISTA DE PENDIENTES ACUMULADOS · 2026-12-24
+
+**Fuente principal:** `Reconstrucci_n_De_Contexto_Y_Pendientes_20261224_172259.md` (sección 4, L1779–L1836).
+**Convención de estados:** `[PENDIENTE]` · `[EN CURSO]` · `[COMPLETADO CON EVIDENCIA]` · `[NO VERIFICADO]` · `[BLOQUEADO]`.
+**Regla de honestidad:** todo punto sin evidencia comprobable se marca `[NO VERIFICADO]` con su causa.
+
+---
+
+## ÁREA A · La Bandita y publicaciones (guía, piezas, variantes y fuentes)
+
+- **[PENDIENTE]** Integrar la 4ª canción «De Mi Muerte» (28.580 car. en `$TMPDIR/fork-06.md`) al fichero compartido `~/projects/guia-bandita/publicaciones/06-canserbero.md` (27.784 car.) una vez coordinado con la rama original para no pisar ediciones paralelas. *(Fuente: [A113] L7103–L7115; estado parcial/sin fusionar.)*
+- **[PENDIENTE]** Investigar con fuentes citables (sin letra ni invención) y añadir las 27 canciones restantes de los álbumes «Vida» (17) y «Muerte» (14); hoy solo hay 4/31 investigadas («Es Épico», «Jeremías 17:5», «C'est la Mort», «De Mi Muerte»). *(Fuente: [U114]/[A112] L7081–L7085; [A113] L7114–L7120.)*
+- **[PENDIENTE]** Completar `06-canserbero.md` hasta ≥50.000 caracteres verificados (en disco compartido hay 27.784, faltan 22.216; en `$TMPDIR/fork-06.md` hay 28.580, faltan 21.420) y subir los cambios locales a `Alex17273747576777/guia-bandita` cuando esté VERDE. *(Sigue ROJO solo por C14 y sin push; [A102]–[A113] L6761–L7116.)*
+- **[PENDIENTE]** Completar las otras 3 piezas cortas en ROJO por C14 (mínimo 50.000 car., cada una con ~30.000 car. faltantes) y regenerar sus variantes META al cerrar:
+  - `06-canserbero-PRIVADA.md` (19.791 car.)
+  - `14-la-brujula-tranquila.md` (19.681 car.)
+  - `14-la-brujula-tranquila-PRIVADA.md` (19.796 car.)
+  *(No iniciadas; [U103]/[A101] L6709–L6728; [A110] L7018.)*
+- **[PENDIENTE]** Confirmar/resolver los pendientes del bloque entrelazado y `PENDIENTES-PRIORIZADOS-2026-12-17.md` que no se cerraron en esta sesión:
+  - Publicaciones `13–120` (#44; la `13` iniciada en [A10] L970–L972, resto pendiente).
+  - Corregir `05` Meta (enlaces `dispatchers.io` y listas atrasadas; [U6]/[A14] L840, L1122).
+  - Terminar `08` (~40.465 car. faltantes).
+  - Confirmar `09`/`10`.
+  - Regenerar variantes META/PRIVADA de listas restantes ([A8] L923, [A14] L1126).
+  - Adaptar tonos (`B7`).
+  - Mover 11 comentarios dentro de su carpeta en `publicaciones/` ([U6]/[A5]/[A14] L840, L1128).
+  - Restaurar/catalogar las `362–367` piezas viejas (#45).
+  - Guía pública completa de 65k+ (#47).
+  - Organización general de repos (#48).
+  - Índice `01–120` (#49).
+  - Cierre anterior (`3` lecciones, pieza `01`, lote `01–70`).
+  *(Nota: [A101] confirmó que las 17 META de las 51 publicaciones existentes ya estaban presentes; el resto no fue abordado ni re-verificado en A15–A113.)*
+- **[PENDIENTE]** Resolver la fuente perdida `la-bandita-archivo` (HTTP 404): no existe en GitHub ni copia local ([A24] L2194; [U27] L2220–L2225). Afecta a `verificar_enlaces` contra datos reales y al historial/copia de las piezas viejas (B9/B13). No resuelto (solo se probó `verificar_enlaces` con 2 fichas sintéticas en [A25]).
+
+---
+
+## ÁREA B · Bloque entrelazado `red-async` / bindings / fases 3–5 de Rust
+
+- **[COMPLETADO CON EVIDENCIA]** Terminar y probar los bindings C/Python de `red_bindings` — verificado el 2026-12-25: `make -C taller-rust/red-bindings pruebas` en verde (6 pruebas Rust + demo C con `gcc` + demo Python con `ctypes`).
+- **[PENDIENTE]** Documentar la medición de memoria por petición (~1.150 B/petición) — `A2` en [A14] L1108. *(No retomado.)*
+- **[PENDIENTE]** Ejecutar benchmarks comparativos completos Rust vs Python (fase 4) para todas las herramientas (solo se midieron `validar_publicacion`, `recortar_meta`, `anotar_emojis`, `clasificar_arbol`, `revisar_contenido`) e integrar binarios Rust en `retomar.sh`/`portero-taller.py` (fase 5) — `A3`/`A5` en [A14] L1109, L1111. *(No retomado.)*
+- **[PENDIENTE]** Documentación técnica completa pedida en [U7] (diagramas de arquitectura, despliegue, panel de seguimiento, revisiones cada 2 semanas) — `A7`–`A9` en [A14] L1113–L1115. *(Solo se crearon `README.md`, `CHANGELOG.md` y docs de auditoría/ecosistema/multimedia; no hay panel de seguimiento ni revisión bisemanal programada.)*
+- **[PENDIENTE]** Aclarar «15/16/17» (¿publicaciones o herramientas? [U7] L855; A10 [A14] L1116). *(Nunca aclarado.)*
+- **[PENDIENTE]** Revisar el trabajo de [A4]–[A7] y [A9]–[A13] interrumpido (`TOOL-UNCLOSED-AT-TURN-END`): revisión de políticas de Facebook ([U4]–[U6]/[U16]), `clasificar_enlaces.rs`, copia de archivo en proot, lectura de `Miyomi-original`, pet `whale_gen.py`/`pet_big.png`. *(Sin cierre explícito en el digest.)*
+
+---
+
+## ÁREA C · Ecosistema, ShinKu, Miyomi y colaboración externa
+
+- **[PENDIENTE]** Cerrar o decidir los 2 issues de `normas-de-diseno` (#1 procedimiento `06-auditar-publicado.sh`, #2 histórico `censo/AAAA-MM-DD.json`): actualmente están cerrados; falta verificar si cumplen su criterio o reabrirlos ([A89] L6188–L6191; [A90] L6230).
+- **[PENDIENTE]** Verificar si los 4 duplicados borrados de `ShinKu` (#5, #7, #8) y `AniZen` (#9) requieren comentario adicional en los hilos abiertos upstream (`Harrys-HQ/ShinKu#75` y `salmanbappi/AniZen#113`): se propuso comentar antes de borrar ([A87]/[A88] L6114, L6163), pero se borraron directamente sin constancia de haber comentado en #75 o #113 ([A90] L6210–L6227).
+- **[PENDIENTE]** Decidir/completar pendientes de ShinKu/Miyomi/AniZen heredados de [A14] L1139–L1147 y [U11]/[U15] (no ejecutados en [A15–A113]):
+  - `C1`/`C2`: medir motor de ShinKu (#75, bloqueado por memoria sandbox) y SDK al 100 %.
+  - `C3`/`C4`/`C5`: escaneos multiparalelo sobre clones reales (`escanear_linaje` sobre código, no solo metadatos API — [A92] L6329), sugerencias de renderizado para ShinKu, nuevas opciones desde `miyomi.app`/`wotaku.wiki`/`everythingmoe.com`.
+  - `C6`/`C7`: `Miyomi#96` (modo claro ilegible, esperando a Mikio) y `Miyomi#97` (4 apps ausentes).
+  - `C8`/`C9`: llevar anti-patrones a repos originales y responder `ShinKu#68`.
+  - `E1–E12` ([A14] L1161–L1172): Addendum pieza 04, 2 correcciones espejo, `plano.py` contra clones, lecturas profundas AniZen/Orion/ruta/extensiones/edit, G4–G7, espejo en cada repo clonado, registrar en Linear/Drive/Dropbox/acta, decidir qué hacer con `proyectos/equipo/bitacora-2026-12-04-ronda2.md` (0 bytes, sigue vacío desde [A1] L166, L216), mantener `PENDIENTES-CONSOLIDADOS.md`.
+  - `F1`–`F2` ([A14] L1177–L1178): ajuste final de mascota Marea y registro en servicios externos.
+- **[PENDIENTE]** Comprobar actividad real de `kisara` (último push 1-oct, ★2) antes de enviar nuevas propuestas y aclarar la licencia `NOASSERTION` de `Miyomi` ([A91] L6272, L6275, L6290).
+
+---
+
+## ÁREA D · Entorno, CI, Rust y seguridad
+
+- **[BLOQUEADO en nativo / COMPLETADO vía proot]** D2 · Flutter nativo en Termux: sigue bloqueado por incompatibilidad ABI (ELF glibc vs Bionic); reportado en `antigem/antigem#365` (sin respuesta/resolución todavía). Vía proot verificada el 2026-12-25: `flutter doctor -v` OK en Flutter/Android toolchain/Network; único aviso `Connected device: No devices available`. Lo de X11/`libgl1`/`libgtk` en Termux queda como no aplica a la vía proot.
+- **[PENDIENTE]** Validar `taller-cargo` (`--locked`) en un contenedor Docker / CI real y añadir job de Rust a `.github/workflows/`: Docker no está disponible en Termux y no existe ningún job de Rust en el CI ([A19] L1768; [A40] L3740).
+- **[PENDIENTE]** Ejecutar `ojo_indices` contra el wiki real `edit/docs/misc.md`: ese fichero no existe en este workspace; solo se probó con wiki sintético ([A33] L3194).
+- **[EN CURSO]** Ejecutar `guard-tests` y completar herramientas ausentes en Termux: `pytest 9.2.0` presente y `make guard-tests` = 9 passed (2026-12-25); `jsonschema 4.26.0`, `shellcheck 0.12.0`, `flake8 7.5.0`, `yt-dlp`, `sqlite3 3.55.0`, `jq 1.8.2` y `fd 10.5.2` ya instalados. Solo queda confirmar `mcp` (instalación relanzada el 2026-12-25).
+- **[PENDIENTE]** Programar regresión automatizada periódica (`orquestar` solo corrió una vez en [A60] L4922–L4923; no existe cron en el sistema y no se creó automatización para regresión, solo para revisión trimestral del ecosistema).
+- **[PENDIENTE]** Conectar base de CVE/advisories (NVD / GitHub Advisory Database) y métricas de veracidad (FP/FN) para `vulnerabilidades` ([A93] L6380; [A94] L6421–L6423), más distinguir cadenas de muestra de tests en `secretos` (10 falsos positivos propios) y `vulnerabilidades` (3 hallazgos altos propios) ([A64] L5097; [A93] L6365).
+- **[NO VERIFICADO / NO APLICABLE]** Ejecutar revisión de calidad/código con personas/canales inexistentes que el usuario mencionó en prompts: reunión con Juan viernes 4–6 am GMT+1 / `#dev-ops` / `#soporte-técnico` ([U23]), PR/Slack/Teams/reunión seguimiento ([U42]), reunión miércoles 09:00 ([U44]), `#releases` ([U48]), soporte 24/7 ([U100]), equipos de QA/DevOps ([U17], [U38]). *(No ejecutables en chat de un solo agente; declarados no aplicables por el asistente en [A40], [A46].)*
+- **[PENDIENTE]** Completar mejoras de [U33]/[U38] solo parcialmente cubiertas: `manifiesto` con paquete PNG/FFmpeg (se instaló FFmpeg 9.1, no se menciona instalación aparte de paquete PNG) y `anotar_emojis --revisar` (implementado, no aplicado automáticamente para reescribir los índices).
+
+---
+
+## ÁREA E · Herramientas, archivos paralelos y temporales por revisar
+
+- **[PENDIENTE]** Coordinar/limpiar `taller-rust` y `~/projects/whisper.cpp` / `$TMPDIR`:
+  - Los artefactos de `whisper.cpp`, modelo `base` (147,9 MB), modelo `small`, WAV y `transcripcion*.txt` permanecen en `~/projects/whisper.cpp` y `$TMPDIR` ([A97] L6553; [A99] L6589–L6627).
+  - El vídeo original `FB_VID_20261220_102035.mp4` quedó intacto.
+  - Los archivos `~/projects/migracion-issues/*.json` solo están en disco local (en [A86] L6073 se recomendó copiarlos también al remoto antes/después de borrar, pero no consta que se hayan subido al repo remoto).
+- **[PENDIENTE]** Actualizar `taller-informes/METRICAS-*.json` y `REGRESION-*.json`: los ficheros guardados son del `2026-12-19` (cuando había 34 herramientas); desde entonces se subió a 56 herramientas ([A60] L4922–L4934 vs [A94] L6417).
+- **[COMPLETADO CON EVIDENCIA]** Actualizar `taller-rust/README.md` y `PLAN-MIGRACION-RUST.md`: hecho el 2026-12-25 con las herramientas nuevas (`censo_fmhy`, `comparar_arboles`, `generar_censo_appteka_md`, `guard`) y conteos verificados (59 herramientas raíz; 718 ejecuciones raíz / 52 cargo / 6 bindings, 0 fallos).
+- **[PENDIENTE]** Publicar release binario (`cargo build --release`) de `v0.3.0`: en [U48] L3994 se pidió `cargo build --release` y publicar el artefacto; en [A46] L4058–L4061 solo se creó el tag Git `v0.3.0`, sin mención de build `--release` ni subida de artefacto a GitHub Releases.
+- **[PENDIENTE]** Verificar si `PLAN-SINCRONIZAR-RETOMAR-2026-12-18.md` y el edit a `README.md` de [A42] (L3824–L3826, `TOOL-UNCLOSED-AT-TURN-END`) quedaron commiteados/limpios (el árbol apareció limpio en [A85]/[A86], pero no se menciona explícitamente si ese plan quedó versionado o descartado).
+- **[PENDIENTE]** Decidir qué hacer con `lib/*.py` (permanecen como arnés de pruebas antiguas [A50] L4290, [A53] L4541) y los 94 ficheros Python reportados por `metricas` ([A60] L4932) — la meta de [U17] («conversión completa al 100 % del entorno de trabajo al lenguaje Rust») no elimina el Python de arnés/copias vendoreadas.
+- **[PENDIENTE]** Ejecutar escáneres de vulnerabilidades y `escanear_linaje` contra los 7 repositorios externos del ecosistema (`ShinKu`, `AniZen`, `Kototoro`, `Miyomi`, `hyoukan`, `NuvioMobile`, `kisara`) ([A91] L6283–L6286; [A92] L6326–L6329). Tampoco hay auditoría humana de expertos ni métricas de rendimiento reales de las apps Android.
+- **[PENDIENTE]** Implementar lenguaje natural tipo «GitSearchAI» o integración de proyectos llamados «Courier» ([A84] L5951–L5954), al no haber modelo/API conectado ni repo concreto. *(No verificado en red; aceptado solo como nota atribuida al usuario.)*
+
+---
+
+## ÁREA F · Elementos ya resueltos dentro del mismo archivo (para evitar falsos pendientes)
+
+- **[COMPLETADO CON EVIDENCIA]** `D1` (SDK en proot), `D3` (JDK 21 + Gradle 9.9.4), `D5` (`ruff 0.17.7` + 61→0 hallazgos + CI) — resueltos en [A15], [A23], [A24].
+- **[COMPLETADO CON EVIDENCIA]** `aspell` / `aspell-es` y `ffmpeg` / `ffprobe` — resueltos en [A47], [A36].
+- **[COMPLETADO CON EVIDENCIA]** `comparar` contra remoto real (respetando `.gitignore` + `.ruff_cache/`) — resuelto en [A38].
+- **[COMPLETADO CON EVIDENCIA]** Duplicación del cliente API en `taller-cargo` (`src/lib.rs`) — resuelto en [A40].
+- **[COMPLETADO CON EVIDENCIA]** Duplicación de `comun::recorrer` — resuelto en [A56].
+- **[COMPLETADO CON EVIDENCIA]** Ficheros paralelos `compuerta_canal_y_mision.rs`, `taller-cargo/src/bin/ojo.rs`, `regresion.rs` — resueltos en [A52], [A58], [A65].
+- **[COMPLETADO CON EVIDENCIA]** Carrera de temporales en `sincronizar` — resuelta en [A44].
+- **[COMPLETADO CON EVIDENCIA]** Bug `http://` suelto y TLD C22 (`sh`/`md`) en `validar_publicacion` — resueltos en [A30], [A100].
+- **[COMPLETADO CON EVIDENCIA]** Meta de ≥55 herramientas (`historial` = #55, `vulnerabilidades` = #56) — cumplida en [A83], [A93].
+- **[COMPLETADO CON EVIDENCIA]** Traslado de `kisara`, `ShinKu`, `Kototoro`, `AniZen`, D2 (`antigem#365`) y borrado de 4 duplicados + `normas-de-diseno#3` — resuelto en [A26], [A27], [A87]–[A90].
+- **[COMPLETADO CON EVIDENCIA]** Transcripción de `FB_VID_20261220_102035.mp4` (`base` y `small`) — completada en [A97], [A99].
+- **[COMPLETADO CON EVIDENCIA]** Automatización trimestral del ecosistema — creada en [A92].
+
+---
+
+## PENDIENTES ADICIONALES CRÍTICOS (verificados en otros puntos del mismo archivo)
+
+- **[PENDIENTE]** Cerrar el censo completo de **Appteka Store** en sus nueve dimensiones, con fuente y fecha en cada dato, y resolver sus **3 verificaciones restantes: prueba en dispositivo, prueba de descargas y reproducción de reportes** (base verificada disponible en la sección 4.6 de la orden de trabajo v2.1; falta la parte de dispositivo/accesibilidad).
+- **[PENDIENTE]** Yugen fases 1+2 (tiendas por URL; token GitHub): parches aplicados en el clon (`signInWithToken` presente en `GithubSignIn.kt` y `SyncSettingsViewModel.kt`; diffs en `docs/PARCHES-YUGEN-FASE{1,2}-2026-12-23.diff`), pero el clon `~/projects/Yugen` **no tiene `.git`**; no hay build verificado ni subida a fork. Pendiente: restauración git + revisión estática + commit.
+- **[PENDIENTE]** Pieza 06: decisión del dueño sobre deduplicación (~4.200–4.600 car. recuperables). Deduplicar dejaría ~47.150 < 50.000 mínimo (hay que reponer ~2.900 car. verificados antes). Agravado por la divergencia de copias (§0.3). Tras decidir: regenerar variantes y revalidar PÚBLICA/PRIVADA ≥50.000, META ≤48.000.
+- **[PENDIENTE]** Claves expuestas en chat: `docs/CLAVES-IDENTIFICADAS-2026-12-23.md` verificado: 0 claves largas en disco (solo prefijos). La clave OpenRouter pegada en el chat anterior sigue debiendo revocarse por el dueño; no usarla nunca. **Nota 24-dic:** el dueño comunicó que no revocará hasta completar todo el trabajo.
+- **[PENDIENTE]** Flutter (B8/C1–C3): bloqueado y reportado (`antigem#305`/`antigem#365`). Hoy: sin flutter en PATH en Termux; la ruta proot no se ha re-verificado → sigue «no verificado», no «arreglado».
+- **[PENDIENTE]** Guía La Bandita (H1, 65.000+ car.): en curso; `guia-bandita/publicaciones/` tiene piezas 01–14×3 variantes; la 14 cerrada VERDE (Plan Q1), la 06 no.
+- **[PENDIENTE]** P7: versionar o archivar con respaldo los scripts fuera del repo (riesgo): `$TMPDIR/clasificar_candidatos.py` (clasificación 416, cerrada 24-dic) y scripts históricos de sincronización.
+- **[PENDIENTE]** `armeria/herramientas/ojo.py` (373 líneas): crear el par `ojo.rs` pendiente de cotejo de alcance (copia en `armeria/`).
+- **[PENDIENTE]** Restaurar la historia git de Yugen desde `Project-DeepSync/Yugen` (decisión de base pendiente) hasta restaurar `.git`.
+- **[PENDIENTE]** Publicar los 7 tickets de propuestas en repos de terceros: el PAT *fine-grained* (`github_pat_...`) solo tiene escritura en repositorios propios y devuelve HTTP 403 en repos de terceros; se requiere un token *classic* (`ghp_...` con `public_repo`) o publicación manual desde los borradores entregados.
+- **[PENDIENTE]** Re-prueba física en Tecno Spark 20 Pro+ para `Harrys-HQ/ShinKu#46` (`v2.8.6-preview.2`, revisión límite 2026-12-09) y seguimiento de `#43`, `#44`, `#48`, `#49`.
+- **[PENDIENTE]** Ejecutar suite, pruebas de shell y workflows tras publicar (verificación pendiente de esa ronda).
+
+---
+
+## SECCIÓN 5 · Afirmaciones NO VERIFICADAS (huecos declarados, no supuestos)
+
+- **[NO VERIFICADO]** ID de sesión y equivalencia entre exports: `ses_d6ae9b04fffeDCZVOvqGBvPwbg` y las afirmaciones de identidad/superset respecto a `20261220_161607.md` / `20261220_161759.md` provienen del encargo, no se verifican dentro de este digest.
+- **[NO VERIFICADO]** Estado real de `PENDIENTES-CONSOLIDADOS.md` / `_trabajo/PENDIENTES-DEL-CHAT.md`: [A14] (L1180) declara explícitamente que `_trabajo/PENDIENTES-DEL-CHAT.md` no está en la máquina, y que «AURA 02/05», «6 hilos» y «17 hilos» no se pudieron mapear.
+- **[NO VERIFICADO]** Bloque entrelazado [A3]–[A13]: varios tool calls terminan en `TOOL-UNCLOSED-AT-TURN-END`, por lo que sus salidas finales y commits (p. ej. `5004bef8` de `red-async`, `56702b39` de `publicaciones`, avances de `clasificar_enlaces.rs`, `generar_variantes.py`, `whale_gen.py`) aparecen reportados pero no verificados en los turnos [A15–A113].
+- **[NO VERIFICADO]** Afirmaciones de [U26] corregidas parcialmente: el usuario afirmó que Gradle generó un APK y varios AAR y que `881c6dc` incluía notas de release y config de Gradle; [A24] (L2198) lo desmintió (solo se ejecutó `help`). Análogamente, [U21]–[U22] afirmaron que se habían configurado pipelines de CI ejecutando las 9 herramientas Rust y que `taller-cargo` se probaría en Docker; [A19]/[A40] confirman que no hay Docker ni job de Rust en el CI.
+- **[NO VERIFICADO]** Revisión de pruebas unitarias de Cargo en [A40] vs [A60]–[A85]: tras consolidar `src/lib.rs`, `cargo test --locked` reporta 35 → 40 → 44 → 51 → 52 ejecuciones ([A40]–[A58]) y en [A60]–[A85] se reporta «11 binarios/suites, 0 fallos» sin repetir siempre el conteo exacto de ejecuciones.
+- **[NO VERIFICADO]** Commit exacto de `verificar_enlaces.rs`: en [A22] L2036 se truncó el turno (`TOOL-UNCLOSED-AT-TURN-END`) al editar `README.md`; aunque [A25] ejecutó `verificar_enlaces` con éxito, el hash de commit de su escritura no aparece citado en el texto visible.
+- **[NO VERIFICADO]** Número exacto de issues en [A26]: el asistente dice inicialmente «Son 37 issues (1 abierto y 36 cerrados) en 5 repos» (L2318), pero dos párrafos después presenta una tabla que suma 39 (`9+13+4+9+1+3=39`) (L2334–L2343). No se explica la diferencia de 2.
+- **[NO VERIFICADO]** Estado de borrado y comentario en `Harrys-HQ/ShinKu#75` y `salmanbappi/AniZen#113`: en [A90] se borran #5, #7, #8 de ShinKu y #9 de AniZen sin mostrar si se añadió previamente el comentario recomendado en #75 y #113 ([A87] L6114, [A88] L6163).
+- **[NO VERIFICADO]** Respaldos de `migracion-issues/*.json`: solo se verificó copia en `~/projects/migracion-issues/` (disco local); la recomendación de [A86] (L6073) de subirlos al remoto no consta ejecutada.
+- **[NO VERIFICADO]** Origen de los ficheros «paralelos» no rastreados: `compuerta_canal_y_mision.rs` ([A51] L4374), `taller-cargo/src/bin/ojo.rs` ([A57] L4745) y `regresion.rs` ([A64] L5107) aparecieron sin seguimiento durante la sesión; el asistente asumió que eran «de otra sesión de agente en paralelo», pero no pudo comprobar su origen exacto.
+- **[NO VERIFICADO]** Precisión de «GitSearchAI» / «GitMVP» / «Courier»: no verificados en red; aceptados solo como nota atribuida al usuario ([A84] L5949–L5954).
+- **[NO VERIFICADO]** Calidad de fuentes y exactitud de las 4 canciones de Canserbero:
+  - En [A110] (L7009) se cita Wikipedia es, smdani, letras.com, Scribd (2) y YouTube; en [A111] (L7041–L7043) Wikipedia es, medio mexicano y Listín Diario; en [A112] (L7074–L7075) smdani y tesis Universidad de Cuenca; en [A113] (L7108–L7109) Scribd, ficha de plataforma y página de fans (sin fuente académica). No hay revisión independiente del texto escrito en `06-canserbero.md` ni del archivo `$TMPDIR/fork-06.md`.
+  - La afirmación en [A108]–[A109] (L6941, L6976) de que `06-canserbero.md` «ya tiene los discos pista a pista» no se mostró literalmente en el digest (solo se deduce de la afirmación del asistente).
+- **[NO VERIFICADO]** Transcripción `whisper.cpp` modelo `small`: aunque corrige errores evidentes del `base` («Gabriel García Márquez», «cree», «nos enseña»), no se verificó escuchando el audio humano ni comparando contra un subtítulo oficial.
+- **[NO VERIFICADO]** Métricas de velocidad (`~4.9×`, `~4.5×`, `~7.9×`, `~2.1×`, `~1.9×`) y versiones `0.17.7` / `1.100.1` / `9.9.4` / `9.1`: son los valores textuales reportados por el asistente en el digest; las salidas crudas de las herramientas están resumidas/omitidas en el digest y no pueden re-comprobarse desde el texto.
+- **[NO VERIFICADO]** Ejecución real de `aut_2939351ed001yHBHP811oW3SEP`: la automatización quedó creada (próxima 2027-01-01 09:00), pero nunca se ha disparado todavía en la línea temporal del digest.
+- **[NO VERIFICADO]** Revisión de `PLAN-MIGRACION-RUST.md` tras la herramienta #56 (`vulnerabilidades`): no consta que `PLAN-MIGRACION-RUST.md` ni `taller-rust/README.md` se hayan vuelto a sincronizar después de [A85] (`7241375`).
+- **[NO VERIFICADO]** Validación real de `duplicados --borrar`, `permisos --corregir`, `texto --aplicar`, `indice --insertar`, `empujar_por_api` (en vivo), `empujar_carpeta` (en vivo), `sincronizar` (en vivo): todas ellas se validaron con pruebas unitarias/mocks/temporales; no consta ejecución destructiva/escritura en vivo sobre repos reales (salvo `comparar` solo lectura, `consultar_forja` solo lectura, `trasladar_issues` en vivo y `verificar_enlaces` con 2 fichas sintéticas).
+- **[NO VERIFICADO]** Publicación real de `06-canserbero.md` (afirmación del asistente en [A108]–[A109], no verificada escuchando audio ni comparando contra subtítulo oficial).
+---
+
+## SECCIÓN AMPLIADA · Pendientes extraídos de los archivos adjuntos adicionales (2026-12-12 a 2026-12-24)
+
+Esta sección incorpora los pendientes que aparecen en los archivos:
+- `1fdd6abdc49d4764/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`
+- `2c5d91af3f2042e3/Reconstruir_memorias_perdidas_y_resincro_20261224_115907.md`
+- `fd384b43593947ed/Revisi_n_de_memorias_perdidas_20261224_115903.md`
+- `08f8932d5c9f4e0d/Reconstruir_memorias_perdidas_y_resincro_20261220_161759.md`
+- `d6387108ef7f4dc8/Reconstruir_memorias_perdidas_y_resincro_20261220_161607.md`
+- `9d7cf9304c84407d/Prototipo_de_ballena_pixel_art_20261217_145740.md`
+
+### Bloque A · La prueba (capacidad y límites)
+- **[EN CURSO]** Medir limitaciones reales, capacidad máxima actual y posibilidad de evolución; checkpoint escrito en `_informes/00-INDICE.md`; continúa con cada ronda.
+
+### Bloque B · Instalaciones del entorno
+- **[COMPLETADO CON EVIDENCIA]** Terminar toolchain apt completa (91 paquetes); 4.ª pasada completada + `yt-dlp` y `7zip`/`p7zip` instalados (`apt-get install -y yt-dlp p7zip`). 
+- **[PENDIENTE · POSPUESTO POR ORDEN]** Terminar descarga del resto de repos (AniZen, orion-catalogo-audit, Orion-Data, ruta-programacion-sistemas, anime/manga-extensoes, edit…), con espejo por API y verificación. *(Se ejecuta al final, tras cerrar bases/herramientas; no adelantar a G/H.)*
+- **[COMPLETADO CON EVIDENCIA]** Instalar Android SDK en el entorno; build-tools 36.0.0, platforms android-36/37.0, platform-tools, cmake y NDK 28.2 instalados en el contenedor proot (verificado con `sdkmanager --list_installed`). 
+- **[COMPLETADO CON EVIDENCIA]** Instalar Java/JDK; OpenJDK 21 (`openjdk 21.0.13.1`) con `JAVA_HOME` fijado; compilación de prueba OK.
+- **[EN CURSO]** `jsonschema` y `mcp` (B5) — `jsonschema 4.26.0` verificado en Termux; `mcp` sigue en instalación el 2026-12-25 (pip compilando maturin en segundo plano; el destino final es `site-packages` persistente, no `/tmp`). No se duplica el proceso; se cierra al confirmar la importación.
+- **[COMPLETADO CON EVIDENCIA]** `shellcheck` / `flake8` (B6) — `shellcheck 0.12.0` y `flake8 7.5.0` presentes; `shellcheck taller-herramientas/vigilar-proceso.sh` sin hallazgos.
+- **[COMPLETADO CON EVIDENCIA]** Taller Rust raíz/cargo/bindings verificado el 2026-12-25: `make -C taller-rust todo` OK; `make -C taller-rust pruebas` = 60 suites / 718 ejecuciones / 0 fallos; `cargo test --locked` (`taller-cargo`) = 52 pruebas / 0 fallos; `red-bindings` = 6 pruebas + demos C/Python en verde. Paridad nueva: `censo_fmhy` (3 ficheros idénticos a Python), `guard --autoprueba` (0 fallos en ambos) y `generar_censo_appteka_md` (Markdown idéntico en fixture); `comparar_arboles` clasifica bien en humo (sin par Python).
+- **[COMPLETADO CON EVIDENCIA]** Persistencia verificada el 2026-12-25 (nada crítico solo en `/tmp`): credenciales en `~/.config/sesion/tokens.json` (600), `~/.config/gh/hosts.yml` (600) y `~/.gitconfig` (600) en HOME; helper de credenciales GitLab/Codeberg en `~/.local/bin/cred-helper.py` (700, movido desde `/tmp`); helper de GitHub fijado por `gh` en la config global de git; `JAVA_HOME` definitivo en `…/jvm/java-21-openjdk/etc/profile.d/java.sh` (644 en el destino final, login shell lo resuelve); Android SDK/Flutter dentro del rootfs proot persistente (no en `/tmp`), con `aapt2`/`adb` enlazados a los binarios ARM de Termux; clon `la-bandita-archivo` en `~/projects/`; esta hiper‑lista copiada a `docs/` del repo `entorno-de-herramientas-de-trabajo` para versionarla y sincronizarla a las tres forjas.
+
+### Bloque C · Flutter (reporte honesto)
+- **[COMPLETADO CON EVIDENCIA]** C1: Diagnóstico completo de Flutter. En Termux nativo sigue el bloqueo ABI (glibc vs Bionic), ya reportado en `antigem/antigem#365` y `#305`. En proot Ubuntu: Flutter 3.50.3/Dart 3.14.3, Android toolchain OK (SDK 36.0.0, JDK 21, licencias aceptadas) y Network OK; único aviso: `Connected device: No devices available` (esperado en contenedor).
+- **[COMPLETADO CON EVIDENCIA]** C2: La vía proot queda operativa y compartida aquí; la nativa en Termux no se declara arreglada (sigue bloqueada por ABI).
+- **[COMPLETADO CON EVIDENCIA]** C3: No se abre un reporte duplicado: el bloqueo nativo ya está reportado (`antigem#365`, con `#305` previo); queda pendiente solo respuesta/arreglo upstream.
+
+### Bloque D · La casa · la-bandita-archivo
+- **[BLOQUEADO]** Cerrar como unidad cerrada los 4 pasos para G7 y el desfase documental (nota en CORAZON, acta, índice, resello), con la llave, siguiendo el protocolo de sello del CORAZON. Evidencia 2026-12-25: la fuente existe en GitLab/Codeberg (no en GitHub) y quedó clonada en shallow desde GitLab en `~/projects/la-bandita-archivo` (snapshot 2026-12-03, `f7cf7095`); `test_vara_g7.py` pasa en proot (12 tests; en Termux falta `tzdata`: apt no tiene el paquete). Pero ese snapshot es anterior al lote del 2026-12-12 citado en la reconstrucción y no contiene `_propuestas/`; falta localizar esa historia/propuesta antes de sellar (no se inventa el sello).
+- **[BLOQUEADO]** D5: Addendum de la pieza 04 (redactado en `_propuestas/g7-citas-fechadas.md`; aplicarlo exige otro resello). Motivo medido: ese fichero no aparece en el clon GitLab de `la-bandita-archivo`, ni en Codeberg por ramas revisadas, ni en el repo `entorno-de-herramientas-de-trabajo`.
+
+### Bloque E · Cimientos · entorno-de-herramientas-de-trabajo
+- **[COMPLETADO CON EVIDENCIA]** Corregir copias desfasadas — 3 manifiestos, 24 hashes internos, 3 proyectos al día (`make copias` → COPIAS_OK).
+- **[COMPLETADO CON EVIDENCIA]** Corregir prueba huérfana — `make guard-tests` en `todo` → 9 passed.
+- **[COMPLETADO CON EVIDENCIA]** Corregir contaminación entre pruebas — `make prueba` → Ran 8 tests · OK.
+- **[COMPLETADO CON EVIDENCIA]** E4: Kit-base con `package` inconsistente (`Movimiento.kt` = `package ui`) — corregido y empujado (`3219b846`).
+
+### Bloque F · Espejos y sincronizadores
+- **[BLOQUEADO]** F3: Proponer las 2 correcciones al original (issue/addendum; sin destino claro aún). Motivo: el original del sistema de espejos no se localizó en este entorno ni en el historial git revisado.
+- **[BLOQUEADO]** F4: `plano.py` contra los clones (comparar clones del taller con el espejo). Motivo: `plano.py` no localizado y la clonación queda pospuesta por orden del usuario hasta cerrar las bases.
+- **[BLOQUEADO]** Restaurar el sistema de espejos (`espejo.py`, `vigia_issues.py`, `plan.py`, workflow `espejo-diario.yml`) sin inventar otro sincronizador. Motivo medido el 2026-12-25: no se encontró directorio `espejos/` ni esos ficheros en `~/projects`, en el historial git, en los repos listados en GitLab/Codeberg (solo `entorno`, `la-bandita-archivo`, `orion-catalogo-audit`), en `tools/` del clon `la-bandita-archivo`, ni en GitHub (`deepsync-sync` solo trae un `README.md`). Solo quedan referencias en `retomar.sh`/`reverificar.sh` y el informe `taller-informes/espacio-trabajo-espejos.md`.
+
+### Bloque G · Auditorías y GitHub
+- **[PENDIENTE]** G3: Lecturas profundas restantes (AniZen, Orion, ruta, extensiones, edit…), por tandas.
+- **[PENDIENTE]** G4: Revisar cada issue abierto de la cuenta (propios y ajenos).
+- **[PENDIENTE]** G5: Probar cada herramienta con cada issue.
+- **[PENDIENTE]** G6: Seleccionar lo más útil al final (pequeño→grande).
+- **[PENDIENTE]** G7: Adaptar propuestas a ShinKu y AniZen probadas en vivo.
+- **[PENDIENTE]** Auditar AniZen, orion-catalogo-audit, Orion-Data, ruta-programacion-sistemas, anime/manga-extensoes, edit…, Project Nox, con árbol y plantilla de cada repo.
+
+### Bloque H · Comunidad
+- **[EN CURSO]** H1: Guía completa para La Bandita (65.000+ caracteres, Feynman, dos niveles). En curso; 6 partes escritas en `~/projects/guia-bandita/`.
+
+### Bloque I · Registro, métodos y reglas adoptadas
+- **[PENDIENTE]** Actualizar el índice maestro en `_informes/00-INDICE.md` con cada pendiente cerrado.
+- **[PENDIENTE]** Dejar rastro en CORAZON, acta, índice y resello para cada pendiente que se cierre.
+- **[PENDIENTE]** Seguir verificando tres veces antes de dar nada por hecho.
+- **[PENDIENTE]** Compartir cada resultado a la comunidad con honestidad.
+- **[PENDIENTE]** Corregir el link equivocado por el correcto.
+- **[PENDIENTE]** Registrar el nombre Marea (Ballenita Azul) en Linear, Drive, Dropbox y acta.
+
+### Bloque J · Credenciales y seguridad
+- **[PENDIENTE]** Verificar que la llave no se imprima, no se copie a un repo, no se pegue en un issue; permisos 700/600.
+- **[PENDIENTE]** Verificar que el token tiene permiso de escritura sin imprimir valores.
+- **[PENDIENTE]** La clave OpenRouter pegada en chat anterior está expuesta y debe revocarse por el dueño; no usarla nunca (decisión 24-dic: no revocar hasta completar el trabajo).
+
+### Bloque K · Otros pendientes detectados en los adjuntos
+- **[COMPLETADO CON EVIDENCIA]** `codex` CLI presente en Termux (`codex-cli 0.178.0`; paquete `codex 0.178.0-1`, actualizable a 0.180.0).
+- **[PENDIENTE]** Manual La Bandita v0.0.1: aceptación final pendiente. Bloqueos: (1) esperar la lista auténtica de 18 lecciones del dueño (discrepancia 15/18); (2) el cotejo humano §9.9 se completó para 70/70 filas pero no acepta otras condiciones; (3) falta verificación por afirmación de cada tienda/instalador/herramienta/ejemplo y sus datos temporales, el corte compatible y la cuenta humana de sustancia; (4) el borrador de ShinKu no se publicó por falta de `issues:write`.
+- **[PENDIENTE]** Pieza 01 completa y lote aceptado; memoria realmente acotada y benchmark/restauración Android; fixtures reales de compatibilidad; Cero X funcional e investigación completa; FMHY offline completo bajo presupuesto; auditoría integral de ocho repositorios.
+- **[PENDIENTE]** Lecciones 15/18 pendientes; lote 01–70 no rehecho.
+- **[PENDIENTE]** Cotejo semántico de las 70 filas de §9.9 ya completado; no confundir con aceptación factual/editorial completa.
+- **[PENDIENTE]** Aclarar la discrepancia 15/18 de lecciones; no sustituir con la fuente candidata de 17 encabezados.
+- **[PENDIENTE]** Evitar usar datos fechados 11–19-nov para el corte 10-nov.
+- **[PENDIENTE]** Rehacer el lote 01–70 ES/EN con `guarda_lote.py` por hito (máx. 2 maestros), comprimiendo cada par final y probando extracción/SHA antes de retirar copias de trabajo.
+- **[PENDIENTE]** No reintentar publicar el borrador de ShinKu con la credencial rechazada; publicar solo por una vía autorizada, sin adjuntar backup privado.
+- **[PENDIENTE]** Revisar y limpiar los archivos `~/projects/migracion-issues/*.json` (solo en disco local; se recomendó copiarlos al remoto).
+- **[PENDIENTE]** Verificar si los issues #1 y #2 de `normas-de-diseno` y los duplicados borrados de ShinKu/AniZen requieren comentario adicional.
+
+--- 
+
+**Nota final:** Esta lista ampliada integra los pendientes de todos los adjuntos recibidos hasta la fecha. Cualquier punto que no pudo verificarse queda marcado como **[NO VERIFICADO]** con su causa, conforme al método de honestidad absoluta.
+
+### Bloque L · Pendientes transversales de los archivos adjuntos adicionales (2026‑12‑12 a 2026‑12‑24)
+
+- **[PENDIENTE]** Verificar en paralelo las piezas 02–05 igual que la 01 (fuente: `1fdd6abdc49d4764/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`, línea ~799).
+- **[PENDIENTE]** Revisar las políticas de Facebook (los enlaces de 01 y 05) (fuente: `6a09c364aa0a4654/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`, línea ~800; también en `b552afcde5c243a5/Reconstrucci_n_De_Contexto_Y_Pendientes_20261224_172259.md`, línea ~2105).
+- **[PENDIENTE]** Consultar las piezas viejas en `la-bandita-archivo` para completar las listas en rojo (fuente: `6a09c364aa0a4654/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`, línea ~800).
+- **[PENDIENTE]** Reforzar el entorno tras apagones (fuente: `6a09c364aa0a4654/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`, línea ~800).
+- **[PENDIENTE]** Pendientes 17–19 (motor de ShinKu medido, SDK y entorno al 100 %) (fuente: `9d7cf9304c84407d/Prototipo_de_ballena_pixel_art_20261217_145740.md`, línea 61952; presente en varios de los archivos adjuntos).
+- **[COMPLETADO CON EVIDENCIA]** Ejecutar `make prueba` y verificar el resultado — ejecutado el 2026-12-25 (`EXIT=0`, `Ran 8 tests · OK`, log en `/data/user/0/ai.antialp/files/usr/tmp/prueba-20261225.log`).
+- **[PENDIENTE]** Archivo con listado completo: pendiente de lectura línea a línea: los 9 procedimientos (fuente: `6a09c364aa0a4654/Reconstrucci_n_de_memorias_perdidas_20261224_152854.md`, línea ~2116).
