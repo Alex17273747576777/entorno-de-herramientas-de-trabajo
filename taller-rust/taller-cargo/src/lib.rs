@@ -13,6 +13,8 @@
 #[path = "../../comun.rs"]
 pub mod comun;
 
+pub mod censo;
+
 use comun::Json;
 
 #[derive(Debug, Clone, PartialEq)]

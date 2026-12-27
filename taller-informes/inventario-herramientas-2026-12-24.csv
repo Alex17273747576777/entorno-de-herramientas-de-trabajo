@@ -12,7 +12,7 @@ entorno/gh-credential.sh,shell,9,,,ENVOLTURA/ENTORNO,no,shell de arranque; no mi
 entorno/medir-velocidad.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 entorno/medir.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 entorno/restaurar-toolchain-kotlin.sh,shell,82,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-equipo/habilidades/arranque.sh,shell,36,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+equipo/habilidades/arranque.sh,shell,42,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/cierre.py,python,251,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 equipo/habilidades/escanear.py,python,244,escanear,raiz,CON PAR,no,
 equipo/habilidades/espejar.py,python,198,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
@@ -89,9 +89,9 @@ proyectos/restaurar-toolchain-kotlin.sh,shell,65,,,COPIA DE PROYECTO,no,
 proyectos/shinku-harness/run.py,python,55,,,COPIA DE PROYECTO,no,
 taller-herramientas/__init__.py,python,1,,,INFRA,no,
 taller-herramientas/anotar_emojis.py,python,50,anotar_emojis,raiz,CON PAR,no,
-taller-herramientas/censo-ecosistema.py,python,163,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/censo-ecosistema.py,python,163,censo_ecosistema,cargo,CON PAR,SI,
 taller-herramientas/censo-fmhy.py,python,173,censo_fmhy,raiz,CON PAR,SI,
-taller-herramientas/censo_robusto.py,python,167,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/censo_robusto.py,python,167,censo_robusto,cargo,CON PAR,no,
 taller-herramientas/clasificar_arbol.py,python,51,clasificar_arbol,raiz,CON PAR,no,
 taller-herramientas/clasificar_enlaces_meta.py,python,114,clasificar_enlaces_meta,raiz,CON PAR,SI,
 taller-herramientas/comparar.py,python,174,comparar,cargo,CON PAR,SI,
@@ -102,7 +102,7 @@ taller-herramientas/empujar_por_api.py,python,104,empujar_por_api,cargo,CON PAR,
 taller-herramientas/escanear_linaje.py,python,100,escanear_linaje,raiz,CON PAR,no,
 taller-herramientas/generar-censo-appteka-md.py,python,180,generar_censo_appteka_md,raiz,CON PAR,no,
 taller-herramientas/generar-indice-publicaciones.py,python,96,generar_indice_publicaciones,raiz,CON PAR,no,
-taller-herramientas/generar-mega-censo.py,python,122,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/generar-mega-censo.py,python,122,generar_mega_censo,cargo,CON PAR,SI,
 taller-herramientas/generar_variantes.py,python,186,generar_variantes,raiz,CON PAR,SI,
 taller-herramientas/hora_mundial.py,python,98,hora_mundial,cargo,CON PAR,SI,
 taller-herramientas/inventario_entorno.py,python,111,inventario_entorno,raiz,CON PAR,SI,

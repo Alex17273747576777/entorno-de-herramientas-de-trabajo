@@ -101,6 +101,9 @@ taller-rust/
 | `consultar_forja` | busca, ficha y baja ficheros de GitLab/Codeberg con sha256 | taller-cargo |
 | `retomar` | portero + publicaciones en paralelo + checkpoint | taller-cargo |
 | `sincronizar` | espejo de solo lectura con candado y estado reanudable | taller-cargo |
+| `censo_ecosistema` | censo de recursos por la API de GitHub (ficha, forks y clonación medida) | taller-cargo |
+| `censo_robusto` | motor del censo: registro JSONL, reintentos y checkpoints | taller-cargo |
+| `generar_mega_censo` | informe legible del mega-censo desde su JSON | taller-cargo |
 
 ## Instalación (Termux / Android)
 

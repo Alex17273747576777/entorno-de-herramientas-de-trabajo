@@ -7,9 +7,9 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 53 |
+| CON PAR | 56 |
 | COPIA DE PROYECTO | 39 |
-| SIN PAR · taller-cargo | 16 |
+| SIN PAR · taller-cargo | 13 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
 | INFRA | 2 |
@@ -41,7 +41,9 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | proyectos/kisara/comparar.py | 161 | comparar | cargo | no |  |
 | proyectos/kisara/localizar_riesgo.py | 67 | localizar_riesgo | raiz | no |  |
 | taller-herramientas/anotar_emojis.py | 50 | anotar_emojis | raiz | no |  |
+| taller-herramientas/censo-ecosistema.py | 163 | censo_ecosistema | cargo | SI |  |
 | taller-herramientas/censo-fmhy.py | 173 | censo_fmhy | raiz | SI |  |
+| taller-herramientas/censo_robusto.py | 167 | censo_robusto | cargo | no |  |
 | taller-herramientas/clasificar_arbol.py | 51 | clasificar_arbol | raiz | no |  |
 | taller-herramientas/clasificar_enlaces_meta.py | 114 | clasificar_enlaces_meta | raiz | SI |  |
 | taller-herramientas/comparar.py | 174 | comparar | cargo | SI |  |
@@ -52,6 +54,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/escanear_linaje.py | 100 | escanear_linaje | raiz | no |  |
 | taller-herramientas/generar-censo-appteka-md.py | 180 | generar_censo_appteka_md | raiz | no |  |
 | taller-herramientas/generar-indice-publicaciones.py | 96 | generar_indice_publicaciones | raiz | no |  |
+| taller-herramientas/generar-mega-censo.py | 122 | generar_mega_censo | cargo | SI |  |
 | taller-herramientas/generar_variantes.py | 186 | generar_variantes | raiz | SI |  |
 | taller-herramientas/hora_mundial.py | 98 | hora_mundial | cargo | SI |  |
 | taller-herramientas/inventario_entorno.py | 111 | inventario_entorno | raiz | SI |  |
@@ -134,9 +137,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | kit/clonar.py | 102 |  |  | SI | red/API: destino cargo |
 | kit/idiosincrasia.py | 183 |  |  | SI | red/API: destino cargo |
 | kit/reanudar.py | 186 |  |  | SI | red/API: destino cargo |
-| taller-herramientas/censo-ecosistema.py | 163 |  |  | SI | red/API: destino cargo |
-| taller-herramientas/censo_robusto.py | 167 |  |  | SI | red/API: destino cargo |
-| taller-herramientas/generar-mega-censo.py | 122 |  |  | SI | red/API: destino cargo |
 
 ## SUITE (oraculo Python)
 
@@ -162,7 +162,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/preparar-gradle.sh | 41 |  |  | no | shell de arranque; no migrable por diseno |
 | entorno/gh-credential.sh | 9 |  |  | no | shell de arranque; no migrable por diseno |
 | entorno/restaurar-toolchain-kotlin.sh | 82 |  |  | no | shell de arranque; no migrable por diseno |
-| equipo/habilidades/arranque.sh | 36 |  |  | no | shell de arranque; no migrable por diseno |
+| equipo/habilidades/arranque.sh | 42 |  |  | no | shell de arranque; no migrable por diseno |
 | equipo/habilidades/montar_entorno.sh | 56 |  |  | no | shell de arranque; no migrable por diseno |
 | taller-herramientas/vigilar-proceso.sh | 88 |  |  | no | shell de arranque; no migrable por diseno |
 

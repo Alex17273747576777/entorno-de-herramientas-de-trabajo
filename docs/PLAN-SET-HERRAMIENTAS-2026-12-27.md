@@ -162,3 +162,14 @@ ejecutable (fallback a los `.py` por `python3`), y `arranque.sh` prefiere
 del repo (integrado y sin hermanos) y corrida real equivalente en exit y
 líneas clave. Siguiente: la fase 2 de este plan, el bucket `taller-cargo`
 de 16 piezas de red/API, empezando por el motor de censos compartido.
+
+## Actualización 2026-12-27 · fase 2, familia de censos: motor único compartido
+
+Cerrada la primera familia de la fase 2: el motor vive una sola vez en
+`taller-cargo/src/censo.rs` y lo usan `censo_robusto`, `censo_ecosistema`
+y `generar_mega_censo`, con paridad byte a byte bajo `gh`/`git` falsos
+deterministas (benchmark 17). Quedan 13 SIN PAR de cargo: la familia de
+equipo (`cierre`, `espejar`, `gh`, `verificar_issues`), las sueltas
+(`buscar-v2`, `medir`, `medir-velocidad`, `clonar`, `reanudar`,
+`anotaciones`, `idiosincrasia`) y los nacidos en la reconstrucción de
+espejos (`espejo`, `vigia_issues`).
