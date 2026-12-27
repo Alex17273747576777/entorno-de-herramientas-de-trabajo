@@ -166,7 +166,8 @@ destino por carpeta. **Nada se mueve sin actualizar sus referencias y con
 | `equipo/` | **conservar** | equipo/habilidades: lo ejecuta `make guard-tests`; no mover sin tocar el Makefile |
 | `entorno/` | **conservar** | scripts de entorno (`buscar-v2.py`, credencial gh, investigación) |
 | `armeria/` | **conservar** | índice/reglamento y copia de `ojo.py` cotejada en el inventario |
-| `kit/` y `habilidades/` | **legacy en revisión** | kits de arranque duplicados entre sí (`reanudar.py` en ambos); destino: un solo kit en fase 2, tras mapear referencias |
+| `kit/` | **conservar** (unificado 2026-12-27) | kit único de arranque; absorbió los ficheros únicos de la antigua `habilidades/kit/` |
+| `habilidades/` | **conservar** | solo los originales con par Rust (`comparar.py`, `localizar_riesgo.py`, `verificar_perfil.py`); su subcarpeta `kit/` se fusionó en `kit/` el 2026-12-27 |
 | `proyectos/<repo>/` (antes `espacio-unico/`) | **conservar** (migrado 2026-12-27) | borradores de issues e informes por proyecto (anizen, equipo, kototoro, shinku), junto a los demás papeles de cada proyecto |
 | `proyectos/nox/` | **conservar** (migrado 2026-12-27 desde `nox/`) | informe de Nox y el issue de módulos sin tests, junto al resto de Nox |
 | `docs/piezas-historicas/` | **conservar** (migrado 2026-12-27 desde `piezas/`) | piezas y mediciones históricas (nov-2026) |

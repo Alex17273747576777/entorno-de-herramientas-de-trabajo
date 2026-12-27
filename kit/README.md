@@ -62,4 +62,16 @@ Lo que encontraron las nueve autopruebas nuevas, al escribirlas:
 | `validar_workflows.py` | — (los cuatro patrones que ya rompieron el nightly: lo caza) |
 | `clonar.py`, `reanudar.py`, `subir_bloque.py` | — (el criterio de historia completa y el de subida verificada) |
 
+## Unificación 2026-12-27
+
+El kit vivía partido en dos carpetas (`kit/` y `habilidades/kit/`, con `reanudar.py`
+duplicado). Queda **un solo kit** en `kit/`: se fusionaron aquí `anotaciones.py`,
+`idiosincrasia.py`, `G30-CUESTIONARIO-DE-DECISIONES.md` y
+`HABILIDADES-2026-12-05-g29-g31.md`; el `reanudar.py` duplicado se retiró (el canónico
+es el de esta carpeta, con su ruta de control relativa al repo). `habilidades/` conserva
+solo los originales con par Rust (`comparar.py`, `localizar_riesgo.py`, `verificar_perfil.py`).
+La mayoría de las 19 herramientas de la tabla sigue viviendo en `equipo/habilidades/`,
+que es donde las invocan el Makefile y el portón; esta carpeta guarda las piezas del
+kit que no tienen otro destino declarado.
+
 Ninguna de las nueve se dio por buena «porque pasa»: cada una se verificó también al revés.
