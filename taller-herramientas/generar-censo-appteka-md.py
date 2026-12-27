@@ -11,9 +11,9 @@ T = pathlib.Path(os.environ["TMPDIR"])
 HOY = datetime.date.today()
 CATEGORIAS = ["Comics", "Books & Reference", "TV", "Entertainment", "Video Players & Editors"]
 
-filas = json.load(open(T / "appteka-filtrado.json"))
-info = json.load(open(T / "info-repos.json"))
-enri = json.load(open(T / "enriquecido.json")) if (T / "enriquecido.json").exists() else {}
+filas = json.loads((T / "appteka-filtrado.json").read_text(encoding="utf-8"))
+info = json.loads((T / "info-repos.json").read_text(encoding="utf-8"))
+enri = json.loads((T / "enriquecido.json").read_text(encoding="utf-8")) if (T / "enriquecido.json").exists() else {}
 
 # Lenguajes: se declaran solo las equivalencias que unifican variantes de nombre.
 LENGUAJES = {
@@ -124,7 +124,7 @@ for c in CATEGORIAS:
 lineas += [
     f"| **Total** | **{len(tabla)}** |",
     "",
-    f"El resto de categorías (Tools con 4.314, Games, Music & Audio, etc.) se dejó fuera para que el fichero sea legible; el JSON completo sigue en la fuente.",
+    "El resto de categorías (Tools con 4.314, Games, Music & Audio, etc.) se dejó fuera para que el fichero sea legible; el JSON completo sigue en la fuente.",
     "",
     "## Resumen medido",
     "",

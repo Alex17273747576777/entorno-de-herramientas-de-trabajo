@@ -24,7 +24,7 @@ DEPS = {
 
 
 def readme(repo: str) -> str:
-    r = subprocess.run(["gh", "api", f"repos/{repo}/readme", "--jq", ".size"], capture_output=True, text=True)
+    r = subprocess.run(["gh", "api", f"repos/{repo}/readme", "--jq", ".size"], capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return "sin README"
     return f"README presente ({int(r.stdout.strip()):,} bytes)"

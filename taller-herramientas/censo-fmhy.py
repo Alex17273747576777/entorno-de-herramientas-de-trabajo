@@ -83,7 +83,6 @@ def main(repo: str, catalogo: str, salida: str) -> int:
     apps = json.loads(pathlib.Path(catalogo).read_text(encoding='utf-8'))
     apps = apps.get('data') if isinstance(apps, dict) else apps
     repos_catalogo = {r for a in apps if (r := repo_github(a.get('repoUrl') or ''))}
-    dominios_catalogo = {dominio(a.get('repoUrl') or '') for a in apps if a.get('repoUrl')}
     repos_fmhy = collections.Counter(r for e in entradas if (r := repo_github(e['url'])))
     catalogo_en_fmhy = sorted(r for r in repos_catalogo if r in repos_fmhy)
     fmhy_fuera = [(r, n) for r, n in repos_fmhy.most_common() if r not in repos_catalogo]

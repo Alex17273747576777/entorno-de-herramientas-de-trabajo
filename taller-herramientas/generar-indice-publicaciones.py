@@ -25,7 +25,7 @@ for f in sorted(G.glob("*.md")):
     texto = f.read_text(encoding="utf-8")
     titulo = next((l[2:].strip() for l in texto.splitlines() if l.startswith("# ")), f.name)
     args = ["--minimo", "0", "--maximo", "48000"] if tipo == "META" else ["--minimo", "50000", "--maximo", "84000"]
-    r = subprocess.run([str(B), str(f), *args], capture_output=True, text=True)
+    r = subprocess.run([str(B), str(f), *args], capture_output=True, text=True, check=False)
     primer_fallo = ""
     if r.returncode != 0:
         primer_fallo = next((l.strip().replace("ROJO", "", 1).strip() for l in r.stdout.splitlines() if "ROJO" in l), "fallo")
@@ -35,8 +35,8 @@ for f in sorted(G.glob("*.md")):
 lineas = [
     "# Índice único de publicaciones · La Bandita",
     "",
-    f"**Fecha de la medición:** {HOY} · **Carpeta:** `~/projects/guia-bandita/publicaciones` · "
-    f"**Validador:** `validar_publicacion` (Rust) con los topes de cada variante (Meta 0–48.000; pública y privada 50.000–84.000).",
+    (f"**Fecha de la medición:** {HOY} · **Carpeta:** `~/projects/guia-bandita/publicaciones` · "
+    f"**Validador:** `validar_publicacion` (Rust) con los topes de cada variante (Meta 0–48.000; pública y privada 50.000–84.000)."),
     "",
     f"**{len(piezas)} piezas** · {sum(len(v) for v in piezas.values())} ficheros de publicación · {comentarios} comentarios fijados (fuera del índice).",
     "",

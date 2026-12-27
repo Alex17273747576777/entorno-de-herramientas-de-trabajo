@@ -1,0 +1,7 @@
+# Configuración de Ruff del taller.
+# Los scripts CLI con guiones en el nombre (taller-herramientas/censo-*.py,
+# generar-*.py) se ejecutan como programas, no se importan como módulos:
+# N999 (nombre de módulo inválido) no les aplica.
+[lint.per-file-ignores]
+"taller-herramientas/censo-*.py" = ["N999"]
+"taller-herramientas/generar-*.py" = ["N999"]

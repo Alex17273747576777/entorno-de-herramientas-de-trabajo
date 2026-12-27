@@ -26,7 +26,7 @@ GH = shutil.which("gh")
 
 def gh_api(ruta: str):
     """JSON de la API de GitHub con gh (ya autenticado), o None si falla."""
-    r = subprocess.run([GH, "api", ruta], capture_output=True, text=True)
+    r = subprocess.run([GH, "api", ruta], capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return None
     return json.loads(r.stdout)
@@ -87,7 +87,7 @@ def clonar_y_medir(repo: str) -> dict:
     if tmp.exists():
         shutil.rmtree(tmp)
     r = subprocess.run(["git", "clone", "--depth", "1", "-q", f"https://github.com/{repo}.git", str(tmp)],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return {"calidad_codigo": "no se pudo clonar", "dependencias_externas": "no medido"}
     por_ext, lineas = {}, 0
