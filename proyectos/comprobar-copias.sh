@@ -20,7 +20,7 @@
 # Por eso cada MANIFIESTO.sha256 declara su origen en comentarios (`# origen-repo:`,
 # `# origen-rama:`, `# origen-commit:` y una línea `# origen-ruta <copia>: <ruta>` por
 # fichero; sha256sum -c --strict ignora los comentarios) y este script descarga cada
-# fichero del origen por URL cruda de GitHub y lo compara. Los repos son públicos, así
+# fichero del origen (un clon temporal, blobs con git show) y lo compara. Los repos son públicos, así
 # que no hace falta credencial.
 #
 # Del origen se contestan dos cosas:
@@ -33,7 +33,7 @@
 #      copia antigua respecto a la punta de la rama
 #   2  no se encontró NINGÚN manifiesto: que un comprobador pase porque no había nada
 #      que comprobar es el mismo cero silencioso que las fallas 1-5 del registro
-#   3  con --estricto-origen, el origen no se pudo comparar (sin red, sin curl o sin
+#   3  con --estricto-origen, el origen no se pudo comparar (sin red, sin git o sin
 #      declarar el origen). Sin esa bandera se imprime SIN-ORIGEN y se sale 0, pero
 #      diciendo explícitamente que la comparación no se hizo: un verde que no dice qué
 #      comprobó es un verde hueco.
@@ -48,7 +48,6 @@ for argumento in "$@"; do
 done
 
 cd "$(dirname "$0")/.." || exit 1
-CRUDO="https://raw.githubusercontent.com"
 TMP="${TMPDIR:-/tmp}/copias.$$"
 mkdir -p "$TMP"
 trap 'rm -rf "$TMP"' EXIT INT TERM
@@ -97,17 +96,11 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
         sin_origen=$((sin_origen + 1))
         continue
     fi
-    if ! command -v curl >/dev/null 2>&1; then
-        echo "  SIN-ORIGEN $proyecto: no hay curl en este equipo"
+    if ! command -v git >/dev/null 2>&1; then
+        echo "  SIN-ORIGEN $proyecto: no hay git en este equipo"
         echo "               → coherencia interna comprobada; la comparación con $repo NO se hizo."
         sin_origen=$((sin_origen + 1))
         continue
-    fi
-    punta=""
-    if [ -n "$rama" ]; then
-        if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/punta" "$CRUDO/$repo/$rama/README.md" 2>/dev/null; then
-            punta="$rama"
-        fi
     fi
 
     infiel=0; antiguo=0; comparados=0
@@ -117,6 +110,18 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
         sin_origen=$((sin_origen + 1))
         continue
     fi
+    # Un solo clon del origen (antes: 16 descargas raw frágiles en CI); los blobs se leen con git show.
+    ORIGEN="$TMP/origen-$proyecto"
+    if ! git clone -q --no-checkout "https://github.com/$repo.git" "$ORIGEN" 2>/dev/null; then
+        echo "  SIN-ORIGEN $proyecto: no se pudo clonar $repo (red o repo)"
+        echo "               → coherencia interna comprobada; la comparación con $repo NO se hizo."
+        sin_origen=$((sin_origen + 1))
+        continue
+    fi
+    punta=""
+    if [ -n "$rama" ] && git -C "$ORIGEN" rev-parse --verify -q "origin/$rama" >/dev/null 2>&1; then
+        punta="$rama"
+    fi
     OLDIFS=$IFS
     IFS='
 '
@@ -125,7 +130,7 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
         copia=$(echo "$linea" | sed 's/^# origen-ruta \([^:]*\): .*/\1/' | sed 's/ *$//')
         ruta=$(echo "$linea" | sed 's/^# origen-ruta [^:]*: //')
         [ -f "$dir/$copia" ] || { echo "  INFIEL   $proyecto/$copia: declarada en el manifiesto y no existe"; infiel=$((infiel+1)); continue; }
-        if ! curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/f" "$CRUDO/$repo/$commit/$ruta" 2>/dev/null; then
+        if ! git -C "$ORIGEN" show "$commit:$ruta" > "$TMP/f" 2>/dev/null; then
             echo "  SIN-ORIGEN $proyecto/$copia: no se pudo descargar $repo@$commit:$ruta"
             echo "               → ¿el commit o la ruta están mal? ¿el fichero vive en otra rama?"
             sin_origen=$((sin_origen + 1))
@@ -137,7 +142,7 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
             echo "               → la copia se editó aquí, o el commit registrado no es el que se copió."
             infiel=$((infiel + 1))
         elif [ -n "$punta" ]; then
-            if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/p" "$CRUDO/$repo/$punta/$ruta" 2>/dev/null; then
+            if git -C "$ORIGEN" show "origin/$punta:$ruta" > "$TMP/p" 2>/dev/null; then
                 if [ "$(sha256_de "$TMP/p")" != "$(sha256_de "$dir/$copia")" ]; then
                     echo "  ANTIGUA  $proyecto/$copia: fiel al commit registrado, pero el origen avanzó"
                     echo "               → republicar desde $repo ($rama:$ruta) y anotar el commit nuevo."
