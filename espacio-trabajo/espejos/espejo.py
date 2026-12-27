@@ -56,7 +56,10 @@ CAMPOS = ("head", "issues_abiertos", "ultimo_release", "pushed_at")
 
 
 def leer_token() -> str | None:
-    """Token de GitHub desde el almacén local (fuera del repo). Nunca se imprime."""
+    """Token de GitHub: primero el entorno seguro (`GH_TOKEN`, p. ej. el de CI);
+    si no, el almacén local de la casa. Nunca se imprime."""
+    if os.environ.get("GH_TOKEN"):
+        return os.environ["GH_TOKEN"]
     ruta = Path(os.environ.get("ESPEJO_TOKENS", "") or Path.home() / ".config/sesion/tokens.json")
     try:
         datos = json.loads(ruta.read_text(encoding="utf-8"))

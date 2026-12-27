@@ -1,0 +1,32 @@
+# Pasada diaria del espejo: foto de los 13 repos + historial, commiteada solo si cambió.
+# El token sale del entorno seguro del runner (secrets.GITHUB_TOKEN), nunca del repo.
+name: espejo-diario
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  espejo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: pasada del espejo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 espacio-trabajo/espejos/espejo.py actualizar
+      - name: commitear el estado si cambió
+        run: |
+          if git diff --quiet; then
+            echo "sin cambios desde la ultima pasada"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898274+github-actions[bot]@users.noreply.github.com"
+          git add espacio-trabajo/espejos/estado.json espacio-trabajo/espejos/cambios.jsonl
+          git commit -m "espejo: pasada diaria $(date -u +%F)"
+          git push
