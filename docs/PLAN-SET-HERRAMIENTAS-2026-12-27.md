@@ -125,3 +125,11 @@ El modo completo real no se ejecutó: varias autoprueba de hijos tardan
 minutos o tocan red. Queda anotada la micro-integración de que `porton.rs`
 invoque `bin/habilidades` cuando exista el binario. Quedan 3 SIN PAR
 locales: `plano` (185) → `escanear` (244) → `entorno` (300).
+
+## Actualización 2026-12-27 · fase 1, cuarta pieza: `plano`
+
+Cerrada con paridad byte a byte en fixtures con clones git reales y en la
+corrida real por defecto contra `~/projects`; benchmark 14 (1,67×, mandan
+los subprocesos `git`). Desviación declarada: un `estado.json` inválido
+hace tronar al Python y aquí se trata como vacío. Quedan 2 SIN PAR
+locales: `escanear` (244) → `entorno` (300).

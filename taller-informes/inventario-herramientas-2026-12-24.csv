@@ -25,7 +25,7 @@ equipo/habilidades/test_guard.py,python,98,,,SUITE (oraculo Python),no,no es her
 equipo/habilidades/verificar.py,python,111,verificar,raiz,CON PAR,SI,
 equipo/habilidades/verificar_issues.py,python,193,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 espacio-trabajo/espejos/espejo.py,python,234,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-espacio-trabajo/espejos/plano.py,python,185,,,SIN PAR,no,
+espacio-trabajo/espejos/plano.py,python,185,plano,raiz,CON PAR,no,
 espacio-trabajo/espejos/vigia_issues.py,python,119,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 habilidades/comparar.py,python,144,comparar,cargo,CON PAR,no,
 habilidades/localizar_riesgo.py,python,62,localizar_riesgo,raiz,CON PAR,no,
