@@ -14,7 +14,7 @@ entorno/medir.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 entorno/restaurar-toolchain-kotlin.sh,shell,82,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/arranque.sh,shell,36,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/cierre.py,python,251,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/escanear.py,python,244,,,SIN PAR,no,
+equipo/habilidades/escanear.py,python,244,escanear,raiz,CON PAR,no,
 equipo/habilidades/espejar.py,python,198,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 equipo/habilidades/gh.py,python,228,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 equipo/habilidades/guard.py,python,209,guard,raiz,CON PAR,no,

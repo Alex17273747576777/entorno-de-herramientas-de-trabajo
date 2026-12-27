@@ -90,6 +90,7 @@ taller-rust/
 | `porton` | portón de entrada del turno: escanear + probar habilidades + plan (orquesta a los hijos Python hasta que se migren) | raíz |
 | `habilidades` | maestro de habilidades: MEDIDA/DECLARADA/PAPEL/ROTA ejecutando las autoprueba del kit | raíz |
 | `plano` | clones locales contra la foto del espejo: al día, distinto, sin clon o sin `.git` | raíz |
+| `escanear` | escaneo previo del entorno: caja, taller, JDK, SDK, claves y habilidades, con línea base | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |

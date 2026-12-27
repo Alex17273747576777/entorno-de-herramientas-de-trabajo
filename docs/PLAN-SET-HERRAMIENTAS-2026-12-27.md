@@ -133,3 +133,13 @@ corrida real por defecto contra `~/projects`; benchmark 14 (1,67×, mandan
 los subprocesos `git`). Desviación declarada: un `estado.json` inválido
 hace tronar al Python y aquí se trata como vacío. Quedan 2 SIN PAR
 locales: `escanear` (244) → `entorno` (300).
+
+## Actualización 2026-12-27 · fase 1, quinta pieza: `escanear`
+
+Cerrada con paridad byte a byte en layout falso completo y `--autoprueba`
+real idéntica en ambos; benchmark 15 con sus caveats (en la caja real
+manda la E/S del recorrido, con varianza entre pasadas; la clasificación
+por dirent dejó el recorrido en el orden de `os.walk`). Queda 1 SIN PAR
+local: `entorno` (300), que cierra la fase 1. Después, la micro-integración
+de `porton.rs` para invocar `bin/escanear` y `bin/habilidades` si existen
+(hoy sigue llamando a los `.py`, ya con par Rust).

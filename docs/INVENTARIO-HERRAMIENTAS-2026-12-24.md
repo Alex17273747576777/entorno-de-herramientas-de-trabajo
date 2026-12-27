@@ -7,13 +7,13 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 51 |
+| CON PAR | 52 |
 | COPIA DE PROYECTO | 39 |
 | SIN PAR · taller-cargo | 16 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
-| SIN PAR | 2 |
 | INFRA | 2 |
+| SIN PAR | 1 |
 | Demo de bindings | 1 |
 
 ## CON PAR
@@ -25,6 +25,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/medir-pieza | 83 | medir_pieza | raiz | no |  |
 | bin/pruebas-descubiertas.py | 55 | pruebas_descubiertas | raiz | no |  |
 | bin/trasladar-issues.py | 97 | trasladar_issues | raiz | SI |  |
+| equipo/habilidades/escanear.py | 244 | escanear | raiz | no |  |
 | equipo/habilidades/guard.py | 209 | guard | raiz | no |  |
 | equipo/habilidades/habilidades.py | 134 | habilidades | raiz | no |  |
 | equipo/habilidades/porton.py | 118 | porton | raiz | no |  |
@@ -165,19 +166,18 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/montar_entorno.sh | 56 |  |  | no | shell de arranque; no migrable por diseno |
 | taller-herramientas/vigilar-proceso.sh | 88 |  |  | no | shell de arranque; no migrable por diseno |
 
-## SIN PAR
-
-| herramienta | lineas | par_rust | origen_par | red | nota |
-|---|---|---|---|---|---|
-| equipo/habilidades/escanear.py | 244 |  |  | no |  |
-| kit/entorno.py | 300 |  |  | no |  |
-
 ## INFRA
 
 | herramienta | lineas | par_rust | origen_par | red | nota |
 |---|---|---|---|---|---|
 | lib/__init__.py | 2 |  |  | no |  |
 | taller-herramientas/__init__.py | 1 |  |  | no |  |
+
+## SIN PAR
+
+| herramienta | lineas | par_rust | origen_par | red | nota |
+|---|---|---|---|---|---|
+| kit/entorno.py | 300 |  |  | no |  |
 
 ## Demo de bindings
 
