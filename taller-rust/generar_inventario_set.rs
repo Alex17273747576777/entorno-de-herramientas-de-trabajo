@@ -29,6 +29,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("habilidades/verificar_perfil.py", "verificar_perfil", "raiz", false),
     ("lib/auditoria.py", "medir_pieza", "raiz", false),
     ("lib/medicion.py", "medir_pieza", "raiz", false),
+    ("kit/validar_workflows.py", "validar_workflows", "raiz", false),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
     ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),

@@ -93,3 +93,12 @@ El generador del inventario quedó versionado en
 limpia con `rustc -O`, `--autoprueba` 9/9 (con control negativo), 2 tests
 unitarios en verde, regeneración byte-idéntica e idempotente y
 `make prueba` en verde. Siguiente paso: la fase 1 de este plan.
+
+## Actualización 2026-12-27 · fase 1, primera pieza: `validar_workflows`
+
+Cerrada con paridad byte a byte en el alcance declarado (parser std-only del
+bloque `jobs:`; desviaciones documentadas en la cabecera del `.rs`) y
+benchmark 11 (~150× de mediana, con el caveat del coste fijo Python+PyYAML).
+El inventario regenerado baja los SIN PAR locales a 5. Orden que sigue:
+`porton` (118) → `habilidades` (134) → `plano` (185, nacido en la
+reconstrucción de espejos) → `escanear` (244) → `entorno` (300).

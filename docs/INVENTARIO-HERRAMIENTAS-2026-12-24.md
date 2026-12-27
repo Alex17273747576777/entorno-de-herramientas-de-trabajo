@@ -7,12 +7,12 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 47 |
+| CON PAR | 48 |
 | COPIA DE PROYECTO | 39 |
 | SIN PAR · taller-cargo | 16 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
-| SIN PAR | 6 |
+| SIN PAR | 5 |
 | INFRA | 2 |
 | Demo de bindings | 1 |
 
@@ -30,6 +30,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
 | habilidades/verificar_perfil.py | 154 | verificar_perfil | raiz | no |  |
+| kit/validar_workflows.py | 115 | validar_workflows | raiz | no |  |
 | lib/auditoria.py | 51 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | lib/medicion.py | 71 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | proyectos/equipo/herramientas/guard.py | 191 | guard | raiz | no |  |
@@ -170,7 +171,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/porton.py | 118 |  |  | no |  |
 | espacio-trabajo/espejos/plano.py | 185 |  |  | no |  |
 | kit/entorno.py | 300 |  |  | no |  |
-| kit/validar_workflows.py | 115 |  |  | no |  |
 
 ## INFRA
 

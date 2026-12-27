@@ -85,6 +85,8 @@ taller-rust/
 | `comparar_arboles` | compara dos carpetas por contenido (SHA-256): igual, modificado, solo en A/B | raíz |
 | `generar_censo_appteka_md` | genera el censo filtrado de Appteka (Markdown) desde los JSON de la cosecha | raíz |
 | `guard` | guardián previo al push: credenciales, llaves sin cerrar y prosa donde va código | raíz |
+| `generar_inventario_set` | el inventario del set de herramientas, generado y no recordado | raíz |
+| `validar_workflows` | caza en los workflows lo que PyYAML no ve (uses+runs-on, continue-on-error, test -n) | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |

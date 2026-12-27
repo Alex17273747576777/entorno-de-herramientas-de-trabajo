@@ -35,7 +35,7 @@ kit/clonar.py,python,102,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 kit/entorno.py,python,300,,,SIN PAR,no,
 kit/idiosincrasia.py,python,183,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 kit/reanudar.py,python,186,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/validar_workflows.py,python,115,,,SIN PAR,no,
+kit/validar_workflows.py,python,115,validar_workflows,raiz,CON PAR,no,
 lib/__init__.py,python,2,,,INFRA,no,
 lib/auditoria.py,python,51,medir_pieza,raiz,CON PAR,no,motor de medir_pieza (medicion equivalente; CLI distinta)
 lib/medicion.py,python,71,medir_pieza,raiz,CON PAR,no,motor de medir_pieza (medicion equivalente; CLI distinta)
