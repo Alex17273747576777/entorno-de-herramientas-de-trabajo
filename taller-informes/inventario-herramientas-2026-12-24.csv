@@ -18,7 +18,7 @@ equipo/habilidades/escanear.py,python,244,,,SIN PAR,no,
 equipo/habilidades/espejar.py,python,198,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 equipo/habilidades/gh.py,python,228,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 equipo/habilidades/guard.py,python,209,guard,raiz,CON PAR,no,
-equipo/habilidades/habilidades.py,python,134,,,SIN PAR,no,
+equipo/habilidades/habilidades.py,python,134,habilidades,raiz,CON PAR,no,
 equipo/habilidades/montar_entorno.sh,shell,56,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/porton.py,python,118,porton,raiz,CON PAR,no,
 equipo/habilidades/test_guard.py,python,98,,,SUITE (oraculo Python),no,no es herramienta migrable

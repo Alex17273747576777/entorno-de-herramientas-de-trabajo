@@ -114,3 +114,14 @@ hijos instantáneos) es hoy el arranque del intérprete. `arranque.sh` no se
 tocó: seguirá con el `.py` hasta que `escanear`/`habilidades` sean binarios.
 Quedan 4 SIN PAR locales: `habilidades` (134) → `plano` (185) →
 `escanear` (244) → `entorno` (300).
+
+## Actualización 2026-12-27 · fase 1, tercera pieza: `habilidades`
+
+Cerrada con paridad byte a byte en el kit real (`--rapido`/`--json`/
+`--autoprueba`/`--help`) y con kits falsos para el modo completo; benchmark
+13 con sus caveats (en `--rapido` manda el arranque del intérprete; en el
+completo mandan los arranques de los hijos Python, los mismos en ambos).
+El modo completo real no se ejecutó: varias autoprueba de hijos tardan
+minutos o tocan red. Queda anotada la micro-integración de que `porton.rs`
+invoque `bin/habilidades` cuando exista el binario. Quedan 3 SIN PAR
+locales: `plano` (185) → `escanear` (244) → `entorno` (300).
