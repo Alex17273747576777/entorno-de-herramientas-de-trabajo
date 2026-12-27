@@ -31,3 +31,6 @@ credentials*.json
 # Excepción expresa del dueño (2026-12-25): .coverage SÍ se versiona
 # (informe de cobertura escaneado: sin patrones de secreto).
 !.coverage
+# Estado de runtime de esta máquina (escanear.py lo regenera en cada corrida):
+# medidas de la caja local, no reproducibilidad del proyecto.
+equipo/habilidades/.estado-entorno.json
