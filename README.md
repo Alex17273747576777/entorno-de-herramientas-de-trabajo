@@ -167,9 +167,9 @@ destino por carpeta. **Nada se mueve sin actualizar sus referencias y con
 | `entorno/` | **conservar** | scripts de entorno (`buscar-v2.py`, credencial gh, investigación) |
 | `armeria/` | **conservar** | índice/reglamento y copia de `ojo.py` cotejada en el inventario |
 | `kit/` y `habilidades/` | **legacy en revisión** | kits de arranque duplicados entre sí (`reanudar.py` en ambos); destino: un solo kit en fase 2, tras mapear referencias |
-| `espacio-unico/` | **migrar en fase 2** → `proyectos/<repo>/` | borradores de issues por proyecto (anizen, equipo…) |
+| `proyectos/<repo>/` (antes `espacio-unico/`) | **conservar** (migrado 2026-12-27) | borradores de issues e informes por proyecto (anizen, equipo, kototoro, shinku), junto a los demás papeles de cada proyecto |
 | `proyectos/nox/` | **conservar** (migrado 2026-12-27 desde `nox/`) | informe de Nox y el issue de módulos sin tests, junto al resto de Nox |
-| `piezas/` | **migrar en fase 2** → `docs/piezas-historicas/` | piezas y mediciones históricas (nov-2026) |
+| `docs/piezas-historicas/` | **conservar** (migrado 2026-12-27 desde `piezas/`) | piezas y mediciones históricas (nov-2026) |
 | `proyectos/kisara/` | **conservar** (migrado 2026-12-27 desde `kisara/`) | verificación de Komikku junto a los demás papeles de kisara en `proyectos/` |
 
 Los repos propios y sus normas de commits están en

@@ -32,7 +32,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-CONTROL = Path("/home/user/espacio-unico/proyectos/equipo/PUNTO-DE-CONTROL.json")
+CONTROL = Path(__file__).resolve().parents[1] / "proyectos/equipo/PUNTO-DE-CONTROL.json"
 TALLER = Path("/var/tmp/taller")
 REPOS = ["kototoro", "kisara", "ShinKu", "AniZen", "komikku"]
 
