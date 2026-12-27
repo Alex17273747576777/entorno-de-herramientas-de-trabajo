@@ -147,6 +147,36 @@ TODO BIEN
 
 ---
 
+## 🗺️ Mapa de carpetas raíz (2026-12-27)
+
+La tabla de «Qué hay aquí» es de noviembre; este mapa es la declaración vigente de
+destino por carpeta. **Nada se mueve sin actualizar sus referencias y con
+`make todo` en verde** (varios scripts se invocan por ruta desde el Makefile).
+
+| carpeta | destino declarado | nota |
+|---|---|---|
+| `bin/ lib/ tests/ muestras/` | **conservar** (núcleo) | medir-pieza original, su motor y sus pruebas; los usa `make prueba`/`medir` |
+| `taller-rust/` | **conservar** (núcleo) | los pares Rust del taller (59 raíz + 9 cargo + bindings) |
+| `taller-herramientas/` | **conservar** | originales Python del taller y lanzadores (`retomar.sh` ya prefiere Rust) |
+| `taller-informes/` | **conservar** | informes generados y versionados (métricas, regresión, índices) |
+| `taller-trabajo/` | **conservar** | artefactos de trabajo del taller (revisiones, inventarios de issues) |
+| `docs/` | **conservar** | auditorías, planes e informes fechados del repo |
+| `proyectos/` | **conservar** | capa de proyectos con `MANIFIESTO.sha256` por copia (ver sección de abajo) |
+| `reglas/` | **conservar** | normas duras locales (espejo de `normas-de-diseno`) |
+| `equipo/` | **conservar** | equipo/habilidades: lo ejecuta `make guard-tests`; no mover sin tocar el Makefile |
+| `entorno/` | **conservar** | scripts de entorno (`buscar-v2.py`, credencial gh, investigación) |
+| `armeria/` | **conservar** | índice/reglamento y copia de `ojo.py` cotejada en el inventario |
+| `kit/` y `habilidades/` | **legacy en revisión** | kits de arranque duplicados entre sí (`reanudar.py` en ambos); destino: un solo kit en fase 2, tras mapear referencias |
+| `espacio-unico/` | **migrar en fase 2** → `proyectos/<repo>/` | borradores de issues por proyecto (anizen, equipo…) |
+| `nox/` | **migrar en fase 2** → `proyectos/nox/` | informe e issue sueltos de Nox |
+| `piezas/` | **migrar en fase 2** → `docs/piezas-historicas/` | piezas y mediciones históricas (nov-2026) |
+| `kisara/` | **migrar en fase 2** → `proyectos/kisara/` | una nota de verificación suelta |
+
+Los repos propios y sus normas de commits están en
+[`docs/REORGANIZACION-REPOS-2026-12-27.md`](docs/REORGANIZACION-REPOS-2026-12-27.md).
+
+---
+
 ## 📁 Capa de proyectos (2026-11-13)
 
 | ruta | qué |
