@@ -25,10 +25,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-CAJA = Path('/home/user')
+CAJA = Path.home()
 TALLER = Path('/var/tmp/taller')
 SDK = Path('/var/tmp/android-sdk')
-LINEA_BASE = Path('/home/user/habilidades/kit/.estado-entorno.json')
+LINEA_BASE = Path(__file__).resolve().parent / '.estado-entorno.json'
 
 LIMITE_MB = 128
 LIMITE_FICHEROS = 10_000
@@ -83,7 +83,7 @@ def plataformas() -> list[str]:
 
 
 def claves() -> dict[str, bool]:
-    kit = Path('/home/user/habilidades/kit')
+    kit = Path(__file__).resolve().parents[2] / 'proyectos/equipo/herramientas'
     if not (kit / 'tokens.py').exists():
         return {}
     sys.path.insert(0, str(kit))
@@ -110,7 +110,7 @@ def claves() -> dict[str, bool]:
 
 
 def herramientas() -> dict[str, bool]:
-    kit = Path('/home/user/habilidades/kit')
+    kit = Path(__file__).resolve().parent
     if not kit.exists():
         return {}
     return {p.stem: (p.with_suffix('.py').exists() and '--autoprueba' in p.read_text(errors='ignore'))
@@ -132,7 +132,7 @@ def escanear() -> tuple[dict, list[str], list[str]]:
         avisos.append(f'caja de entrega alta: {mb} MB / {fich} ficheros')
 
     if (CAJA / 'android-sdk').exists():
-        bloqueos.append('¡el SDK está DENTRO de /home/user! mover a /var/tmp antes de compilar')
+        bloqueos.append(f'¡el SDK está DENTRO de {CAJA}! mover a /var/tmp antes de compilar')
 
     taller = TALLER.exists()
     if not taller:
@@ -209,7 +209,7 @@ def autoprueba() -> int:
     """Se prueba a sí mismo: lo que mide, lo mide bien."""
     fallos = 0
     # 1. tamano_mb de algo que existe y de algo que no
-    if tamano_mb(Path('/home/user')) <= 0:
+    if tamano_mb(CAJA) <= 0:
         print('  FALLO: la caja mide 0 MB'); fallos += 1
     if tamano_mb(Path('/ruta/que/no/existe')) != 0:
         print('  FALLO: una ruta ausente no da 0'); fallos += 1

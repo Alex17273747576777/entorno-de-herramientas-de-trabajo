@@ -23,8 +23,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-KIT = Path('/home/user/habilidades/kit')
-DOC = Path('/home/user/espacio-unico/proyectos/equipo/HABILIDADES-NUEVAS.md')
+KIT = Path(__file__).resolve().parent
+DOC = KIT.parents[1] / 'proyectos/equipo/HABILIDADES-NUEVAS.md'
 
 # Mapa: habilidad -> script que la hace cumplir. Si no hay script, es PAPEL.
 MAPA = {

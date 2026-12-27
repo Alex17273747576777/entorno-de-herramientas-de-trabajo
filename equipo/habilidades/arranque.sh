@@ -5,9 +5,9 @@
 # /home/user, qué habilidades están rotas. Ese repaso se olvidaba un renglón por turno, y el
 # renglón olvidado era siempre el caro.
 #
-# Uso:  bash /home/user/habilidades/kit/arranque.sh
+# Uso:  bash equipo/habilidades/arranque.sh   (desde la raíz del repo)
 set -uo pipefail
-KIT=/home/user/habilidades/kit
+KIT="$(cd "$(dirname "$0")" && pwd)"
 
 echo "############ ARRANQUE DE TURNO · $(date '+%Y-%m-%d %H:%M:%S') ############"
 echo
@@ -19,7 +19,7 @@ PORTON=$?
 echo
 echo "############ SONDAS RÁPIDAS ############"
 printf '  caja de entrega : %s MB / %s ficheros\n' \
-  "$(du -sm /home/user | cut -f1)" "$(find /home/user -type f | wc -l)"
+  "$(du -sm "$HOME" | cut -f1)" "$(find "$HOME" -type f | wc -l)"
 printf '  taller          : %s\n' "$([ -d /var/tmp/taller ] && echo presente || echo AUSENTE)"
 printf '  swap            : %s\n' "$(/sbin/swapon --show 2>/dev/null | awk '/swapfile/{print $3}' || echo AUSENTE)"
 printf '  RAM             : %s MB\n' "$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)"

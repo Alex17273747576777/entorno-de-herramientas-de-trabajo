@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-KIT = Path('/home/user/habilidades/kit')
+KIT = Path(__file__).resolve().parent
 
 
 def correr(script: str, *args: str, timeout: int = 300) -> tuple[int, str]:

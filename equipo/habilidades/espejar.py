@@ -28,7 +28,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, '/home/user/habilidades/kit')
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'proyectos/equipo/herramientas'))
 
 REPO = 'entorno-de-herramientas-de-trabajo'
 USUARIO = {

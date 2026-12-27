@@ -41,7 +41,7 @@ SDK = Path("/var/tmp/android-sdk")
 GRADLE_HOME = Path("/var/tmp/gradle-home")
 TALLER = Path("/var/tmp/taller")
 ALMACEN = Path("/var/tmp/cache/entorno")
-ESTADO = Path("/home/user/espacio-unico/proyectos/equipo/entorno/entorno-estado.json")
+ESTADO = Path(__file__).resolve().parents[1] / "proyectos/equipo/entorno/entorno-estado.json"
 
 # Cada capa: nombre, ruta, y los ficheros que definen su contenido (su huella).
 CAPAS = [
@@ -49,7 +49,7 @@ CAPAS = [
         "nombre": "sdk",
         "ruta": SDK,
         "define": [
-            "/home/user/habilidades/kit/montar_entorno.sh",
+            str(Path(__file__).resolve().parents[1] / "equipo/habilidades/montar_entorno.sh"),
         ],
         "obligatoria": True,
         "por_que": "sin platform 37.2 y build-tools 37 no compila Kototoro (compileSdk release(37) minor 1)",
@@ -58,7 +58,7 @@ CAPAS = [
         "nombre": "gradle-home",
         "ruta": GRADLE_HOME,
         "define": [
-            "/home/user/.gradle/gradle.properties",
+            str(Path.home() / ".gradle/gradle.properties"),
         ],
         "obligatoria": False,
         "por_que": "sin caché, cada turno vuelve a descargar 6 GB de dependencias",

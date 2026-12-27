@@ -97,7 +97,7 @@ def entorno() -> dict:
 
 def nube() -> dict:
     respaldos = sorted(
-        Path("/home/user/respaldo-nube").glob("bloque-*.tar.gz"),
+        Path.home().joinpath("respaldo-nube").glob("bloque-*.tar.gz"),
         key=lambda p: p.stat().st_mtime,  # por fecha, no por nombre: el último subido, no el último alfabético
     )
     if not respaldos:
