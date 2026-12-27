@@ -105,7 +105,7 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
     fi
     punta=""
     if [ -n "$rama" ]; then
-        if curl -fsSL --max-time 30 -o "$TMP/punta" "$CRUDO/$repo/$rama/README.md" 2>/dev/null; then
+        if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/punta" "$CRUDO/$repo/$rama/README.md" 2>/dev/null; then
             punta="$rama"
         fi
     fi
@@ -125,7 +125,7 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
         copia=$(echo "$linea" | sed 's/^# origen-ruta \([^:]*\): .*/\1/' | sed 's/ *$//')
         ruta=$(echo "$linea" | sed 's/^# origen-ruta [^:]*: //')
         [ -f "$dir/$copia" ] || { echo "  INFIEL   $proyecto/$copia: declarada en el manifiesto y no existe"; infiel=$((infiel+1)); continue; }
-        if ! curl -fsSL --max-time 30 -o "$TMP/f" "$CRUDO/$repo/$commit/$ruta" 2>/dev/null; then
+        if ! curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/f" "$CRUDO/$repo/$commit/$ruta" 2>/dev/null; then
             echo "  SIN-ORIGEN $proyecto/$copia: no se pudo descargar $repo@$commit:$ruta"
             echo "               → ¿el commit o la ruta están mal? ¿el fichero vive en otra rama?"
             sin_origen=$((sin_origen + 1))
@@ -137,7 +137,7 @@ for m in proyectos/*/herramientas/MANIFIESTO.sha256; do
             echo "               → la copia se editó aquí, o el commit registrado no es el que se copió."
             infiel=$((infiel + 1))
         elif [ -n "$punta" ]; then
-            if curl -fsSL --max-time 30 -o "$TMP/p" "$CRUDO/$repo/$punta/$ruta" 2>/dev/null; then
+            if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 30 -o "$TMP/p" "$CRUDO/$repo/$punta/$ruta" 2>/dev/null; then
                 if [ "$(sha256_de "$TMP/p")" != "$(sha256_de "$dir/$copia")" ]; then
                     echo "  ANTIGUA  $proyecto/$copia: fiel al commit registrado, pero el origen avanzó"
                     echo "               → republicar desde $repo ($rama:$ruta) y anotar el commit nuevo."
