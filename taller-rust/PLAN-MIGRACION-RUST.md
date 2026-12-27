@@ -118,6 +118,19 @@ Corpus: 2.399.000 bytes. Salida JSON idéntica en las 12 piezas reales (comparad
 
 **Resultado: ~1,9× más rápido en Rust.** El comprobante hace muchas pasadas sobre el texto y la regex de Python está en C; la ventaja es honesta, no espectacular.
 
+## Benchmark 8 (2026-12-27): tanda de cierre (portero, medir_pieza, doctor, inventario)
+
+Mediciones en este equipo (3 pasadas por lenguaje, medianas), con salida comparada:
+
+| Herramienta | Python | Rust | Ratio | Salida |
+|---|---:|---:|---:|---|
+| `portero-taller` (fichero, tras corregir rutas SDK/taller) | 29,8 s | 10,0 s | **~3,0×** | byte a byte idéntica |
+| `medir_pieza` (`muestras/p31.md`) | 0,80 s | 0,024 s | ~33× | medición equivalente (mismos conteos: 45.540 car., 27.497 útiles, FALTA 17.503); presentación distinta declarada (la CLI Rust es compacta y de un fichero, sin `--tabla` por lote) |
+| `doctor` | 0,84 s | 0,25 s | ~3,4× | difiere en la primera comprobación (Python cita su versión; Rust cita rustc); el resto coincide |
+| `inventario_entorno` | 16,4 s | 22,0 s | **0,75× (Rust más lento aquí)** | idéntica salvo la línea de atribución del generador; domina lanzar ~25 subprocesos de versión |
+
+Lección declarada: la ventaja de Rust aparece cuando el trabajo es de cómputo interno; cuando manda lanzar subprocesos externos (`inventario_entorno`), el binario no ahorra nada. Los benchmarks completos de *todas* las herramientas siguen en curso (fase 4); esta tanda no los sustituye.
+
 ## El taller Rust
 
 - `Makefile`: `make todo` compila las herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.

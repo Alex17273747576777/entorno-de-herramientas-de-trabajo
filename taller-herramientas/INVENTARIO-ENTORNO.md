@@ -1,4 +1,4 @@
-# Inventario del entorno · generado el 2026-12-25
+# Inventario del entorno · generado el 2026-12-27
 
 > Generado por `taller-rust/inventario_entorno.rs`. **No editar a mano**: se regenera.
 
