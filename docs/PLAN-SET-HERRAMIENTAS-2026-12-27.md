@@ -102,3 +102,15 @@ benchmark 11 (~150× de mediana, con el caveat del coste fijo Python+PyYAML).
 El inventario regenerado baja los SIN PAR locales a 5. Orden que sigue:
 `porton` (118) → `habilidades` (134) → `plano` (185, nacido en la
 reconstrucción de espejos) → `escanear` (244) → `entorno` (300).
+
+## Actualización 2026-12-27 · fase 1, segunda pieza: `porton`
+
+Cerrada como orquestador Rust sobre los mismos hijos Python (la carpeta de
+los hijos se resuelve desde el ejecutable o `PORTON_KIT`; desviaciones en la
+cabecera del `.rs`). Paridad byte a byte con hijos falsos deterministas y
+corrida real equivalente en estructura y exit; benchmark 12 declara que con
+hijos reales mandan ellos (~1,0×) y que el ahorro del envoltorio (2,15× con
+hijos instantáneos) es hoy el arranque del intérprete. `arranque.sh` no se
+tocó: seguirá con el `.py` hasta que `escanear`/`habilidades` sean binarios.
+Quedan 4 SIN PAR locales: `habilidades` (134) → `plano` (185) →
+`escanear` (244) → `entorno` (300).

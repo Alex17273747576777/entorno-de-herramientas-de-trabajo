@@ -87,6 +87,7 @@ taller-rust/
 | `guard` | guardián previo al push: credenciales, llaves sin cerrar y prosa donde va código | raíz |
 | `generar_inventario_set` | el inventario del set de herramientas, generado y no recordado | raíz |
 | `validar_workflows` | caza en los workflows lo que PyYAML no ve (uses+runs-on, continue-on-error, test -n) | raíz |
+| `porton` | portón de entrada del turno: escanear + probar habilidades + plan (orquesta a los hijos Python hasta que se migren) | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |

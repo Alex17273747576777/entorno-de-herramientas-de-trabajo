@@ -7,12 +7,12 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 48 |
+| CON PAR | 49 |
 | COPIA DE PROYECTO | 39 |
 | SIN PAR · taller-cargo | 16 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
-| SIN PAR | 5 |
+| SIN PAR | 4 |
 | INFRA | 2 |
 | Demo de bindings | 1 |
 
@@ -26,6 +26,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/pruebas-descubiertas.py | 55 | pruebas_descubiertas | raiz | no |  |
 | bin/trasladar-issues.py | 97 | trasladar_issues | raiz | SI |  |
 | equipo/habilidades/guard.py | 209 | guard | raiz | no |  |
+| equipo/habilidades/porton.py | 118 | porton | raiz | no |  |
 | equipo/habilidades/verificar.py | 111 | verificar | raiz | SI |  |
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
@@ -168,7 +169,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 |---|---|---|---|---|---|
 | equipo/habilidades/escanear.py | 244 |  |  | no |  |
 | equipo/habilidades/habilidades.py | 134 |  |  | no |  |
-| equipo/habilidades/porton.py | 118 |  |  | no |  |
 | espacio-trabajo/espejos/plano.py | 185 |  |  | no |  |
 | kit/entorno.py | 300 |  |  | no |  |
 
