@@ -1,0 +1,84 @@
+# PLAN DEL SET DE HERRAMIENTAS · dónde quedó y ruta a completarlo (2026-12-27)
+
+## Dónde quedó (medido hoy sobre el inventario versionado)
+
+El set del taller está inventariado en `taller-informes/inventario-herramientas-2026-12-24.csv`
+(129 filas): **45 CON PAR** (existe el `.rs` en disco), 35 solo-Rust,
+**22 SIN PAR** (8 locales + 14 de taller-cargo), 9 envolturas de shell,
+7 suites-oráculo Python, 43 copias de proyecto (fuera del set), 2 infra y 1 demo.
+Sobre eso, desde el 24-dic se sumaron con paridad verificada: `censo_fmhy`,
+`comparar_arboles`, `generar_censo_appteka_md`, `guard` (commit `77e9e00`),
+y nacieron en Python los tres del sistema de espejos (`espejo`, `plano`,
+`vigia_issues`, reconstruidos 2026-12-27): entran al set como **SIN PAR nuevos**.
+
+Aclaraciones al conteo SIN PAR:
+- `lib/medicion.py` + `lib/auditoria.py` **ya están portados** como motor dentro de
+  `medir_pieza.rs` (misma medición; difiere la presentación CLI). Al regenerar el
+  inventario (fase 0) pasan a CON PAR vía `medir_pieza`.
+- `habilidades/kit/reanudar.py` ya no existe (unificado en `kit/reanudar.py` el 2026-12-27);
+  el CSV es anterior a esa fusión.
+
+## Ruta propuesta (la que este plan adopta)
+
+### Fase 0 · Inventario único regenerable
+Guardar en el repo el generador del inventario (hoy el CSV se hizo con un script
+no versionado: riesgo P7 ya declarado) y regenerarlo: una fila por script con
+estado (CON PAR / SIN PAR-raíz / SIN PAR-cargo / NO MIGRABLE por diseño /
+SUITE-oráculo / DUPLICADO), incluyendo `equipo/`, `kit/`, `entorno/` y
+`espacio-trabajo/espejos/`, que hoy quedan fuera del CSV.
+
+### Fase 1 · Cerrar los SIN PAR locales (orden pequeño → grande)
+`validar_workflows` (116, parser YAML acotado std-only) → `porton` (119,
+orquestador: se porta cuando sus scripts invocados ya sean binarios) →
+`habilidades` (135) → `escanear` (245) → `entorno` (301, el mayor).
+(`verificar_issues` es de red: va a la fase 2.)
+Cada uno con el criterio de siempre: misma salida, pruebas, fixture de
+integración y benchmark registrado antes de darlo por migrado.
+
+### Fase 2 · Bucket taller-cargo (red/API)
+14 piezas en 3 familias: equipo (`cierre`, `espejar`, `gh`), censos
+(`censo-ecosistema`, `censo_robusto`, `generar-mega-censo` — comparten motor de
+API: portar el motor una vez) y sueltas (`buscar-v2`, `medir*`, `clonar`,
+`reanudar`, `anotaciones`, `idiosincrasia`). Más los nacidos aquí:
+`espejo` y `vigia_issues` (red → cargo) y `plano` (std-only → raíz).
+
+### Fase 3 · Endurecer el set completo
+- Deduplicar: `doctor.py` existe en dos carpetas para un solo `doctor.rs`;
+  `inventario_entorno.py` en dos; `ojo_indices.py` en dos. Tras paridad, el
+  duplicado Python se archiva, no se mantiene.
+- Crear el arnés único de paridad (`correr-paridad.sh`, citado en el plan de
+  migración pero aún inexistente): una puerta que corre py vs rs sobre fixtures.
+- Regenerar inventario y PLAN con los conteos reales de cierre.
+
+### Fase 4 · Uso automatizado y manual, sin romper lo que hay
+Cada herramienta: CLI estable, códigos de salida documentados, `--autoprueba`
+con control negativo, tests unitarios y de integración, y benchmark registrado.
+La CI ya ejecuta raíz + cargo + bindings + suites Python (run en verde 2026-12-27).
+
+## Dos decisiones donde discrepo de la petición, con motivo
+
+1. **No generar copias en JavaScript/Go/C# por adelantado.** Cuatro
+   implementaciones por herramienta sin consumidores hoy multiplican el drift:
+   cada arreglo habría que hacerlo cuatro veces y probar cuatro veces, y en un
+   año lo más probable es que tres estén podridas. La ruta sostenible es **una
+   implementación canónica en Rust + fixtures dorados** (entradas, salidas
+   esperadas y tests por herramienta): cuando se decida el cambio de entorno,
+   portar desde esa especificación ejecutable es trabajo de días por pieza, no
+   de meses. El camino ya está probado en casa: `red-bindings` expone el
+   clasificador a C y Python desde el mismo núcleo Rust.
+2. **El Python no se retira en bloque antes de la paridad.** Las suites Python
+   son hoy el oráculo que demuestra que cada par Rust produce lo mismo
+   (`make prueba`/`make todo` y la CI dependen de ellas). Retirarlas antes de
+   cerrar la fase 2 dejaría la migración sin red de seguridad. Ruta: cada
+   original Python se archiva cuando su par tenga paridad byte a byte y
+   benchmark; el harness final (`make prueba`) ya tiene su punto de decisión
+   documentado en el plan de migración (M4).
+
+Kotlin queda donde ya estaba la regla: solo en las apps del ecosistema (código
+ajeno); el taller nuevo es Rust o derivado moderno, sin Python nuevo salvo
+oráculo o reconstrucción fiel (como el espejo), siempre con su migración anotada.
+
+## Qué NO se toca en este plan
+Los forks ajenos (ShinKu, Kototoro, kisara, AniZen, extensiones, edit) no se
+reestructuran: de ellos solo salen parches mínimos aguas arriba. Las copias en
+`proyectos/` se quedan con su manifiesto y su contraparte `comprobar-copias`.
