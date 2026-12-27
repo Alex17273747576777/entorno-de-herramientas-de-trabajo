@@ -211,6 +211,10 @@ Paridad byte a byte en los modos reales (`--verificar`, `--capas` con huellas SH
 
 Caveats: `--verificar` lanza `java -version` varias veces y `du` en ambos lados (esos subprocesos mandan); `--capas` es sobre todo arranque del intérprete. Con esto, los SIN PAR locales quedan en cero y la fase 1 del set está cerrada.
 
+## Integración del portón a los binarios (2026-12-27)
+
+`porton` ahora ejecuta `bin/escanear` y `bin/habilidades` cuando están junto al ejecutable, y cae a los `.py` por `python3` cuando no (los demás hijos siguen siendo scripts). `arranque.sh` prefiere `taller-rust/bin/porton` si está compilado, con el mismo fallback. Paridad byte a byte (salvo la fecha al segundo) en layout falso espejo del repo —integrado y sin hermanos, en default/`--autoprueba`/`--montar`/`--help`— y corrida real equivalente en estructura y exit (2) con la misma línea base: 106,9 s integrado frente a 173,3 s del Python con hijos `.py` (1 pasada cada uno; en el layout falso, 3 pasadas: 1.708→601 ms, 2,84×). Tests del portón: 6/6, incluida la preferencia de binario.
+
 ## El taller Rust
 
 - `Makefile`: `make todo` compila las herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.

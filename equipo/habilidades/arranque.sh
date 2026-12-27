@@ -13,7 +13,13 @@ echo "############ ARRANQUE DE TURNO · $(date '+%Y-%m-%d %H:%M:%S') ###########
 echo
 
 # 1 · El portón: escanea, prueba las habilidades y monta solo lo que falta.
-python3 "$KIT/porton.py" --montar
+# Prefiere el binario del taller si está compilado; si no, el portón Python (oráculo).
+PORTON_BIN="$KIT/../../taller-rust/bin/porton"
+if [ -x "$PORTON_BIN" ]; then
+  "$PORTON_BIN" --montar
+else
+  python3 "$KIT/porton.py" --montar
+fi
 PORTON=$?
 
 echo

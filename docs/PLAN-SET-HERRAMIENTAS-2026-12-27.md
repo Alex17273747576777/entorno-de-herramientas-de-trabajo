@@ -153,3 +153,12 @@ idéntico y compatibilidad cruzada de tar en ambos sentidos (benchmark 16).
 cada una con paridad, pruebas y benchmark. Siguiente: la micro-integración
 de `porton.rs` (invocar `bin/escanear`/`bin/habilidades` si existen) y la
 fase 2, el bucket `taller-cargo` de 16 piezas de red/API.
+
+## Actualización 2026-12-27 · micro-integración del portón cerrada
+
+`porton` ya invoca `bin/escanear`/`bin/habilidades` cuando existen junto al
+ejecutable (fallback a los `.py` por `python3`), y `arranque.sh` prefiere
+`bin/porton` con el mismo fallback. Paridad byte a byte en layout espejo
+del repo (integrado y sin hermanos) y corrida real equivalente en exit y
+líneas clave. Siguiente: la fase 2 de este plan, el bucket `taller-cargo`
+de 16 piezas de red/API, empezando por el motor de censos compartido.

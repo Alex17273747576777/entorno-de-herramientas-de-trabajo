@@ -5,10 +5,13 @@
 //! Qué hace: escanea el entorno (`escanear.py --comparar`), prueba las
 //! habilidades (`habilidades.py --rapido`), monta solo lo que falta si se pide
 //! `--montar` (`montar_entorno.sh`), y cierra con el plan y su veredicto.
-//! Qué no hace: no sustituye a sus hijos —los invoca igual que el Python:
-//! `python3` en el PATH (allí `sys.executable`) sobre los scripts de
-//! `equipo/habilidades/`— así que hasta que `escanear`/`habilidades` se migren,
-//! el binario orquesta Python y `arranque.sh` sigue llamando al `.py`.
+//! Qué no hace: no sustituye a sus hijos. `escanear` y `habilidades` se
+//! ejecutan desde `bin/escanear` y `bin/habilidades` si están junto al
+//! ejecutable (la vía del taller ya migrada); si no, por `python3` sobre los
+//! scripts de `equipo/habilidades/`, igual que el Python (allí
+//! `sys.executable`). `espejar`/`verificar.py` y `montar_entorno.sh` siguen
+//! siendo scripts. `arranque.sh` prefiere este binario si está compilado y
+//! cae al `porton.py` de Python si no.
 //! Desviaciones declaradas frente al Python:
 //! - La carpeta de los hijos (su `KIT`) se resuelve desde el ejecutable
 //!   (`taller-rust/bin/../../equipo/habilidades`) o desde el entorno `PORTON_KIT`;
@@ -54,6 +57,8 @@ Códigos: 0 todo listo · 1 avisos · 2 bloqueado
 pub struct Porton {
     pub kit: PathBuf,
     pub python: String,
+    pub bin_escanear: Option<PathBuf>,
+    pub bin_habilidades: Option<PathBuf>,
 }
 
 impl Porton {
@@ -61,7 +66,46 @@ impl Porton {
         Porton {
             kit,
             python: "python3".to_string(),
+            bin_escanear: None,
+            bin_habilidades: None,
         }
+    }
+
+    /// El del uso real: prefiere los binarios hermanos `escanear`/`habilidades`
+    /// si existen junto al ejecutable; si no, los `.py` por `python3`.
+    pub fn por_defecto() -> Self {
+        let kit = kit_por_defecto();
+        let exe_dir = std::env::current_exe()
+            .ok()
+            .and_then(|e| e.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_default();
+        let buscar = |stem: &str| {
+            let candidato = exe_dir.join(stem);
+            if candidato.is_file() {
+                Some(candidato)
+            } else {
+                None
+            }
+        };
+        Porton {
+            kit,
+            python: "python3".to_string(),
+            bin_escanear: buscar("escanear"),
+            bin_habilidades: buscar("habilidades"),
+        }
+    }
+
+    /// Un hijo con par binario: el binario si está; si no, el `.py` por python3.
+    pub fn correr_hijo(&self, binario: &Option<PathBuf>, script: &str, args: &[&str]) -> (i32, String) {
+        if let Some(bin) = binario {
+            let args_os: Vec<std::ffi::OsString> = args.iter().map(|a| (*a).into()).collect();
+            return self.correr_cmd(&bin.to_string_lossy(), &args_os, Some(&self.kit), 300);
+        }
+        self.correr(script, args, 300)
+    }
+
+    pub fn existe_componente(&self, binario: &Option<PathBuf>, script: &str) -> bool {
+        binario.is_some() || self.kit.join(script).exists()
     }
 
     /// Como `correr` del Python: captura stdout y stderr y los devuelve
@@ -149,14 +193,14 @@ impl Porton {
 
     pub fn paso_escanear(&self, comparar: bool) -> (i32, String) {
         if comparar {
-            self.correr("escanear.py", &["--comparar"], 300)
+            self.correr_hijo(&self.bin_escanear, "escanear.py", &["--comparar"])
         } else {
-            self.correr("escanear.py", &[], 300)
+            self.correr_hijo(&self.bin_escanear, "escanear.py", &[])
         }
     }
 
     pub fn paso_probar(&self) -> (i32, String, Vec<String>) {
-        let (cod, salida) = self.correr("habilidades.py", &["--rapido"], 300);
+        let (cod, salida) = self.correr_hijo(&self.bin_habilidades, "habilidades.py", &["--rapido"]);
         (cod, salida.clone(), parse_rotas(&salida))
     }
 
@@ -215,13 +259,19 @@ impl Porton {
 
     pub fn autoprueba(&self) -> i32 {
         let mut fallos = 0;
-        for comp in ["escanear.py", "habilidades.py", "espejar.py", "verificar.py"] {
-            if !self.kit.join(comp).exists() {
+        let componentes: Vec<(&str, Option<&PathBuf>)> = vec![
+            ("escanear.py", self.bin_escanear.as_ref()),
+            ("habilidades.py", self.bin_habilidades.as_ref()),
+            ("espejar.py", None),
+            ("verificar.py", None),
+        ];
+        for (comp, binario) in componentes {
+            if !self.existe_componente(&binario.cloned(), comp) {
                 println!("  FALLO: falta {comp}");
                 fallos += 1;
                 continue;
             }
-            let (cod, _) = self.correr(comp, &["--autoprueba"], 300);
+            let (cod, _) = self.correr_hijo(&binario.cloned(), comp, &["--autoprueba"]);
             if cod != 0 {
                 println!("  FALLO: la autoprueba de {comp} no pasa");
                 fallos += 1;
@@ -300,7 +350,7 @@ fn main() -> ExitCode {
         println!();
         return ExitCode::from(0);
     }
-    let porton = Porton::new(kit_por_defecto());
+    let porton = Porton::por_defecto();
     let cod = if args.iter().any(|a| a == "--autoprueba") {
         porton.autoprueba()
     } else {
@@ -360,6 +410,28 @@ mod tests {
         let kit = kit_falso("montar", esc, HAB_OK, Some("echo montando\n"));
         let p = Porton::new(kit.clone());
         assert_eq!(p.porton(true), 0);
+        let _ = std::fs::remove_dir_all(&kit);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn prefiere_el_binario_hermano_si_esta() {
+        use std::os::unix::fs::PermissionsExt;
+        let kit = kit_falso("binario", ESCANEAR_OK, HAB_OK, None);
+        let bin = kit.join("escanear-binario-falso");
+        std::fs::write(&bin, "#!/bin/sh\necho BINARIO-PRESENTE\nprintf '  VEREDICTO: LISTO\\n'\n").unwrap();
+        std::fs::set_permissions(&bin, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let p = Porton {
+            bin_escanear: Some(bin.clone()),
+            ..Porton::new(kit.clone())
+        };
+        let (cod, salida) = p.paso_escanear(true);
+        assert_eq!(cod, 0);
+        assert!(salida.contains("BINARIO-PRESENTE"));
+        // Sin binario (el constructor nuevo), manda el .py como antes.
+        let p2 = Porton::new(kit.clone());
+        let (_, salida2) = p2.paso_escanear(true);
+        assert!(salida2.contains("ESCANEO"));
         let _ = std::fs::remove_dir_all(&kit);
     }
 
