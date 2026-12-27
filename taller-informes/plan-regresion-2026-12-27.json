@@ -1,0 +1,14 @@
+{
+  "tareas": [
+    {
+      "nombre": "raiz",
+      "comando": "make -C taller-rust pruebas",
+      "reintentos": 0
+    },
+    {
+      "nombre": "cargo",
+      "comando": "cargo test --locked --manifest-path taller-rust/taller-cargo/Cargo.toml",
+      "reintentos": 0
+    }
+  ]
+}

@@ -74,9 +74,19 @@ fn main() -> ExitCode {
     let recorte: String = texto.chars().take(60).collect();
     st.ok("java 21 o superior", bien && mayor, &recorte);
 
-    // 2 · gradle
-    let (bien, salida) = corre("gradle", &["--version"]);
-    let detalle: String = salida.first().map(|s| s.chars().take(40).collect()).unwrap_or_default();
+    // 2 · gradle (Python: primera linea no vacia tras strip, recortada a 40;
+    // corre() solo guarda la primera linea, que en gradle va vacia: se captura entera)
+    let salida_gradle = Command::new("gradle")
+        .arg("--version")
+        .output();
+    let (bien, detalle) = match &salida_gradle {
+        Ok(o) => {
+            let texto = String::from_utf8_lossy(&o.stdout).trim().to_string();
+            let linea = texto.lines().next().unwrap_or("").chars().take(40).collect::<String>();
+            (o.status.success(), linea)
+        }
+        Err(_) => (false, String::new()),
+    };
     st.ok("gradle en PATH", bien, &detalle);
 
     // 3 · plataforma 37.1

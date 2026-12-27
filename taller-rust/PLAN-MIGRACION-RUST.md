@@ -24,7 +24,7 @@
 | 2 | Texto: `clasificar_enlaces.rs` + `validar_publicacion.rs` | compilan, 16 pruebas, **~8,9×** (clasificador) y **~4,9×** (validador) más rápidos que Python | **hecho** |
 | 3 | Red asíncrona: `red-async` (sockets, pool, carga) | compila, 2 pruebas, **10.000 peticiones · 0 errores · ~3.016 pet/s** | **hecho** (bindings pendientes) |
 | 4 | Benchmarks Rust vs Python | informe con tiempo, memoria y estabilidad | **en curso** (ver abajo) |
-| 5 | Integración: `retomar.sh` y el portero usan los binarios Rust | scripts actualizados | pendiente |
+| 5 | Integración: `retomar.sh` y el portero usan los binarios Rust | scripts actualizados | **hecho en `retomar.sh`** (2026-12-27: portero y validador Rust con fallback a Python, paridad byte a byte; benchmarks completos de todas las herramientas siguen en curso en fase 4) |
 
 ## Benchmark medido (2026-12-17)
 

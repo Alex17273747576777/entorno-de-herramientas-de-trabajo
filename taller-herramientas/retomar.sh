@@ -15,9 +15,13 @@ TALLER="$(cd "$H/.." && pwd)"
 GUIA="${GUIA_DIR:-$HOME/projects/guia-bandita}"
 CKPT="$HOME/.taller-checkpoint.json"
 AHORA=$(date -u +%FT%TZ)
+mkdir -p "$TALLER/_trabajo"
 
 echo "== 1 · entorno ($AHORA) =="
-if python3 "$H/portero-taller.py" > "$TALLER/_trabajo/portero-ultimo.log" 2>&1; then
+# Fase 5 (integración Rust): binario del taller si está compilado; si no, el Python equivalente.
+PORTERO_RS="$TALLER/taller-rust/bin/portero-taller"
+if [ -x "$PORTERO_RS" ]; then PORTERO=("$PORTERO_RS"); else PORTERO=(python3 "$H/portero-taller.py"); fi
+if "${PORTERO[@]}" > "$TALLER/_trabajo/portero-ultimo.log" 2>&1; then
   ENTORNO="LISTO"
 else
   ENTORNO="CON FALLOS"
@@ -27,8 +31,13 @@ echo "  → $ENTORNO"
 
 echo "== 2 · publicaciones, en paralelo =="
 if [ -d "$GUIA/publicaciones" ]; then
+  if [ -x "$TALLER/taller-rust/bin/validar_publicacion" ]; then
+    VALBIN="$TALLER/taller-rust/bin/validar_publicacion"
+  else
+    VALBIN="python3 $H/validar_publicacion.py"
+  fi
   find "$GUIA/publicaciones" -maxdepth 1 -name '*.md' ! -name '*comentario*' -print0 | \
-    xargs -0 -P 6 -n 1 sh -c 'f="$1"; case "$f" in *META*) A="--minimo 0 --maximo 48000";; *PRIVADA*) A="--minimo 50000 --maximo 84000";; *) A="--minimo 50000 --maximo 84000";; esac; r=$(python3 "$0" "$f" $A 2>&1 | grep -E "VERDE|ROJO" | head -1); echo "$(basename "$f"): $r"' "$H/validar_publicacion.py" | sort > "$TALLER/_trabajo/publicaciones-ultimo.txt"
+    xargs -0 -P 6 -n 1 sh -c 'f="$1"; case "$f" in *META*) A="--minimo 0 --maximo 48000";; *PRIVADA*) A="--minimo 50000 --maximo 84000";; *) A="--minimo 50000 --maximo 84000";; esac; r=$($0 "$f" $A 2>&1 | grep -E "VERDE|ROJO" | head -1); echo "$(basename "$f"): $r"' "$VALBIN" | sort > "$TALLER/_trabajo/publicaciones-ultimo.txt"
   sed 's/^/  /' "$TALLER/_trabajo/publicaciones-ultimo.txt"
 else
   echo "  (no hay carpeta de publicaciones)"
