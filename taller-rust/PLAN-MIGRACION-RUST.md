@@ -139,6 +139,14 @@ Lección declarada: la ventaja de Rust aparece cuando el trabajo es de cómputo 
 | `localizar_riesgo` (fixture con patrones conocidos) | 0,47 s | 0,03 s | **16,4×** | idéntica byte a byte |
 | `generar_indice_publicaciones` | 3,24 s | 2,73 s | **1,2×** | idéntica salvo la línea «cómo se regenera» (nombra al binario usado; desviación ya declarada en la cabecera) |
 
+## Benchmark 10 (2026-12-27): tanda 3 (comparar_kotlin, generar_variantes)
+
+| Herramienta | Python | Rust | Ratio | Salida |
+|---|---:|---:|---:|---|
+| `comparar_kotlin --autoprueba` | 0,65 s | 0,03 s | **21,4×** | idéntica byte a byte |
+| `comparar_kotlin` (fixture base/fork) | 0,47 s | 0,04 s | **13,2×** | idéntica byte a byte (exit 1 en ambos al haber diferencias) |
+| `generar_variantes` (pieza 01 real, 3 pasadas) | 1,14 s | 0,09 s | **12,2×** | META/PRIVADA byte a byte idénticas |
+
 ## El taller Rust
 
 - `Makefile`: `make todo` compila las herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
