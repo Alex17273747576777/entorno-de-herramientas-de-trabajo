@@ -1,16 +1,16 @@
   ok   java 21 o superior · openjdk version "21.0.13.1" 2026-11-17
   ok   gradle en PATH · ----------------------------------------
-  FALLA plataforma android-37 = 37.1
-  FALLA android.jar válido · ausente
+  ok   plataforma android instalada · android-37.0 (ApiLevel=37.0)
+  ok   android.jar válido · 41 MB
   FALLA kotlinc responde · [Errno 2] No such file or directory: 'kotlinc'
   FALLA d8 responde · [Errno 2] No such file or directory: 'd8'
   ok   aapt2 responde · Android Asset Packaging Tool (aapt) 2.20-android-1
   ok   adb responde · Android Debug Bridge version 1.0.41
-  ok   disco ≥ 1 GB libre · 138077 MB libres
+  ok   disco ≥ 1 GB libre · 137961 MB libres
   ok   sin residuos de descarga
   ok   sin candados huérfanos
   ok   credenciales 600/700
   ok   publicaciones sin fallos del molde
   ok   reloj y fecha verificados · coincide con fuente externa
 
-VEREDICTO: 4 fallo(s) · taller /data/user/0/ai.antialp/files/home/projects/audit
+VEREDICTO: 2 fallo(s) · taller /data/user/0/ai.antialp/files/home/projects/entorno-de-herramientas-de-trabajo

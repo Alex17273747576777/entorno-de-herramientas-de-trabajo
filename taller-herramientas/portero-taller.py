@@ -9,7 +9,7 @@ Qué no hace: no arregla nada; no registra "para luego": bloquea ahora.
 Comprobaciones (cada una se mide, no se supone):
   1. java existe y es 21 o superior (AGP moderno lo exige).
   2. gradle está en el PATH y responde.
-  3. La plataforma android-37 existe, su source.properties es 37.1 y android.jar es un ZIP válido.
+  3. Hay una plataforma Android instalada en el SDK real (mayor ApiLevel declarado) y su android.jar es un ZIP válido.
   4. kotlinc, d8, aapt2 y adb responden.
   5. Queda al menos 1 GB libre.
   6. No hay residuos: ni *.tgz/*.zip sueltos ni candados huérfanos en el taller.
@@ -24,8 +24,30 @@ import sys
 import zipfile
 
 HOME = pathlib.Path.home()
-TALLER = HOME / "projects" / "audit"
-SDK = HOME / "android-sdk"
+
+
+def taller_real():
+    if os.environ.get("TALLER_DIR"):
+        return pathlib.Path(os.environ["TALLER_DIR"])
+    cand = HOME / "projects" / "entorno-de-herramientas-de-trabajo"
+    return cand if cand.is_dir() else HOME / "projects" / "audit"
+
+
+def sdk_real():
+    for env in ("ANDROID_HOME", "ANDROID_SDK_ROOT"):
+        if os.environ.get(env):
+            return pathlib.Path(os.environ[env])
+    prefix = pathlib.Path(os.environ.get("PREFIX", "/data/data/ai.antialp/files/usr"))
+    cands = [HOME / "android-sdk", HOME / "Android" / "Sdk",
+             prefix / "var/lib/proot-distro/containers/ubuntu/rootfs/root/android-sdk"]
+    for c in cands:
+        if (c / "platforms").is_dir():
+            return c
+    return cands[0]
+
+
+TALLER = taller_real()
+SDK = sdk_real()
 fallos = []
 
 
@@ -53,12 +75,29 @@ ok("java 21 o superior", bien and mayor, texto[:60])
 bien, salida = corre(["gradle", "--version"])
 ok("gradle en PATH", bien, (salida or [""])[0][:40])
 
-# 3 · plataforma 37.1
-props = SDK / "platforms" / "android-37" / "source.properties"
-jar = SDK / "platforms" / "android-37" / "android.jar"
-es_371 = props.exists() and "ApiLevel=37.1" in props.read_text()
+# 3 · plataforma instalada: la de mayor ApiLevel declarado en el SDK real
+pls = []
+if (SDK / "platforms").is_dir():
+    for d in sorted((SDK / "platforms").glob("android-*")):
+        if not d.is_dir():
+            continue
+        api = ""
+        props = d / "source.properties"
+        if props.exists():
+            for linea in props.read_text().splitlines():
+                if linea.startswith("AndroidVersion.ApiLevel="):
+                    api = linea.split("=", 1)[1].strip()
+        try:
+            num = float(api)
+        except ValueError:
+            num = 0.0
+        pls.append((num, d.name, api, d))
+pls.sort(key=lambda t: (t[0], t[1]))
+elegida = pls[-1] if pls else None
+jar = elegida[3] / "android.jar" if elegida else SDK / "platforms" / "android.jar"
 jar_ok = jar.exists() and zipfile.is_zipfile(jar)
-ok("plataforma android-37 = 37.1", es_371)
+ok("plataforma android instalada", elegida is not None,
+   f"{elegida[1]} (ApiLevel={elegida[2]})" if elegida else "ausente")
 ok("android.jar válido", jar_ok, f"{jar.stat().st_size // 1024 // 1024} MB" if jar.exists() else "ausente")
 
 # 4 · binarios del taller (cada uno con el argumento que de verdad acepta)

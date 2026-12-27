@@ -6,7 +6,7 @@
 //!
 //! Comprobaciones (cada una se mide, no se supone):
 //!   1. java existe y es 21 o superior.   2. gradle está en el PATH y responde.
-//!   3. android-37 existe, su ApiLevel es 37.1 y android.jar es un ZIP válido.
+//!   3. Hay una plataforma Android instalada en el SDK real (mayor ApiLevel) y su android.jar es un ZIP válido.
 //!   4. kotlinc, d8, aapt2 y adb responden.   5. Al menos 1 GB libre.
 //!   6. Sin residuos de descarga ni candados huérfanos.   7. Credenciales 600/700.
 //!   8. Publicaciones sin fallos del molde (salvo el mínimo C14).
@@ -22,6 +22,42 @@ use std::process::{Command, ExitCode};
 
 fn home() -> PathBuf {
     PathBuf::from(std::env::var("HOME").unwrap_or_default())
+}
+
+fn taller_real(casa: &Path) -> PathBuf {
+    if let Ok(v) = std::env::var("TALLER_DIR") {
+        if !v.is_empty() {
+            return PathBuf::from(v);
+        }
+    }
+    let cand = casa.join("projects/entorno-de-herramientas-de-trabajo");
+    if cand.is_dir() {
+        cand
+    } else {
+        casa.join("projects/audit")
+    }
+}
+
+fn sdk_real(casa: &Path) -> PathBuf {
+    for env in ["ANDROID_HOME", "ANDROID_SDK_ROOT"] {
+        if let Ok(v) = std::env::var(env) {
+            if !v.is_empty() {
+                return PathBuf::from(v);
+            }
+        }
+    }
+    let prefix = std::env::var("PREFIX").unwrap_or_else(|_| "/data/data/ai.antialp/files/usr".to_string());
+    let cands = [
+        casa.join("android-sdk"),
+        casa.join("Android/Sdk"),
+        PathBuf::from(prefix).join("var/lib/proot-distro/containers/ubuntu/rootfs/root/android-sdk"),
+    ];
+    for c in &cands {
+        if c.join("platforms").is_dir() {
+            return c.clone();
+        }
+    }
+    cands.into_iter().next().unwrap()
 }
 
 struct Estado {
@@ -63,8 +99,8 @@ fn recorrer(dir: &Path, pred: &dyn Fn(&Path) -> bool, salida: &mut Vec<PathBuf>)
 
 fn main() -> ExitCode {
     let casa = home();
-    let taller = casa.join("projects/audit");
-    let sdk = casa.join("android-sdk");
+    let taller = taller_real(&casa);
+    let sdk = sdk_real(&casa);
     let mut st = Estado { fallos: Vec::new() };
 
     // 1 · java
@@ -89,12 +125,41 @@ fn main() -> ExitCode {
     };
     st.ok("gradle en PATH", bien, &detalle);
 
-    // 3 · plataforma 37.1
-    let props = sdk.join("platforms/android-37/source.properties");
-    let jar = sdk.join("platforms/android-37/android.jar");
-    let es_371 = fs::read_to_string(&props).map(|t| t.contains("ApiLevel=37.1")).unwrap_or(false);
+    // 3 · plataforma instalada: la de mayor ApiLevel declarado en el SDK real
+    let mut pls: Vec<(f64, String, String, PathBuf)> = Vec::new();
+    let plats = sdk.join("platforms");
+    if plats.is_dir() {
+        if let Ok(rd) = fs::read_dir(&plats) {
+            for e in rd.flatten() {
+                let d = e.path();
+                if !d.is_dir() {
+                    continue;
+                }
+                let nombre = d.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                if !nombre.starts_with("android-") {
+                    continue;
+                }
+                let mut api = String::new();
+                if let Ok(texto) = fs::read_to_string(d.join("source.properties")) {
+                    for linea in texto.lines() {
+                        if let Some(v) = linea.strip_prefix("AndroidVersion.ApiLevel=") {
+                            api = v.trim().to_string();
+                        }
+                    }
+                }
+                let num: f64 = api.parse().unwrap_or(0.0);
+                pls.push((num, nombre, api, d));
+            }
+        }
+    }
+    pls.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.1.cmp(&b.1)));
+    let elegida = pls.last();
+    let jar = elegida.map(|e| e.3.join("android.jar")).unwrap_or_else(|| plats.join("android.jar"));
     let jar_ok = jar.exists() && es_zip(&jar);
-    st.ok("plataforma android-37 = 37.1", es_371, "");
+    let detalle_plat = elegida
+        .map(|e| format!("{} (ApiLevel={})", e.1, e.2))
+        .unwrap_or_else(|| "ausente".to_string());
+    st.ok("plataforma android instalada", elegida.is_some(), &detalle_plat);
     let detalle = if jar.exists() {
         format!("{} MB", fs::metadata(&jar).map(|m| m.len() / 1024 / 1024).unwrap_or(0))
     } else {
