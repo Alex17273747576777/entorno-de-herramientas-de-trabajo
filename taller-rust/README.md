@@ -91,6 +91,7 @@ taller-rust/
 | `habilidades` | maestro de habilidades: MEDIDA/DECLARADA/PAPEL/ROTA ejecutando las autoprueba del kit | raíz |
 | `plano` | clones locales contra la foto del espejo: al día, distinto, sin clon o sin `.git` | raíz |
 | `escanear` | escaneo previo del entorno: caja, taller, JDK, SDK, claves y habilidades, con línea base | raíz |
+| `entorno` | capas del entorno con huella, verificación para compilar, perfil de memoria y tar de capas | raíz |
 | `hora_mundial` | hora local/UTC/8 zonas y deriva del reloj | taller-cargo |
 | `verificar_enlaces` | mide los enlaces de las fichas: repos de GitHub y URLs (HEAD→GET) | taller-cargo |
 | `ojo_indices` | rastreo acotado y reanudable de índices | taller-cargo |

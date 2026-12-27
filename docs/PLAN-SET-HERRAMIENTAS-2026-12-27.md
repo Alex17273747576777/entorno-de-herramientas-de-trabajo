@@ -143,3 +143,13 @@ por dirent dejó el recorrido en el orden de `os.walk`). Queda 1 SIN PAR
 local: `entorno` (300), que cierra la fase 1. Después, la micro-integración
 de `porton.rs` para invocar `bin/escanear` y `bin/habilidades` si existen
 (hoy sigue llamando a los `.py`, ya con par Rust).
+
+## Actualización 2026-12-27 · fase 1, sexta pieza: `entorno` — FASE 1 CERRADA
+
+Cerrada con paridad byte a byte en modos reales y layout falso, `--perfil`
+idéntico y compatibilidad cruzada de tar en ambos sentidos (benchmark 16).
+**SIN PAR locales: 0.** La fase 1 del plan queda completa:
+`validar_workflows → porton → habilidades → plano → escanear → entorno`,
+cada una con paridad, pruebas y benchmark. Siguiente: la micro-integración
+de `porton.rs` (invocar `bin/escanear`/`bin/habilidades` si existen) y la
+fase 2, el bucket `taller-cargo` de 16 piezas de red/API.

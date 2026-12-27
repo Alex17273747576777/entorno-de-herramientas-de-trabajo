@@ -7,13 +7,12 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 52 |
+| CON PAR | 53 |
 | COPIA DE PROYECTO | 39 |
 | SIN PAR · taller-cargo | 16 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
 | INFRA | 2 |
-| SIN PAR | 1 |
 | Demo de bindings | 1 |
 
 ## CON PAR
@@ -34,6 +33,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
 | habilidades/verificar_perfil.py | 154 | verificar_perfil | raiz | no |  |
+| kit/entorno.py | 300 | entorno | raiz | no |  |
 | kit/validar_workflows.py | 115 | validar_workflows | raiz | no |  |
 | lib/auditoria.py | 51 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | lib/medicion.py | 71 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
@@ -172,12 +172,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 |---|---|---|---|---|---|
 | lib/__init__.py | 2 |  |  | no |  |
 | taller-herramientas/__init__.py | 1 |  |  | no |  |
-
-## SIN PAR
-
-| herramienta | lineas | par_rust | origen_par | red | nota |
-|---|---|---|---|---|---|
-| kit/entorno.py | 300 |  |  | no |  |
 
 ## Demo de bindings
 

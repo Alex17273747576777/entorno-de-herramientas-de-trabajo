@@ -32,7 +32,7 @@ habilidades/localizar_riesgo.py,python,62,localizar_riesgo,raiz,CON PAR,no,
 habilidades/verificar_perfil.py,python,154,verificar_perfil,raiz,CON PAR,no,
 kit/anotaciones.py,python,137,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 kit/clonar.py,python,102,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/entorno.py,python,300,,,SIN PAR,no,
+kit/entorno.py,python,300,entorno,raiz,CON PAR,no,
 kit/idiosincrasia.py,python,183,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 kit/reanudar.py,python,186,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 kit/validar_workflows.py,python,115,validar_workflows,raiz,CON PAR,no,

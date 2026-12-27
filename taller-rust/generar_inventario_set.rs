@@ -34,6 +34,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("equipo/habilidades/habilidades.py", "habilidades", "raiz", false),
     ("espacio-trabajo/espejos/plano.py", "plano", "raiz", false),
     ("equipo/habilidades/escanear.py", "escanear", "raiz", false),
+    ("kit/entorno.py", "entorno", "raiz", false),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
     ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
