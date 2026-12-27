@@ -131,6 +131,14 @@ Mediciones en este equipo (3 pasadas por lenguaje, medianas), con salida compara
 
 Lección declarada: la ventaja de Rust aparece cuando el trabajo es de cómputo interno; cuando manda lanzar subprocesos externos (`inventario_entorno`), el binario no ahorra nada. Los benchmarks completos de *todas* las herramientas siguen en curso (fase 4); esta tanda no los sustituye.
 
+## Benchmark 9 (2026-12-27): tanda 2 (pruebas_descubiertas, localizar_riesgo, generar_indice)
+
+| Herramienta | Python | Rust | Ratio | Salida |
+|---|---:|---:|---:|---|
+| `pruebas_descubiertas` | 0,63 s | 0,24 s | **2,6×** | idéntica byte a byte |
+| `localizar_riesgo` (fixture con patrones conocidos) | 0,47 s | 0,03 s | **16,4×** | idéntica byte a byte |
+| `generar_indice_publicaciones` | 3,24 s | 2,73 s | **1,2×** | idéntica salvo la línea «cómo se regenera» (nombra al binario usado; desviación ya declarada en la cabecera) |
+
 ## El taller Rust
 
 - `Makefile`: `make todo` compila las herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.
