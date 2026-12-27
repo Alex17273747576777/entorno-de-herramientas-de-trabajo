@@ -13,17 +13,17 @@ entorno/medir-velocidad.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: desti
 entorno/medir.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 entorno/restaurar-toolchain-kotlin.sh,shell,82,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/arranque.sh,shell,42,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-equipo/habilidades/cierre.py,python,251,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/cierre.py,python,251,cierre,cargo,CON PAR,SI,
 equipo/habilidades/escanear.py,python,244,escanear,raiz,CON PAR,no,
-equipo/habilidades/espejar.py,python,198,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/gh.py,python,228,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/espejar.py,python,198,espejar,cargo,CON PAR,SI,
+equipo/habilidades/gh.py,python,228,gh,cargo,CON PAR,SI,
 equipo/habilidades/guard.py,python,209,guard,raiz,CON PAR,no,
 equipo/habilidades/habilidades.py,python,134,habilidades,raiz,CON PAR,no,
 equipo/habilidades/montar_entorno.sh,shell,56,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/porton.py,python,118,porton,raiz,CON PAR,no,
 equipo/habilidades/test_guard.py,python,98,,,SUITE (oraculo Python),no,no es herramienta migrable
 equipo/habilidades/verificar.py,python,111,verificar,raiz,CON PAR,SI,
-equipo/habilidades/verificar_issues.py,python,193,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/verificar_issues.py,python,193,verificar_issues,cargo,CON PAR,SI,
 espacio-trabajo/espejos/espejo.py,python,234,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
 espacio-trabajo/espejos/plano.py,python,185,plano,raiz,CON PAR,no,
 espacio-trabajo/espejos/vigia_issues.py,python,119,,,SIN PAR · taller-cargo,SI,red/API: destino cargo

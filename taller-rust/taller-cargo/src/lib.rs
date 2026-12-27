@@ -14,6 +14,9 @@
 pub mod comun;
 
 pub mod censo;
+pub mod gh;
+pub mod inflate;
+pub mod verificar_issues;
 
 use comun::Json;
 

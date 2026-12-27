@@ -104,6 +104,10 @@ taller-rust/
 | `censo_ecosistema` | censo de recursos por la API de GitHub (ficha, forks y clonación medida) | taller-cargo |
 | `censo_robusto` | motor del censo: registro JSONL, reintentos y checkpoints | taller-cargo |
 | `generar_mega_censo` | informe legible del mega-censo desde su JSON | taller-cargo |
+| `gh` | cliente de GitHub (errores 410/403 separados, runs y artefactos) | taller-cargo |
+| `espejar` | publicar en GitHub/GitLab/Codeberg y comprobarlo leyendo de vuelta | taller-cargo |
+| `verificar_issues` | verificar runs, rutas y cifras de un issue antes de publicarlo | taller-cargo |
+| `cierre` | cierre de ciclo: guardián, commit/push, workflow, tests e issues | taller-cargo |
 
 ## Instalación (Termux / Android)
 

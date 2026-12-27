@@ -7,10 +7,10 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 56 |
+| CON PAR | 60 |
 | COPIA DE PROYECTO | 39 |
-| SIN PAR · taller-cargo | 13 |
 | SUITE (oraculo Python) | 10 |
+| SIN PAR · taller-cargo | 9 |
 | ENVOLTURA/ENTORNO | 8 |
 | INFRA | 2 |
 | Demo de bindings | 1 |
@@ -24,11 +24,15 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/medir-pieza | 83 | medir_pieza | raiz | no |  |
 | bin/pruebas-descubiertas.py | 55 | pruebas_descubiertas | raiz | no |  |
 | bin/trasladar-issues.py | 97 | trasladar_issues | raiz | SI |  |
+| equipo/habilidades/cierre.py | 251 | cierre | cargo | SI |  |
 | equipo/habilidades/escanear.py | 244 | escanear | raiz | no |  |
+| equipo/habilidades/espejar.py | 198 | espejar | cargo | SI |  |
+| equipo/habilidades/gh.py | 228 | gh | cargo | SI |  |
 | equipo/habilidades/guard.py | 209 | guard | raiz | no |  |
 | equipo/habilidades/habilidades.py | 134 | habilidades | raiz | no |  |
 | equipo/habilidades/porton.py | 118 | porton | raiz | no |  |
 | equipo/habilidades/verificar.py | 111 | verificar | raiz | SI |  |
+| equipo/habilidades/verificar_issues.py | 193 | verificar_issues | cargo | SI |  |
 | espacio-trabajo/espejos/plano.py | 185 | plano | raiz | no |  |
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
@@ -120,24 +124,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | proyectos/restaurar-toolchain-kotlin.sh | 65 |  |  | no |  |
 | proyectos/shinku-harness/run.py | 55 |  |  | no |  |
 
-## SIN PAR · taller-cargo
-
-| herramienta | lineas | par_rust | origen_par | red | nota |
-|---|---|---|---|---|---|
-| entorno/buscar-v2.py | 97 |  |  | SI | red/API: destino cargo |
-| entorno/medir-velocidad.py | 82 |  |  | SI | red/API: destino cargo |
-| entorno/medir.py | 82 |  |  | SI | red/API: destino cargo |
-| equipo/habilidades/cierre.py | 251 |  |  | SI | red/API: destino cargo |
-| equipo/habilidades/espejar.py | 198 |  |  | SI | red/API: destino cargo |
-| equipo/habilidades/gh.py | 228 |  |  | SI | red/API: destino cargo |
-| equipo/habilidades/verificar_issues.py | 193 |  |  | SI | red/API: destino cargo |
-| espacio-trabajo/espejos/espejo.py | 234 |  |  | SI | red/API: destino cargo |
-| espacio-trabajo/espejos/vigia_issues.py | 119 |  |  | SI | red/API: destino cargo |
-| kit/anotaciones.py | 137 |  |  | SI | red/API: destino cargo |
-| kit/clonar.py | 102 |  |  | SI | red/API: destino cargo |
-| kit/idiosincrasia.py | 183 |  |  | SI | red/API: destino cargo |
-| kit/reanudar.py | 186 |  |  | SI | red/API: destino cargo |
-
 ## SUITE (oraculo Python)
 
 | herramienta | lineas | par_rust | origen_par | red | nota |
@@ -152,6 +138,20 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/tests/test_censo_robusto.py | 160 |  |  | no | no es herramienta migrable |
 | taller-herramientas/tests/test_revisar_contenido.py | 74 |  |  | no | no es herramienta migrable |
 | taller-herramientas/tests/test_validar_publicacion.py | 154 |  |  | no | no es herramienta migrable |
+
+## SIN PAR · taller-cargo
+
+| herramienta | lineas | par_rust | origen_par | red | nota |
+|---|---|---|---|---|---|
+| entorno/buscar-v2.py | 97 |  |  | SI | red/API: destino cargo |
+| entorno/medir-velocidad.py | 82 |  |  | SI | red/API: destino cargo |
+| entorno/medir.py | 82 |  |  | SI | red/API: destino cargo |
+| espacio-trabajo/espejos/espejo.py | 234 |  |  | SI | red/API: destino cargo |
+| espacio-trabajo/espejos/vigia_issues.py | 119 |  |  | SI | red/API: destino cargo |
+| kit/anotaciones.py | 137 |  |  | SI | red/API: destino cargo |
+| kit/clonar.py | 102 |  |  | SI | red/API: destino cargo |
+| kit/idiosincrasia.py | 183 |  |  | SI | red/API: destino cargo |
+| kit/reanudar.py | 186 |  |  | SI | red/API: destino cargo |
 
 ## ENVOLTURA/ENTORNO
 

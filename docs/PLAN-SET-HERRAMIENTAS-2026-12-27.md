@@ -173,3 +173,15 @@ equipo (`cierre`, `espejar`, `gh`, `verificar_issues`), las sueltas
 (`buscar-v2`, `medir`, `medir-velocidad`, `clonar`, `reanudar`,
 `anotaciones`, `idiosincrasia`) y los nacidos en la reconstrucción de
 espejos (`espejo`, `vigia_issues`).
+
+## Actualización 2026-12-27 · fase 2, familia de equipo cerrada
+
+Cerrada con el módulo `gh` compartido y los binarios `gh`, `espejar`,
+`verificar_issues` y `cierre` (benchmark 18): paridad byte a byte en
+`--solo-verificar` real de las tres forjas, en `verificar_issues` local y
+con token falso, y en `cierre` limpio/grave en layout falso. Los pasos
+contra la API real que disparan workflows o crean issues no se ejercieron
+en vivo (quedan en tests con transporte falso). Quedan 9 SIN PAR de
+cargo: las sueltas (`buscar-v2`, `medir`, `medir-velocidad`, `clonar`,
+`reanudar`, `anotaciones`, `idiosincrasia`) y los de espejos (`espejo`,
+`vigia_issues`).

@@ -38,6 +38,10 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("taller-herramientas/censo-ecosistema.py", "censo_ecosistema", "cargo", true),
     ("taller-herramientas/censo_robusto.py", "censo_robusto", "cargo", false),
     ("taller-herramientas/generar-mega-censo.py", "generar_mega_censo", "cargo", true),
+    ("equipo/habilidades/gh.py", "gh", "cargo", true),
+    ("equipo/habilidades/espejar.py", "espejar", "cargo", true),
+    ("equipo/habilidades/verificar_issues.py", "verificar_issues", "cargo", true),
+    ("equipo/habilidades/cierre.py", "cierre", "cargo", true),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
     ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
@@ -80,10 +84,6 @@ const RED_CARGO: &[&str] = &[
     "entorno/buscar-v2.py",
     "entorno/medir-velocidad.py",
     "entorno/medir.py",
-    "equipo/habilidades/cierre.py",
-    "equipo/habilidades/espejar.py",
-    "equipo/habilidades/gh.py",
-    "equipo/habilidades/verificar_issues.py",
     "kit/anotaciones.py",
     "kit/clonar.py",
     "kit/idiosincrasia.py",
@@ -318,7 +318,7 @@ fn autoprueba() -> ExitCode {
     check("lib/medicion CON PAR via medir_pieza", estado("lib/medicion.py") == "CON PAR", &mut fallos);
     check("kit/entorno SIN PAR", estado("kit/entorno.py") == "SIN PAR", &mut fallos);
     check("test_guard SUITE", estado("equipo/habilidades/test_guard.py") == "SUITE (oraculo Python)", &mut fallos);
-    check("espejar SIN PAR cargo", estado("equipo/habilidades/espejar.py") == "SIN PAR · taller-cargo", &mut fallos);
+    check("espejar SIN PAR (par declarado ausente en fixture)", estado("equipo/habilidades/espejar.py") == "SIN PAR", &mut fallos);
     check("kisara/comparar CON PAR cargo", estado("proyectos/kisara/comparar.py") == "CON PAR", &mut fallos);
     check("espejo SIN PAR cargo", estado("espacio-trabajo/espejos/espejo.py") == "SIN PAR · taller-cargo", &mut fallos);
     // Control negativo: doctor sin .rs en disco no puede salir CON PAR.
