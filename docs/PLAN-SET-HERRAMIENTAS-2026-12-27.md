@@ -82,3 +82,14 @@ oráculo o reconstrucción fiel (como el espejo), siempre con su migración anot
 Los forks ajenos (ShinKu, Kototoro, kisara, AniZen, extensiones, edit) no se
 reestructuran: de ellos solo salen parches mínimos aguas arriba. Las copias en
 `proyectos/` se quedan con su manifiesto y su contraparte `comprobar-copias`.
+
+## Actualización 2026-12-27 · fase 0 cerrada
+
+El generador del inventario quedó versionado en
+`taller-rust/generar_inventario_set.rs` y el CSV/MD se regeneraron desde él
+(incluye `equipo/`, `kit/` y `espacio-trabajo/espejos/`): 129 filas —
+47 CON PAR, 6 SIN PAR locales, 16 SIN PAR taller-cargo, 10 suites-oráculo,
+8 envolturas, 39 copias de proyecto, 2 infra y 1 demo. Evidencia: compilación
+limpia con `rustc -O`, `--autoprueba` 9/9 (con control negativo), 2 tests
+unitarios en verde, regeneración byte-idéntica e idempotente y
+`make prueba` en verde. Siguiente paso: la fase 1 de este plan.

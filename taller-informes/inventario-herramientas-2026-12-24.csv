@@ -1,130 +1,130 @@
 herramienta,tipo,lineas,par_rust,origen_par,estado,red,nota
-bin/checkpoint.sh,bin,37,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-bin/compuerta-canal-y-mision.py,bin,141,compuerta_canal,raiz,CON PAR,no,PARCIAL: verificar alcance (canal y mision vs solo canal)
-bin/medir-pieza,bin,84,medir_pieza,raiz,CON PAR,no,
-bin/preparar-espacio-trabajo.sh,bin,75,,,ENVOLTURA/ENTORNO,SI,shell de arranque; no migrable por diseno
-bin/preparar-gradle.sh,bin,42,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-bin/pruebas-descubiertas.py,bin,56,pruebas_descubiertas,raiz,CON PAR,no,
-bin/trasladar-issues.py,bin,98,trasladar_issues,raiz,CON PAR,SI,
-armeria/herramientas/ojo.py,python,373,ojo,raiz,CON PAR,SI,par ojo.rs pendiente de cotejo de alcance (copia en armeria/)
-entorno/buscar-v2.py,python,98,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-entorno/medir-velocidad.py,python,83,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-entorno/medir.py,python,83,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/cierre.py,python,252,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/escanear.py,python,245,,,SIN PAR,no,local pura
-equipo/habilidades/espejar.py,python,199,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/gh.py,python,229,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-equipo/habilidades/guard.py,python,210,guard,raiz,CON PAR,no,
-equipo/habilidades/habilidades.py,python,135,,,SIN PAR,no,local pura
-equipo/habilidades/porton.py,python,119,,,SIN PAR,no,local pura
-equipo/habilidades/test_guard.py,python,99,,,SUITE (oraculo Python),no,no es herramienta migrable
-equipo/habilidades/verificar.py,python,112,verificar,raiz,CON PAR,SI,
-equipo/habilidades/verificar_issues.py,python,194,,,SIN PAR,no,local pura
-habilidades/comparar.py,python,145,comparar,cargo,CON PAR,no,
-habilidades/kit/anotaciones.py,python,138,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-habilidades/kit/idiosincrasia.py,python,184,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-habilidades/kit/reanudar.py,python,187,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-habilidades/localizar_riesgo.py,python,63,localizar_riesgo,raiz,CON PAR,no,
-habilidades/verificar_perfil.py,python,155,verificar_perfil,raiz,CON PAR,no,
-kit/clonar.py,python,103,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/entorno.py,python,301,,,SIN PAR,no,local pura
-kit/reanudar.py,python,187,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/validar_workflows.py,python,116,,,SIN PAR,no,local pura
-lib/__init__.py,python,3,,,INFRA,no,
-lib/auditoria.py,python,52,,,SIN PAR,no,local pura
-lib/medicion.py,python,72,,,SIN PAR,no,local pura
-proyectos/biblioteca-masiva/mediciones/compatibilidad_esquema_tabs.py,python,54,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/biblioteca-masiva/mediciones/medida_sql.py,python,34,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/biblioteca-masiva/mediciones/validar_migracion.py,python,64,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/biblioteca-masiva/validar_sql.py,python,60,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/cero-X/herramientas/auditar-referencias.py,python,536,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/cero-X/herramientas/comprobar_entorno.py,python,131,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/cero-X/herramientas/latido.py,python,506,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/equipo/herramientas/guard.py,python,192,guard,raiz,CON PAR,no,
-proyectos/equipo/herramientas/tokens.py,python,90,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/gltools-reborn/herramientas/auditar_releases.py,python,136,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/gltools-reborn/herramientas/censo_apk.py,python,102,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/gltools-reborn/herramientas/preparar_firma.py,python,123,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/gltools-reborn/herramientas/test_censo_apk.py,python,101,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/gltools-reborn/herramientas/test_preparar_firma.py,python,79,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/gltools-reborn/herramientas/verificar_version.py,python,84,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/kisara/comparar.py,python,162,comparar,cargo,CON PAR,no,
-proyectos/kisara/comprobar_tests.py,python,111,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/kisara/localizar_riesgo.py,python,68,localizar_riesgo,raiz,CON PAR,no,
-proyectos/la-bandita/manual-v0.0.1/guarda_lote.py,python,307,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita/manual-v0.0.1/test_cierre_editorial.py,python,74,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita/manual-v0.0.1/test_guarda_lote.py,python,118,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita/manual-v0.0.1/test_manual_coverage.py,python,51,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita/manual-v0.0.1/test_vara_bandita.py,python,105,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita/manual-v0.0.1/vara_bandita.py,python,231,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita-archivo/reestructura-idiomas/casa-sellada-2026-11-15/autoprueba.py,python,150,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita-archivo/reestructura-idiomas/derivar_plataformas.py,python,128,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita-archivo/reestructura-idiomas/vara.py,python,652,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/la-bandita-archivo/reestructura-idiomas/vara_idiomas.py,python,81,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/normas-de-diseno/herramientas/01-censar-catalogo-appteka.py,python,154,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/normas-de-diseno/herramientas/07-diff-de-censos.py,python,280,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/normas-de-diseno/herramientas/auditar_diseno_generico.py,python,692,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/shinku-harness/run.py,python,56,,,COPIA DE PROYECTO,SI,fuera del taller
-taller/clasificar_arbol.py,python,45,clasificar_arbol,raiz,CON PAR,no,
-taller/doctor.py,python,98,doctor,raiz,CON PAR,SI,
-taller/empujar_carpeta.py,python,113,empujar_carpeta,cargo,CON PAR,SI,
-taller/empujar_por_api.py,python,77,empujar_por_api,cargo,CON PAR,SI,
-taller/inventario_entorno.py,python,112,inventario_entorno,raiz,CON PAR,SI,
-taller/ojo_indices.py,python,114,ojo_indices,cargo,CON PAR,SI,
-taller/verificar_enlaces.py,python,99,verificar_enlaces,cargo,CON PAR,SI,
-taller-herramientas/__init__.py,python,2,,,INFRA,no,
-taller-herramientas/anotar_emojis.py,python,51,anotar_emojis,raiz,CON PAR,no,
-taller-herramientas/censo-ecosistema.py,python,164,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-taller-herramientas/censo-fmhy.py,python,175,censo_fmhy,raiz,CON PAR,SI,
-taller-herramientas/censo_robusto.py,python,168,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-taller-herramientas/clasificar_arbol.py,python,52,clasificar_arbol,raiz,CON PAR,no,
-taller-herramientas/clasificar_enlaces_meta.py,python,115,clasificar_enlaces_meta,raiz,CON PAR,SI,
-taller-herramientas/comparar.py,python,175,comparar,cargo,CON PAR,SI,
-taller-herramientas/consultar_forja.py,python,127,consultar_forja,cargo,CON PAR,SI,
-taller-herramientas/doctor.py,python,97,doctor,raiz,CON PAR,SI,
-taller-herramientas/empujar_carpeta.py,python,166,empujar_carpeta,cargo,CON PAR,SI,
-taller-herramientas/empujar_por_api.py,python,105,empujar_por_api,cargo,CON PAR,SI,
-taller-herramientas/escanear_linaje.py,python,101,escanear_linaje,raiz,CON PAR,no,
-taller-herramientas/generar-censo-appteka-md.py,python,181,generar_censo_appteka_md,raiz,CON PAR,no,
-taller-herramientas/generar-indice-publicaciones.py,python,97,generar_indice_publicaciones,raiz,CON PAR,no,
-taller-herramientas/generar-mega-censo.py,python,123,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-taller-herramientas/generar_variantes.py,python,187,generar_variantes,raiz,CON PAR,SI,
-taller-herramientas/hora_mundial.py,python,99,hora_mundial,cargo,CON PAR,SI,
-taller-herramientas/inventario_entorno.py,python,112,inventario_entorno,raiz,CON PAR,SI,
-taller-herramientas/ojo_indices.py,python,115,ojo_indices,cargo,CON PAR,SI,
-taller-herramientas/portero-taller.py,python,116,portero-taller,raiz,CON PAR,SI,
-taller-herramientas/recortar_meta.py,python,80,recortar_meta,raiz,CON PAR,no,
-taller-herramientas/revisar_contenido.py,python,300,revisar_contenido,raiz,CON PAR,no,
-taller-herramientas/tests/test_censo_robusto.py,python,161,,,SUITE (oraculo Python),no,no es herramienta migrable
-taller-herramientas/tests/test_revisar_contenido.py,python,75,,,SUITE (oraculo Python),no,no es herramienta migrable
-taller-herramientas/tests/test_validar_publicacion.py,python,155,,,SUITE (oraculo Python),no,no es herramienta migrable
-taller-herramientas/tonos_200.py,python,213,tonos_200,raiz,CON PAR,no,
-taller-herramientas/validar_publicacion.py,python,220,validar_publicacion,raiz,CON PAR,no,
-taller-herramientas/verificar_enlaces.py,python,123,verificar_enlaces,cargo,CON PAR,SI,
-taller-rust/red-bindings/pruebas/demo.py,python,42,,,Demo de bindings,no,"prueba de interoperabilidad, no herramienta"
-tests/pruebas.py,python,71,,,SUITE (oraculo Python),no,no es herramienta migrable
-tests/test_espacio_trabajo.py,python,50,,,SUITE (oraculo Python),no,no es herramienta migrable
-tests/test_pruebas_descubiertas.py,python,59,,,SUITE (oraculo Python),no,no es herramienta migrable
-entorno/gh-credential.sh,shell,10,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-entorno/restaurar-toolchain-kotlin.sh,shell,83,,,ENVOLTURA/ENTORNO,SI,shell de arranque; no migrable por diseno
-equipo/habilidades/arranque.sh,shell,37,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-equipo/habilidades/montar_entorno.sh,shell,57,,,ENVOLTURA/ENTORNO,SI,shell de arranque; no migrable por diseno
-proyectos/biblioteca-masiva/vigilar-frentes.sh,shell,72,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/cero-X/herramientas/bajar-referencias.sh,shell,158,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/cero-X/herramientas/preparar-entorno-android.sh,shell,102,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/cero-X/herramientas/rearmar-git.sh,shell,209,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/comprobar-copias.sh,shell,201,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/equipo/herramientas/cerrar-turno.sh,shell,81,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/equipo/herramientas/montar_entorno.sh,shell,48,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/la-bandita-archivo/reestructura-idiomas/reaplicar-estructura.sh,shell,68,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/normas-de-diseno/herramientas/02-elegir-y-desmontar.sh,shell,60,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/normas-de-diseno/herramientas/03-cerrar-tramo.sh,shell,182,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/normas-de-diseno/herramientas/04-incidencias.sh,shell,100,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/normas-de-diseno/herramientas/06-auditar-publicado.sh,shell,145,,,COPIA DE PROYECTO,SI,fuera del taller
-proyectos/normas-de-diseno/herramientas/06-auditar-reglas.sh,shell,104,,,COPIA DE PROYECTO,no,fuera del taller
-proyectos/restaurar-toolchain-kotlin.sh,shell,66,,,COPIA DE PROYECTO,SI,fuera del taller
-taller/sincronizar.sh,shell,79,sincronizar,cargo,CON PAR,SI,
-taller-herramientas/retomar.sh,shell,71,retomar,cargo,CON PAR,no,
-taller-herramientas/sincronizar.sh,shell,94,sincronizar,cargo,CON PAR,SI,
-taller-herramientas/vigilar-proceso.sh,shell,89,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-taller-trabajo/reverificar.sh,shell,15,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+armeria/herramientas/ojo.py,python,372,ojo,raiz,CON PAR,SI,par ojo.rs pendiente de cotejo de alcance (copia en armeria/)
+bin/checkpoint.sh,shell,36,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+bin/compuerta-canal-y-mision.py,python,140,compuerta_canal,raiz,CON PAR,no,PARCIAL: verificar alcance (canal y mision vs solo canal)
+bin/medir-pieza,python,83,medir_pieza,raiz,CON PAR,no,
+bin/preparar-espacio-trabajo.sh,shell,74,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+bin/preparar-gradle.sh,shell,41,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+bin/pruebas-descubiertas.py,python,55,pruebas_descubiertas,raiz,CON PAR,no,
+bin/trasladar-issues.py,python,97,trasladar_issues,raiz,CON PAR,SI,
+entorno/buscar-v2.py,python,97,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+entorno/gh-credential.sh,shell,9,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+entorno/medir-velocidad.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+entorno/medir.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+entorno/restaurar-toolchain-kotlin.sh,shell,82,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+equipo/habilidades/arranque.sh,shell,36,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+equipo/habilidades/cierre.py,python,251,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/escanear.py,python,244,,,SIN PAR,no,
+equipo/habilidades/espejar.py,python,198,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/gh.py,python,228,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+equipo/habilidades/guard.py,python,209,guard,raiz,CON PAR,no,
+equipo/habilidades/habilidades.py,python,134,,,SIN PAR,no,
+equipo/habilidades/montar_entorno.sh,shell,56,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+equipo/habilidades/porton.py,python,118,,,SIN PAR,no,
+equipo/habilidades/test_guard.py,python,98,,,SUITE (oraculo Python),no,no es herramienta migrable
+equipo/habilidades/verificar.py,python,111,verificar,raiz,CON PAR,SI,
+equipo/habilidades/verificar_issues.py,python,193,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+espacio-trabajo/espejos/espejo.py,python,234,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+espacio-trabajo/espejos/plano.py,python,185,,,SIN PAR,no,
+espacio-trabajo/espejos/vigia_issues.py,python,119,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+habilidades/comparar.py,python,144,comparar,cargo,CON PAR,no,
+habilidades/localizar_riesgo.py,python,62,localizar_riesgo,raiz,CON PAR,no,
+habilidades/verificar_perfil.py,python,154,verificar_perfil,raiz,CON PAR,no,
+kit/anotaciones.py,python,137,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/clonar.py,python,102,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/entorno.py,python,300,,,SIN PAR,no,
+kit/idiosincrasia.py,python,183,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/reanudar.py,python,186,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/validar_workflows.py,python,115,,,SIN PAR,no,
+lib/__init__.py,python,2,,,INFRA,no,
+lib/auditoria.py,python,51,medir_pieza,raiz,CON PAR,no,motor de medir_pieza (medicion equivalente; CLI distinta)
+lib/medicion.py,python,71,medir_pieza,raiz,CON PAR,no,motor de medir_pieza (medicion equivalente; CLI distinta)
+proyectos/biblioteca-masiva/mediciones/compatibilidad_esquema_tabs.py,python,53,,,COPIA DE PROYECTO,no,
+proyectos/biblioteca-masiva/mediciones/medida_sql.py,python,33,,,COPIA DE PROYECTO,no,
+proyectos/biblioteca-masiva/mediciones/validar_migracion.py,python,63,,,COPIA DE PROYECTO,no,
+proyectos/biblioteca-masiva/validar_sql.py,python,59,,,COPIA DE PROYECTO,no,
+proyectos/biblioteca-masiva/vigilar-frentes.sh,shell,71,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/auditar-referencias.py,python,535,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/bajar-referencias.sh,shell,157,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/comprobar_entorno.py,python,130,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/latido.py,python,505,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/preparar-entorno-android.sh,shell,101,,,COPIA DE PROYECTO,no,
+proyectos/cero-X/herramientas/rearmar-git.sh,shell,208,,,COPIA DE PROYECTO,no,
+proyectos/comprobar-copias.sh,shell,205,,,COPIA DE PROYECTO,no,
+proyectos/equipo/herramientas/cerrar-turno.sh,shell,80,,,COPIA DE PROYECTO,no,
+proyectos/equipo/herramientas/guard.py,python,191,guard,raiz,CON PAR,no,
+proyectos/equipo/herramientas/montar_entorno.sh,shell,47,,,COPIA DE PROYECTO,no,
+proyectos/equipo/herramientas/tokens.py,python,89,,,COPIA DE PROYECTO,no,
+proyectos/gltools-reborn/herramientas/auditar_releases.py,python,135,,,COPIA DE PROYECTO,no,
+proyectos/gltools-reborn/herramientas/censo_apk.py,python,101,,,COPIA DE PROYECTO,no,
+proyectos/gltools-reborn/herramientas/preparar_firma.py,python,122,,,COPIA DE PROYECTO,no,
+proyectos/gltools-reborn/herramientas/test_censo_apk.py,python,100,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/gltools-reborn/herramientas/test_preparar_firma.py,python,78,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/gltools-reborn/herramientas/verificar_version.py,python,83,,,COPIA DE PROYECTO,no,
+proyectos/kisara/comparar.py,python,161,comparar,cargo,CON PAR,no,
+proyectos/kisara/comprobar_tests.py,python,110,,,COPIA DE PROYECTO,no,
+proyectos/kisara/localizar_riesgo.py,python,67,localizar_riesgo,raiz,CON PAR,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/ENTORNO-DE-TRABAJO/bin/checkpoint.sh,shell,36,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/ENTORNO-DE-TRABAJO/bin/reaplicar-estructura.sh,shell,57,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/casa-sellada-2026-11-15/autoprueba.py,python,149,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/derivar_plataformas.py,python,127,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/reaplicar-estructura.sh,shell,67,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/vara.py,python,651,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita-archivo/reestructura-idiomas/vara_idiomas.py,python,80,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita/manual-v0.0.1/guarda_lote.py,python,306,,,COPIA DE PROYECTO,no,
+proyectos/la-bandita/manual-v0.0.1/test_cierre_editorial.py,python,73,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/la-bandita/manual-v0.0.1/test_guarda_lote.py,python,117,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/la-bandita/manual-v0.0.1/test_manual_coverage.py,python,50,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/la-bandita/manual-v0.0.1/test_vara_bandita.py,python,104,,,SUITE (oraculo Python),no,no es herramienta migrable
+proyectos/la-bandita/manual-v0.0.1/vara_bandita.py,python,230,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/01-censar-catalogo-appteka.py,python,153,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/02-elegir-y-desmontar.sh,shell,59,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/03-cerrar-tramo.sh,shell,181,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/04-incidencias.sh,shell,99,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/06-auditar-publicado.sh,shell,144,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/06-auditar-reglas.sh,shell,103,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/07-diff-de-censos.py,python,279,,,COPIA DE PROYECTO,no,
+proyectos/normas-de-diseno/herramientas/auditar_diseno_generico.py,python,691,,,COPIA DE PROYECTO,no,
+proyectos/restaurar-toolchain-kotlin.sh,shell,65,,,COPIA DE PROYECTO,no,
+proyectos/shinku-harness/run.py,python,55,,,COPIA DE PROYECTO,no,
+taller-herramientas/__init__.py,python,1,,,INFRA,no,
+taller-herramientas/anotar_emojis.py,python,50,anotar_emojis,raiz,CON PAR,no,
+taller-herramientas/censo-ecosistema.py,python,163,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/censo-fmhy.py,python,173,censo_fmhy,raiz,CON PAR,SI,
+taller-herramientas/censo_robusto.py,python,167,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/clasificar_arbol.py,python,51,clasificar_arbol,raiz,CON PAR,no,
+taller-herramientas/clasificar_enlaces_meta.py,python,114,clasificar_enlaces_meta,raiz,CON PAR,SI,
+taller-herramientas/comparar.py,python,174,comparar,cargo,CON PAR,SI,
+taller-herramientas/consultar_forja.py,python,126,consultar_forja,cargo,CON PAR,SI,
+taller-herramientas/doctor.py,python,96,doctor,raiz,CON PAR,SI,
+taller-herramientas/empujar_carpeta.py,python,165,empujar_carpeta,cargo,CON PAR,SI,
+taller-herramientas/empujar_por_api.py,python,104,empujar_por_api,cargo,CON PAR,SI,
+taller-herramientas/escanear_linaje.py,python,100,escanear_linaje,raiz,CON PAR,no,
+taller-herramientas/generar-censo-appteka-md.py,python,180,generar_censo_appteka_md,raiz,CON PAR,no,
+taller-herramientas/generar-indice-publicaciones.py,python,96,generar_indice_publicaciones,raiz,CON PAR,no,
+taller-herramientas/generar-mega-censo.py,python,122,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+taller-herramientas/generar_variantes.py,python,186,generar_variantes,raiz,CON PAR,SI,
+taller-herramientas/hora_mundial.py,python,98,hora_mundial,cargo,CON PAR,SI,
+taller-herramientas/inventario_entorno.py,python,111,inventario_entorno,raiz,CON PAR,SI,
+taller-herramientas/ojo_indices.py,python,114,ojo_indices,cargo,CON PAR,SI,
+taller-herramientas/portero-taller.py,python,154,portero-taller,raiz,CON PAR,SI,
+taller-herramientas/recortar_meta.py,python,79,recortar_meta,raiz,CON PAR,no,
+taller-herramientas/retomar.sh,shell,79,retomar,cargo,CON PAR,no,
+taller-herramientas/revisar_contenido.py,python,299,revisar_contenido,raiz,CON PAR,no,
+taller-herramientas/sincronizar.sh,shell,93,sincronizar,cargo,CON PAR,SI,
+taller-herramientas/tests/test_censo_robusto.py,python,160,,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tests/test_revisar_contenido.py,python,74,,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tests/test_validar_publicacion.py,python,154,,,SUITE (oraculo Python),no,no es herramienta migrable
+taller-herramientas/tonos_200.py,python,212,tonos_200,raiz,CON PAR,no,
+taller-herramientas/validar_publicacion.py,python,219,validar_publicacion,raiz,CON PAR,no,
+taller-herramientas/verificar_enlaces.py,python,122,verificar_enlaces,cargo,CON PAR,SI,
+taller-herramientas/vigilar-proceso.sh,shell,88,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
+taller-rust/red-bindings/pruebas/demo.py,python,41,,,Demo de bindings,no,"prueba de interoperabilidad, no herramienta"
+taller/clasificar_arbol.py,python,44,clasificar_arbol,raiz,CON PAR,no,
+taller/doctor.py,python,97,doctor,raiz,CON PAR,SI,
+taller/empujar_carpeta.py,python,112,empujar_carpeta,cargo,CON PAR,SI,
+taller/empujar_por_api.py,python,76,empujar_por_api,cargo,CON PAR,SI,
+taller/inventario_entorno.py,python,111,inventario_entorno,raiz,CON PAR,SI,
+taller/ojo_indices.py,python,113,ojo_indices,cargo,CON PAR,SI,
+taller/sincronizar.sh,shell,78,sincronizar,cargo,CON PAR,SI,
+taller/verificar_enlaces.py,python,98,verificar_enlaces,cargo,CON PAR,SI,
