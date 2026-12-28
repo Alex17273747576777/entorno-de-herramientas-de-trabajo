@@ -108,6 +108,13 @@ taller-rust/
 | `espejar` | publicar en GitHub/GitLab/Codeberg y comprobarlo leyendo de vuelta | taller-cargo |
 | `verificar_issues` | verificar runs, rutas y cifras de un issue antes de publicarlo | taller-cargo |
 | `cierre` | cierre de ciclo: guardián, commit/push, workflow, tests e issues | taller-cargo |
+| `buscar_v2` | segunda pasada del buscador por segmentos exactos (9 repos) | taller-cargo |
+| `medir` | mide 17 repos candidatos con la API de GitHub (JSON en `/opt/work`) | taller-cargo |
+| `medir_velocidad` | indicios de velocidad Reikai/Komikku sin emulador (medición indirecta) | taller-cargo |
+| `anotaciones` | por qué un job quedó `cancelled`, leído de las anotaciones del check-run | taller-cargo |
+| `clonar` | trae un repo al taller con `--depth 1`, sin credenciales en el remoto | taller-cargo |
+| `idiosincrasia` | en qué idioma está un repo, medido por artefactos (local y `--remoto`) | taller-cargo |
+| `reanudar` | punto de control al abrir turno: entorno comprobado antes de trabajar | taller-cargo |
 
 ## Instalación (Termux / Android)
 

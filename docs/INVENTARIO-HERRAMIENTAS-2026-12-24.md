@@ -1,4 +1,4 @@
-# INVENTARIO DE HERRAMIENTAS · 2026-12-27 (generado por generar_inventario_set.rs)
+# INVENTARIO DE HERRAMIENTAS · 2026-12-28 (generado por generar_inventario_set.rs)
 
 Generado por script sobre el repo (no editar a mano: se regenera).
 CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
@@ -7,11 +7,11 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 60 |
+| CON PAR | 67 |
 | COPIA DE PROYECTO | 39 |
 | SUITE (oraculo Python) | 10 |
-| SIN PAR · taller-cargo | 9 |
 | ENVOLTURA/ENTORNO | 8 |
+| SIN PAR · taller-cargo | 2 |
 | INFRA | 2 |
 | Demo de bindings | 1 |
 
@@ -24,6 +24,9 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | bin/medir-pieza | 83 | medir_pieza | raiz | no |  |
 | bin/pruebas-descubiertas.py | 55 | pruebas_descubiertas | raiz | no |  |
 | bin/trasladar-issues.py | 97 | trasladar_issues | raiz | SI |  |
+| entorno/buscar-v2.py | 97 | buscar_v2 | cargo | SI |  |
+| entorno/medir-velocidad.py | 82 | medir_velocidad | cargo | SI |  |
+| entorno/medir.py | 82 | medir | cargo | SI |  |
 | equipo/habilidades/cierre.py | 251 | cierre | cargo | SI |  |
 | equipo/habilidades/escanear.py | 244 | escanear | raiz | no |  |
 | equipo/habilidades/espejar.py | 198 | espejar | cargo | SI |  |
@@ -37,7 +40,11 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
 | habilidades/verificar_perfil.py | 154 | verificar_perfil | raiz | no |  |
+| kit/anotaciones.py | 137 | anotaciones | cargo | SI |  |
+| kit/clonar.py | 102 | clonar | cargo | SI |  |
 | kit/entorno.py | 300 | entorno | raiz | no |  |
+| kit/idiosincrasia.py | 183 | idiosincrasia | cargo | SI |  |
+| kit/reanudar.py | 186 | reanudar | cargo | no |  |
 | kit/validar_workflows.py | 115 | validar_workflows | raiz | no |  |
 | lib/auditoria.py | 51 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | lib/medicion.py | 71 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
@@ -139,20 +146,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/tests/test_revisar_contenido.py | 74 |  |  | no | no es herramienta migrable |
 | taller-herramientas/tests/test_validar_publicacion.py | 154 |  |  | no | no es herramienta migrable |
 
-## SIN PAR · taller-cargo
-
-| herramienta | lineas | par_rust | origen_par | red | nota |
-|---|---|---|---|---|---|
-| entorno/buscar-v2.py | 97 |  |  | SI | red/API: destino cargo |
-| entorno/medir-velocidad.py | 82 |  |  | SI | red/API: destino cargo |
-| entorno/medir.py | 82 |  |  | SI | red/API: destino cargo |
-| espacio-trabajo/espejos/espejo.py | 234 |  |  | SI | red/API: destino cargo |
-| espacio-trabajo/espejos/vigia_issues.py | 119 |  |  | SI | red/API: destino cargo |
-| kit/anotaciones.py | 137 |  |  | SI | red/API: destino cargo |
-| kit/clonar.py | 102 |  |  | SI | red/API: destino cargo |
-| kit/idiosincrasia.py | 183 |  |  | SI | red/API: destino cargo |
-| kit/reanudar.py | 186 |  |  | SI | red/API: destino cargo |
-
 ## ENVOLTURA/ENTORNO
 
 | herramienta | lineas | par_rust | origen_par | red | nota |
@@ -165,6 +158,13 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/arranque.sh | 42 |  |  | no | shell de arranque; no migrable por diseno |
 | equipo/habilidades/montar_entorno.sh | 56 |  |  | no | shell de arranque; no migrable por diseno |
 | taller-herramientas/vigilar-proceso.sh | 88 |  |  | no | shell de arranque; no migrable por diseno |
+
+## SIN PAR · taller-cargo
+
+| herramienta | lineas | par_rust | origen_par | red | nota |
+|---|---|---|---|---|---|
+| espacio-trabajo/espejos/espejo.py | 234 |  |  | SI | red/API: destino cargo |
+| espacio-trabajo/espejos/vigia_issues.py | 119 |  |  | SI | red/API: destino cargo |
 
 ## INFRA
 

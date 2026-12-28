@@ -7,10 +7,10 @@ bin/preparar-espacio-trabajo.sh,shell,74,,,ENVOLTURA/ENTORNO,no,shell de arranqu
 bin/preparar-gradle.sh,shell,41,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 bin/pruebas-descubiertas.py,python,55,pruebas_descubiertas,raiz,CON PAR,no,
 bin/trasladar-issues.py,python,97,trasladar_issues,raiz,CON PAR,SI,
-entorno/buscar-v2.py,python,97,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+entorno/buscar-v2.py,python,97,buscar_v2,cargo,CON PAR,SI,
 entorno/gh-credential.sh,shell,9,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
-entorno/medir-velocidad.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-entorno/medir.py,python,82,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+entorno/medir-velocidad.py,python,82,medir_velocidad,cargo,CON PAR,SI,
+entorno/medir.py,python,82,medir,cargo,CON PAR,SI,
 entorno/restaurar-toolchain-kotlin.sh,shell,82,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/arranque.sh,shell,42,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 equipo/habilidades/cierre.py,python,251,cierre,cargo,CON PAR,SI,
@@ -30,11 +30,11 @@ espacio-trabajo/espejos/vigia_issues.py,python,119,,,SIN PAR · taller-cargo,SI,
 habilidades/comparar.py,python,144,comparar,cargo,CON PAR,no,
 habilidades/localizar_riesgo.py,python,62,localizar_riesgo,raiz,CON PAR,no,
 habilidades/verificar_perfil.py,python,154,verificar_perfil,raiz,CON PAR,no,
-kit/anotaciones.py,python,137,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/clonar.py,python,102,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/anotaciones.py,python,137,anotaciones,cargo,CON PAR,SI,
+kit/clonar.py,python,102,clonar,cargo,CON PAR,SI,
 kit/entorno.py,python,300,entorno,raiz,CON PAR,no,
-kit/idiosincrasia.py,python,183,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
-kit/reanudar.py,python,186,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+kit/idiosincrasia.py,python,183,idiosincrasia,cargo,CON PAR,SI,
+kit/reanudar.py,python,186,reanudar,cargo,CON PAR,no,
 kit/validar_workflows.py,python,115,validar_workflows,raiz,CON PAR,no,
 lib/__init__.py,python,2,,,INFRA,no,
 lib/auditoria.py,python,51,medir_pieza,raiz,CON PAR,no,motor de medir_pieza (medicion equivalente; CLI distinta)

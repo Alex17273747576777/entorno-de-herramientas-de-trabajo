@@ -185,3 +185,16 @@ en vivo (quedan en tests con transporte falso). Quedan 9 SIN PAR de
 cargo: las sueltas (`buscar-v2`, `medir`, `medir-velocidad`, `clonar`,
 `reanudar`, `anotaciones`, `idiosincrasia`) y los de espejos (`espejo`,
 `vigia_issues`).
+
+## Actualización 2026-12-28 · fase 2, las sueltas cerradas
+
+Cerradas las siete sueltas (`buscar_v2`, `medir`, `medir_velocidad`,
+`anotaciones`, `clonar`, `idiosincrasia`, `reanudar`) con el benchmark 19:
+paridad byte a byte en vivo contra copias Python parcheadas solo en
+token/origen (la paridad cazó tres defectos latentes del borrador
+interrumpido del 27-dic, corregidos antes del cierre: ruta API sin `/`
+inicial en las tres de medición, muestras `.kt` solo para «IA» y una línea
+en blanco ausente en `buscar_v2`, y un import sin usar en `idiosincrasia`).
+Inventario regenerado: **67 CON PAR, 2 SIN PAR de cargo**. Quedan solo los
+dos de espejos (`espejo`, `vigia_issues`), que cierran el bucket de la
+fase 2; después, la fase 3 (endurecer el set completo).

@@ -42,6 +42,13 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("equipo/habilidades/espejar.py", "espejar", "cargo", true),
     ("equipo/habilidades/verificar_issues.py", "verificar_issues", "cargo", true),
     ("equipo/habilidades/cierre.py", "cierre", "cargo", true),
+    ("entorno/buscar-v2.py", "buscar_v2", "cargo", true),
+    ("entorno/medir-velocidad.py", "medir_velocidad", "cargo", true),
+    ("entorno/medir.py", "medir", "cargo", true),
+    ("kit/anotaciones.py", "anotaciones", "cargo", true),
+    ("kit/clonar.py", "clonar", "cargo", true),
+    ("kit/idiosincrasia.py", "idiosincrasia", "cargo", true),
+    ("kit/reanudar.py", "reanudar", "cargo", false),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
     ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
@@ -80,17 +87,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
 ];
 
 // Sin par todavía, con destino taller-cargo (red/API). Incluye los reconstruidos.
-const RED_CARGO: &[&str] = &[
-    "entorno/buscar-v2.py",
-    "entorno/medir-velocidad.py",
-    "entorno/medir.py",
-    "kit/anotaciones.py",
-    "kit/clonar.py",
-    "kit/idiosincrasia.py",
-    "kit/reanudar.py",
-    "espacio-trabajo/espejos/espejo.py",
-    "espacio-trabajo/espejos/vigia_issues.py",
-];
+const RED_CARGO: &[&str] = &["espacio-trabajo/espejos/espejo.py", "espacio-trabajo/espejos/vigia_issues.py"];
 
 const RAICES: &[&str] = &[
     "bin", "lib", "taller", "taller-herramientas", "equipo", "habilidades",
