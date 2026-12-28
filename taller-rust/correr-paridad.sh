@@ -38,11 +38,11 @@ compara() {
 }
 
 echo "== construir binarios"
-if ! make -C "$RAIZ/taller-rust" bin/doctor bin/inventario_entorno bin/validar_workflows bin/plano >"$WORK/build.log" 2>&1; then
+if ! make -C "$RAIZ/taller-rust" bin/doctor bin/inventario_entorno bin/validar_workflows bin/plano bin/guard bin/verificar bin/verificar_perfil bin/compuerta_canal bin/generar_inventario_set bin/comparar_kotlin >"$WORK/build.log" 2>&1; then
     echo "FALLO al construir los binarios de la raíz:"; cat "$WORK/build.log"; exit 1
 fi
-if ! (cd "$RAIZ/taller-rust/taller-cargo" && cargo build --locked --bin vigia_issues) >"$WORK/build-cargo.log" 2>&1; then
-    echo "FALLO al construir vigia_issues:"; cat "$WORK/build-cargo.log"; exit 1
+if ! (cd "$RAIZ/taller-rust/taller-cargo" && cargo build --locked --bin vigia_issues --bin cierre --bin espejar --bin gh --bin verificar_issues) >"$WORK/build-cargo.log" 2>&1; then
+    echo "FALLO al construir los binarios de taller-cargo:"; cat "$WORK/build-cargo.log"; exit 1
 fi
 
 # HOME fixture para doctor: su autoprueba exige las dos rutas legacy de
@@ -81,6 +81,58 @@ EOF
 python3 "$RAIZ/espacio-trabajo/espejos/vigia_issues.py" --historial "$WORK/cambios.jsonl" --ultimos 2 >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
 "$RAIZ/taller-rust/taller-cargo/target/debug/vigia_issues" --historial "$WORK/cambios.jsonl" --ultimos 2 >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
 compara "vigia_issues fixture --ultimos 2" "$ae" "$be"
+
+python3 "$RAIZ/equipo/habilidades/guard.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/bin/guard" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "guard --autoprueba" "$ae" "$be"
+
+python3 "$RAIZ/equipo/habilidades/verificar.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/bin/verificar" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "verificar --autoprueba (ambos salen 1)" "$ae" "$be"
+
+python3 "$RAIZ/habilidades/verificar_perfil.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/bin/verificar_perfil" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "verificar_perfil --autoprueba" "$ae" "$be"
+
+python3 "$RAIZ/equipo/habilidades/espejar.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/taller-cargo/target/debug/espejar" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "espejar --autoprueba" "$ae" "$be"
+
+python3 "$RAIZ/equipo/habilidades/gh.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/taller-cargo/target/debug/gh" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "gh --autoprueba" "$ae" "$be"
+
+python3 "$RAIZ/equipo/habilidades/verificar_issues.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/taller-cargo/target/debug/verificar_issues" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "verificar_issues --autoprueba" "$ae" "$be"
+
+# cierre.py importa `tokens` desde el kit (ya no vive ahí): stub perezoso que
+# lee el almacén local solo si alguien lo llama; su autoprueba usa transporte falso.
+mkdir -p "$WORK/stub"
+cat > "$WORK/stub/tokens.py" <<'EOF'
+import json, pathlib
+def leer(clave):
+    try:
+        return json.load(open(pathlib.Path.home() / ".config/sesion/tokens.json")).get(clave)
+    except Exception:
+        return None
+EOF
+PYTHONPATH="$WORK/stub" python3 "$RAIZ/equipo/habilidades/cierre.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/taller-cargo/target/debug/cierre" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "cierre --autoprueba (con stub de tokens)" "$ae" "$be"
+
+# Solo-Rust: no tienen original Python con --autoprueba comparable (el de
+# compuerta lo rechaza, los otros dos nacieron en Rust); se exige salida 0
+# con «0 fallos», sin comparar contra Python.
+for pieza in compuerta_canal generar_inventario_set comparar_kotlin; do
+    total=$((total + 1))
+    if "$RAIZ/taller-rust/bin/$pieza" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err" && grep -q "0 fallos" "$WORK/b.out"; then
+        echo "  ok   $pieza --autoprueba (solo-Rust)"
+    else
+        fallos=$((fallos + 1))
+        echo "  FALLO $pieza --autoprueba (solo-Rust)"; cat "$WORK/b.out" "$WORK/b.err" | head -20
+    fi
+done
 
 echo "paridad: $((total - fallos))/$total casos iguales, $fallos fallos"
 [ "$fallos" -eq 0 ]

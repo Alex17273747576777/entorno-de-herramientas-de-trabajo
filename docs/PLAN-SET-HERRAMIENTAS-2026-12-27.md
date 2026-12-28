@@ -226,3 +226,22 @@ corrida corrigió un `True`/`true` en la autoprueba de
 conteos reales**: **126 filas, 66 CON PAR, 0 SIN PAR** (ver
 `PLAN-MIGRACION-RUST.md`, sección de la fase 3). Queda la fase 4 (uso
 automatizado y manual estable de cada herramienta, con la CI como puerta).
+
+## Actualización 2026-12-28 · fase 4 cerrada: auditoría y puerta completa
+
+Auditadas las 91 herramientas (66 raíz + 25 cargo, 0 SIN PAR) contra el
+criterio de esta fase: `make -C taller-rust pruebas` = **67 suites, 763
+ejecuciones, 0 fallos** (con el arnés de paridad de paso final);
+`cargo test --locked` = **109 en verde**. De las 19 herramientas con
+`--autoprueba`, el arnés compara 12 byte a byte contra su Python (una más
+que en la fase 3: se suman `guard`, `verificar`, `verificar_perfil`,
+`espejar`, `gh`, `verificar_issues` y `cierre`, y 3 solo-Rust más:
+`compuerta_canal`, `generar_inventario_set`, `comparar_kotlin`) —total
+**15/15**—. Las excepciones quedan declaradas en `PLAN-MIGRACION-RUST.md`
+(`escanear`/`porton` por pesadas, `espejo` por su lectura real opcional,
+`ojo` por su sección extra de «avisar» en el Python). Benchmarks: 20
+tandas registradas; los filtros triviales sin benchmark individual
+propio, declarado. La CI ejecuta todo esto en cada push (jobs `pruebas`
++ `rust`) y el uso manual no cambia: cada par conserva la CLI de su
+original. **El set queda completo y endurecido**; lo que sigue ya no es
+el set, sino los pendientes largos de la hiper-lista (Áreas A–C y G–L).
