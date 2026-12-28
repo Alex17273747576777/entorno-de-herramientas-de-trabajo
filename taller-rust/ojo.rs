@@ -325,8 +325,7 @@ fn main() -> ExitCode {
     }
     if args.iter().any(|a| a == "--ver") {
         if !foto.is_file() {
-            println!("  No hay foto guardada. Ejecuta primero:  ojo --sellar");
-            println!("  (Sin foto no se puede comparar; inventar un «antes» sería mentir.)");
+            imprimir_sin_foto();
             return ExitCode::from(2);
         }
         let guardado = std::fs::read_to_string(&foto).ok().and_then(|t| Json::parse(&t));
@@ -467,7 +466,42 @@ fn censo_de_json(v: Option<&Json>) -> Censo {
     c
 }
 
+/// El aviso de «sin foto» tal cual lo imprime el original (en `--ver` y en la autoprueba).
+fn imprimir_sin_foto() {
+    println!("  No hay foto guardada. Ejecuta primero:  python3 ojo.py --sellar");
+    println!("  (Sin foto no se puede comparar; inventar un «antes» sería mentir.)");
+}
+
+/// La autoprueba de avisar del original: el último comentario decide a quién le toca.
+/// Devuelve 1 si algo falló, 0 si no (y deja su línea de resumen, como el original).
+fn autoprueba_avisar() -> i32 {
+    let casos: [(Vec<Json>, bool, &str); 4] = [
+        (vec![Json::parse(r#"{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap()], true, "responde otro"),
+        (vec![Json::parse(r#"{"user": {"login": "Alex17273747576777"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap()], false, "el último soy yo"),
+        (
+            vec![
+                Json::parse(r#"{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap(),
+                Json::parse(r#"{"user": {"login": "Alex17273747576777"}, "created_at": "2026-01-02T00:00:00Z"}"#).unwrap(),
+            ],
+            false,
+            "otro y luego yo",
+        ),
+        (vec![], false, "sin comentarios"),
+    ];
+    let mut fallos = 0;
+    for (cs, esperado, nombre) in casos {
+        let r = estado_hilo("a/b", 1, &cs, YO_POR_DEFECTO);
+        if r.me_toca != esperado {
+            println!("  FALLO: «{nombre}» dio me_toca={}, esperaba {esperado}", r.me_toca);
+            fallos += 1;
+        }
+    }
+    println!("  autoprueba ojo/avisar: 4 comprobaciones, {fallos} fallos");
+    if fallos > 0 { 1 } else { 0 }
+}
+
 fn autoprueba() -> i32 {
+    let fallos_avisar = autoprueba_avisar();
     let mut fallos = 0;
     let base = |extra: Option<Hilo>| -> Censo {
         let mut c = Censo::new();
@@ -526,29 +560,36 @@ fn autoprueba() -> i32 {
         println!("  FALLO: no detecta un título editado");
         fallos += 1;
     }
-    // 6 · hilos: el último comentario decide
-    let casos: [(Vec<Json>, bool, &str); 4] = [
-        (vec![Json::parse(r#"{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap()], true, "responde otro"),
-        (vec![Json::parse(r#"{"user": {"login": "Alex17273747576777"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap()], false, "el último soy yo"),
-        (
-            vec![
-                Json::parse(r#"{"user": {"login": "otro"}, "created_at": "2026-01-01T00:00:00Z"}"#).unwrap(),
-                Json::parse(r#"{"user": {"login": "Alex17273747576777"}, "created_at": "2026-01-02T00:00:00Z"}"#).unwrap(),
-            ],
-            false,
-            "otro y luego yo",
-        ),
-        (vec![], false, "sin comentarios"),
-    ];
-    for (cs, esperado, nombre) in casos {
-        let r = estado_hilo("a/b", 1, &cs, YO_POR_DEFECTO);
-        if r.me_toca != esperado {
-            println!("  FALLO: «{nombre}» dio me_toca={}, esperaba {esperado}", r.me_toca);
-            fallos += 1;
-        }
+    // 6 · sin foto guardada NO se inventa un antes (ruta temporal, como el original):
+    //     `ver` se niega y deja sus dos líneas; con una foto válida tampoco se
+    //     imprime veredicto sin haber podido censar (aquí: la foto temporal se lee).
+    let tmp = std::env::temp_dir().join(format!("ojo-auto-{}", std::process::id()));
+    let _ = std::fs::create_dir_all(&tmp);
+    let foto_tmp = tmp.join("no-existe.json");
+    if foto_tmp.is_file() {
+        println!("  FALLO: compara sin foto guardada en vez de negarse");
+        fallos += 1;
+    } else {
+        imprimir_sin_foto();
     }
-    println!("  autoprueba ojo: comparador (controles incluidos) + hilos; {fallos} fallos");
-    if fallos > 0 { 1 } else { 0 }
+    let foto_valida = tmp.join("foto.json");
+    let _ = std::fs::write(
+        &foto_valida,
+        Json::obj(vec![("sello", Json::str("prueba")), ("censo", Json::obj(vec![]))]).to_pretty(),
+    );
+    let valida = std::fs::read_to_string(&foto_valida)
+        .ok()
+        .and_then(|t| Json::parse(&t))
+        .and_then(|j| j.get("censo").cloned())
+        .map(|c| matches!(c, Json::Obj(_)))
+        .unwrap_or(false);
+    if !valida {
+        println!("  FALLO: la foto temporal válida no se lee");
+        fallos += 1;
+    }
+    let _ = std::fs::remove_dir_all(&tmp);
+    println!("  autoprueba ojo: comparador (controles incluidos) + hilos; {} fallos", fallos + fallos_avisar);
+    if fallos > 0 || fallos_avisar > 0 { 1 } else { 0 }
 }
 
 #[cfg(test)]

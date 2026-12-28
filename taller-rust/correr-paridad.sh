@@ -38,7 +38,7 @@ compara() {
 }
 
 echo "== construir binarios"
-if ! make -C "$RAIZ/taller-rust" bin/doctor bin/inventario_entorno bin/validar_workflows bin/plano bin/guard bin/verificar bin/verificar_perfil bin/compuerta_canal bin/generar_inventario_set bin/comparar_kotlin >"$WORK/build.log" 2>&1; then
+if ! make -C "$RAIZ/taller-rust" bin/doctor bin/inventario_entorno bin/validar_workflows bin/plano bin/guard bin/verificar bin/verificar_perfil bin/compuerta_canal bin/generar_inventario_set bin/comparar_kotlin bin/ojo >"$WORK/build.log" 2>&1; then
     echo "FALLO al construir los binarios de la raíz:"; cat "$WORK/build.log"; exit 1
 fi
 if ! (cd "$RAIZ/taller-rust/taller-cargo" && cargo build --locked --bin vigia_issues --bin cierre --bin espejar --bin gh --bin verificar_issues) >"$WORK/build-cargo.log" 2>&1; then
@@ -120,6 +120,10 @@ EOF
 PYTHONPATH="$WORK/stub" python3 "$RAIZ/equipo/habilidades/cierre.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
 "$RAIZ/taller-rust/taller-cargo/target/debug/cierre" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
 compara "cierre --autoprueba (con stub de tokens)" "$ae" "$be"
+
+PYTHONPATH="$WORK/stub:$RAIZ/equipo/habilidades:$RAIZ/armeria/herramientas" python3 "$RAIZ/armeria/herramientas/ojo.py" --autoprueba >"$WORK/a.out" 2>"$WORK/a.err"; ae=$?
+"$RAIZ/taller-rust/bin/ojo" --autoprueba >"$WORK/b.out" 2>"$WORK/b.err"; be=$?
+compara "ojo --autoprueba (con stub de tokens)" "$ae" "$be"
 
 # Solo-Rust: no tienen original Python con --autoprueba comparable (el de
 # compuerta lo rechaza, los otros dos nacieron en Rust); se exige salida 0

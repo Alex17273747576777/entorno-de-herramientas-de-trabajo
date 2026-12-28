@@ -245,3 +245,21 @@ propio, declarado. La CI ejecuta todo esto en cada push (jobs `pruebas`
 + `rust`) y el uso manual no cambia: cada par conserva la CLI de su
 original. **El set queda completo y endurecido**; lo que sigue ya no es
 el set, sino los pendientes largos de la hiper-lista (Áreas A–C y G–L).
+
+## Actualización 2026-12-28 · verificación al 100 % y test comparativo
+
+Verificación posterior pedida antes de seguir (detalle completo en
+`docs/VERIFICACION-SET-2026-12-28.md`): inventario regenerado idéntico byte
+a byte; escaneo de duplicados con cuatro copias viejas más de `taller/`
+archivadas y los dos mapeos cruzados de `comparar.py` corregidos a
+`comparar_kotlin` (122 filas, 62 CON PAR, 0 SIN PAR); conteos viejos solo en
+entradas históricas. La única paridad incompleta conocida, `ojo`, quedó
+corregida y medida byte a byte (autoprueba y `--ver` sin foto) y entra en
+el arnés: **16/16**. Test comparativo (12 casos, mediana de 3 pasadas,
+salidas idénticas): **media geométrica 6,15×** (mediana de ratios 7,63×;
+sin el outlier de sondeo de `inventario_entorno`, 7,70×). Límites
+registrados y clasificados por causa en el documento de verificación; los
+no ambientales que quedan son dos cotejos de alcance declarados
+(`compuerta_canal` PARCIAL y `ojo` en vivo). Confirmado lo anterior, sigue
+la siguiente fase: los pendientes largos (reconocimiento inicial de
+Áreas A–C en el mismo documento).

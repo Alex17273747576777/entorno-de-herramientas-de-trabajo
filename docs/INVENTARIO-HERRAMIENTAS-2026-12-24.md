@@ -7,7 +7,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 66 |
+| CON PAR | 62 |
 | COPIA DE PROYECTO | 39 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
@@ -38,7 +38,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | espacio-trabajo/espejos/espejo.py | 234 | espejo | cargo | SI |  |
 | espacio-trabajo/espejos/plano.py | 185 | plano | raiz | no |  |
 | espacio-trabajo/espejos/vigia_issues.py | 119 | vigia_issues | cargo | no |  |
-| habilidades/comparar.py | 144 | comparar | cargo | no |  |
+| habilidades/comparar.py | 144 | comparar_kotlin | raiz | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
 | habilidades/verificar_perfil.py | 154 | verificar_perfil | raiz | no |  |
 | kit/anotaciones.py | 137 | anotaciones | cargo | SI |  |
@@ -50,7 +50,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | lib/auditoria.py | 51 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | lib/medicion.py | 71 | medir_pieza | raiz | no | motor de medir_pieza (medicion equivalente; CLI distinta) |
 | proyectos/equipo/herramientas/guard.py | 191 | guard | raiz | no |  |
-| proyectos/kisara/comparar.py | 161 | comparar | cargo | no |  |
+| proyectos/kisara/comparar.py | 161 | comparar_kotlin | raiz | no |  |
 | proyectos/kisara/localizar_riesgo.py | 67 | localizar_riesgo | raiz | no |  |
 | taller-herramientas/anotar_emojis.py | 50 | anotar_emojis | raiz | no |  |
 | taller-herramientas/censo-ecosistema.py | 163 | censo_ecosistema | cargo | SI |  |
@@ -79,11 +79,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/tonos_200.py | 212 | tonos_200 | raiz | no |  |
 | taller-herramientas/validar_publicacion.py | 219 | validar_publicacion | raiz | no |  |
 | taller-herramientas/verificar_enlaces.py | 122 | verificar_enlaces | cargo | SI |  |
-| taller/clasificar_arbol.py | 44 | clasificar_arbol | raiz | no |  |
-| taller/empujar_carpeta.py | 112 | empujar_carpeta | cargo | SI |  |
-| taller/empujar_por_api.py | 76 | empujar_por_api | cargo | SI |  |
 | taller/sincronizar.sh | 78 | sincronizar | cargo | SI |  |
-| taller/verificar_enlaces.py | 98 | verificar_enlaces | cargo | SI |  |
 
 ## COPIA DE PROYECTO
 

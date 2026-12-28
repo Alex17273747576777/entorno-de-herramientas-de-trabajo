@@ -25,3 +25,21 @@ las rutas `taller/<pieza>.py` (solo las citaba el inventario generado).
 
 El duplicado ya no se mantiene: si alguna vez hay que recuperar la copia
 vieja, está aquí con su historial (`git log --follow`).
+
+## Segunda tanda (verificación del 2026-12-28, mismo día)
+
+La verificación posterior encontró cuatro copias viejas más en `taller/`,
+también archivadas aquí el mismo día: `clasificar_arbol.py` (sin los
+overrides `ARBOL_*` ni el error claro por entrada ausente de la canónica),
+`empujar_carpeta.py` (sin `--lote`/`--podar`, que el par Rust sí trae),
+`verificar_enlaces.py` (sin el guarda de esquemas ni el «sin-medir» de la
+canónica del 21-dic) y `empujar_por_api.py` (script único y fijo del push
+del 2026-12-12 a `la-bandita-archivo`, frente al genérico por argumentos de
+`taller-herramientas/`). Sin referencias a las rutas `taller/<pieza>.py` en
+scripts, Makefiles ni workflows. Con ello, en las raíces del taller solo
+queda un duplicado de nombre deliberado: los dos `__init__.py` de paquete
+(`lib/` y `taller-herramientas/`), que no son el mismo fichero ni cumplen
+la misma función. Y una pareja que no es duplicado sino homonimia:
+`habilidades/comparar.py` y `proyectos/kisara/comparar.py` son variantes
+de la comparación Kotlin (su par es `comparar_kotlin`, no `comparar`);
+el inventario tenía esos dos mapeos cruzados y quedaron corregidos.

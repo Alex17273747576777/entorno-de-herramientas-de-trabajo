@@ -24,7 +24,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("armeria/herramientas/ojo.py", "ojo", "raiz", true),
     ("equipo/habilidades/guard.py", "guard", "raiz", false),
     ("equipo/habilidades/verificar.py", "verificar", "raiz", true),
-    ("habilidades/comparar.py", "comparar", "cargo", false),
+    ("habilidades/comparar.py", "comparar_kotlin", "raiz", false),
     ("habilidades/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
     ("habilidades/verificar_perfil.py", "verificar_perfil", "raiz", false),
     ("lib/auditoria.py", "medir_pieza", "raiz", false),
@@ -52,12 +52,8 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("espacio-trabajo/espejos/espejo.py", "espejo", "cargo", true),
     ("espacio-trabajo/espejos/vigia_issues.py", "vigia_issues", "cargo", false),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
-    ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
+    ("proyectos/kisara/comparar.py", "comparar_kotlin", "raiz", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
-    ("taller/clasificar_arbol.py", "clasificar_arbol", "raiz", false),
-    ("taller/empujar_carpeta.py", "empujar_carpeta", "cargo", true),
-    ("taller/empujar_por_api.py", "empujar_por_api", "cargo", true),
-    ("taller/verificar_enlaces.py", "verificar_enlaces", "cargo", true),
     ("taller-herramientas/anotar_emojis.py", "anotar_emojis", "raiz", false),
     ("taller-herramientas/censo-fmhy.py", "censo_fmhy", "raiz", true),
     ("taller-herramientas/clasificar_arbol.py", "clasificar_arbol", "raiz", false),
@@ -304,7 +300,7 @@ fn autoprueba() -> ExitCode {
     mk("equipo/habilidades/espejar.py", "x = 1\n");
     mk("taller-herramientas/doctor.py", "x = 1\n"); // par declarado pero ausente en disco
     mk("proyectos/kisara/comparar.py", "x = 1\n");
-    mk("taller-rust/taller-cargo/src/bin/comparar.rs", "fn main(){}\n");
+    mk("taller-rust/comparar_kotlin.rs", "fn main(){}\n");
     mk("espacio-trabajo/espejos/espejo.py", "x = 1\n");
     mk("bin/pruebas-descubiertas.py", "x = 1\n");
     mk("taller-rust/pruebas_descubiertas.rs", "fn main(){}\n");
@@ -315,7 +311,7 @@ fn autoprueba() -> ExitCode {
     check("kit/entorno SIN PAR", estado("kit/entorno.py") == "SIN PAR", &mut fallos);
     check("test_guard SUITE", estado("equipo/habilidades/test_guard.py") == "SUITE (oraculo Python)", &mut fallos);
     check("espejar SIN PAR (par declarado ausente en fixture)", estado("equipo/habilidades/espejar.py") == "SIN PAR", &mut fallos);
-    check("kisara/comparar CON PAR cargo", estado("proyectos/kisara/comparar.py") == "CON PAR", &mut fallos);
+    check("kisara/comparar CON PAR (kotlin)", estado("proyectos/kisara/comparar.py") == "CON PAR", &mut fallos);
     check("espejo SIN PAR (par declarado ausente en fixture)", estado("espacio-trabajo/espejos/espejo.py") == "SIN PAR", &mut fallos);
     // Control negativo: doctor sin .rs en disco no puede salir CON PAR.
     check("control negativo: par ausente cae a SIN PAR", estado("taller-herramientas/doctor.py") == "SIN PAR", &mut fallos);
