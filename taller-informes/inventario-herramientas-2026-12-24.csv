@@ -24,9 +24,9 @@ equipo/habilidades/porton.py,python,118,porton,raiz,CON PAR,no,
 equipo/habilidades/test_guard.py,python,98,,,SUITE (oraculo Python),no,no es herramienta migrable
 equipo/habilidades/verificar.py,python,111,verificar,raiz,CON PAR,SI,
 equipo/habilidades/verificar_issues.py,python,193,verificar_issues,cargo,CON PAR,SI,
-espacio-trabajo/espejos/espejo.py,python,234,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+espacio-trabajo/espejos/espejo.py,python,234,espejo,cargo,CON PAR,SI,
 espacio-trabajo/espejos/plano.py,python,185,plano,raiz,CON PAR,no,
-espacio-trabajo/espejos/vigia_issues.py,python,119,,,SIN PAR · taller-cargo,SI,red/API: destino cargo
+espacio-trabajo/espejos/vigia_issues.py,python,119,vigia_issues,cargo,CON PAR,no,
 habilidades/comparar.py,python,144,comparar,cargo,CON PAR,no,
 habilidades/localizar_riesgo.py,python,62,localizar_riesgo,raiz,CON PAR,no,
 habilidades/verificar_perfil.py,python,154,verificar_perfil,raiz,CON PAR,no,

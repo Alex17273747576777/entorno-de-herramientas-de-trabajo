@@ -198,3 +198,15 @@ en blanco ausente en `buscar_v2`, y un import sin usar en `idiosincrasia`).
 Inventario regenerado: **67 CON PAR, 2 SIN PAR de cargo**. Quedan solo los
 dos de espejos (`espejo`, `vigia_issues`), que cierran el bucket de la
 fase 2; después, la fase 3 (endurecer el set completo).
+
+## Actualización 2026-12-28 · fase 2, los dos de espejos: bucket cerrado
+
+Cerrados `espejo` y `vigia_issues` con el benchmark 20: paridad byte a
+byte en autoprueba, ayudas, *fixtures* del historial (`--ultimos` con la
+semántica de rebanadas del original, incluido el negativo) y `espejo
+actualizar` en vivo contra estado temporal (salvo la fecha/sello). El
+historial sintético grande deja un 0,83× declarado (manda el parser JSON
+mínimo frente al de Python). Inventario regenerado: **69 CON PAR, 0
+SIN PAR de cargo**. La fase 2 queda completa; sigue la fase 3
+(endurecer el set completo: deduplicar, arnés único de paridad y
+regenerar inventario y plan).

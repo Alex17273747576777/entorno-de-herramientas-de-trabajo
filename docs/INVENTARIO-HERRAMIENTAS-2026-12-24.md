@@ -7,11 +7,10 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 67 |
+| CON PAR | 69 |
 | COPIA DE PROYECTO | 39 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
-| SIN PAR · taller-cargo | 2 |
 | INFRA | 2 |
 | Demo de bindings | 1 |
 
@@ -36,7 +35,9 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/porton.py | 118 | porton | raiz | no |  |
 | equipo/habilidades/verificar.py | 111 | verificar | raiz | SI |  |
 | equipo/habilidades/verificar_issues.py | 193 | verificar_issues | cargo | SI |  |
+| espacio-trabajo/espejos/espejo.py | 234 | espejo | cargo | SI |  |
 | espacio-trabajo/espejos/plano.py | 185 | plano | raiz | no |  |
+| espacio-trabajo/espejos/vigia_issues.py | 119 | vigia_issues | cargo | no |  |
 | habilidades/comparar.py | 144 | comparar | cargo | no |  |
 | habilidades/localizar_riesgo.py | 62 | localizar_riesgo | raiz | no |  |
 | habilidades/verificar_perfil.py | 154 | verificar_perfil | raiz | no |  |
@@ -158,13 +159,6 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | equipo/habilidades/arranque.sh | 42 |  |  | no | shell de arranque; no migrable por diseno |
 | equipo/habilidades/montar_entorno.sh | 56 |  |  | no | shell de arranque; no migrable por diseno |
 | taller-herramientas/vigilar-proceso.sh | 88 |  |  | no | shell de arranque; no migrable por diseno |
-
-## SIN PAR · taller-cargo
-
-| herramienta | lineas | par_rust | origen_par | red | nota |
-|---|---|---|---|---|---|
-| espacio-trabajo/espejos/espejo.py | 234 |  |  | SI | red/API: destino cargo |
-| espacio-trabajo/espejos/vigia_issues.py | 119 |  |  | SI | red/API: destino cargo |
 
 ## INFRA
 

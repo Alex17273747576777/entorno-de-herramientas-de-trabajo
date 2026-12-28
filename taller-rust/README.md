@@ -115,6 +115,8 @@ taller-rust/
 | `clonar` | trae un repo al taller con `--depth 1`, sin credenciales en el remoto | taller-cargo |
 | `idiosincrasia` | en qué idioma está un repo, medido por artefactos (local y `--remoto`) | taller-cargo |
 | `reanudar` | punto de control al abrir turno: entorno comprobado antes de trabajar | taller-cargo |
+| `espejo` | foto diaria de los 13 repos seguidos: estado e historial de cambios | taller-cargo |
+| `vigia_issues` | movimientos de `issues_abiertos` leídos del historial del espejo | taller-cargo |
 
 ## Instalación (Termux / Android)
 

@@ -49,6 +49,8 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("kit/clonar.py", "clonar", "cargo", true),
     ("kit/idiosincrasia.py", "idiosincrasia", "cargo", true),
     ("kit/reanudar.py", "reanudar", "cargo", false),
+    ("espacio-trabajo/espejos/espejo.py", "espejo", "cargo", true),
+    ("espacio-trabajo/espejos/vigia_issues.py", "vigia_issues", "cargo", false),
     ("proyectos/equipo/herramientas/guard.py", "guard", "raiz", false),
     ("proyectos/kisara/comparar.py", "comparar", "cargo", false),
     ("proyectos/kisara/localizar_riesgo.py", "localizar_riesgo", "raiz", false),
@@ -87,7 +89,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
 ];
 
 // Sin par todavía, con destino taller-cargo (red/API). Incluye los reconstruidos.
-const RED_CARGO: &[&str] = &["espacio-trabajo/espejos/espejo.py", "espacio-trabajo/espejos/vigia_issues.py"];
+const RED_CARGO: &[&str] = &[];
 
 const RAICES: &[&str] = &[
     "bin", "lib", "taller", "taller-herramientas", "equipo", "habilidades",
@@ -317,7 +319,7 @@ fn autoprueba() -> ExitCode {
     check("test_guard SUITE", estado("equipo/habilidades/test_guard.py") == "SUITE (oraculo Python)", &mut fallos);
     check("espejar SIN PAR (par declarado ausente en fixture)", estado("equipo/habilidades/espejar.py") == "SIN PAR", &mut fallos);
     check("kisara/comparar CON PAR cargo", estado("proyectos/kisara/comparar.py") == "CON PAR", &mut fallos);
-    check("espejo SIN PAR cargo", estado("espacio-trabajo/espejos/espejo.py") == "SIN PAR · taller-cargo", &mut fallos);
+    check("espejo SIN PAR (par declarado ausente en fixture)", estado("espacio-trabajo/espejos/espejo.py") == "SIN PAR", &mut fallos);
     // Control negativo: doctor sin .rs en disco no puede salir CON PAR.
     check("control negativo: par ausente cae a SIN PAR", estado("taller-herramientas/doctor.py") == "SIN PAR", &mut fallos);
     let csv = a_csv(&filas);
