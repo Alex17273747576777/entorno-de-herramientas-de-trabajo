@@ -7,7 +7,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 
 | Estado | Piezas |
 |---|---:|
-| CON PAR | 69 |
+| CON PAR | 66 |
 | COPIA DE PROYECTO | 39 |
 | SUITE (oraculo Python) | 10 |
 | ENVOLTURA/ENTORNO | 8 |
@@ -80,11 +80,8 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/validar_publicacion.py | 219 | validar_publicacion | raiz | no |  |
 | taller-herramientas/verificar_enlaces.py | 122 | verificar_enlaces | cargo | SI |  |
 | taller/clasificar_arbol.py | 44 | clasificar_arbol | raiz | no |  |
-| taller/doctor.py | 97 | doctor | raiz | SI |  |
 | taller/empujar_carpeta.py | 112 | empujar_carpeta | cargo | SI |  |
 | taller/empujar_por_api.py | 76 | empujar_por_api | cargo | SI |  |
-| taller/inventario_entorno.py | 111 | inventario_entorno | raiz | SI |  |
-| taller/ojo_indices.py | 113 | ojo_indices | cargo | SI |  |
 | taller/sincronizar.sh | 78 | sincronizar | cargo | SI |  |
 | taller/verificar_enlaces.py | 98 | verificar_enlaces | cargo | SI |  |
 

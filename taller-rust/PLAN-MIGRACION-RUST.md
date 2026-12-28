@@ -266,6 +266,10 @@ Dos binarios nuevos en `taller-cargo`: `espejo` (la pasada diaria de los 13 repo
 
 Caveats: en `espejo` manda la red (39 llamadas API, las mismas en ambos lados); en el historial grande de `vigia_issues` el parser JSON mínimo carácter a carácter del Rust va más lento que el de Python —se declara, no se oculta— y el caso real es un historial de 13 repos con pocos movimientos al día, donde manda el arranque del intérprete (autoprueba). Fase 2 cerrada; sigue la fase 3 (endurecer el set).
 
+## Fase 3 del set (2026-12-28): endurecimiento
+
+Cerrada con tres entregables. (1) **Deduplicación**: `doctor.py`, `inventario_entorno.py` y `ojo_indices.py` existían en `taller/` y en `taller-herramientas/` con un solo par Rust cada una; las copias de `taller/` (las viejas, de la limpieza Ruff anterior) quedan archivadas en `docs/piezas-historicas/duplicados-taller-2026-12-28/` con nota de procedencia, tras verificar paridad (autoprueba idéntica en ambas copias y contra el Rust; `ojo_indices` sin wiki da el mismo informe). (2) **Arnés único de paridad**: `taller-rust/correr-paridad.sh` (destino `paridad` en el Makefile del taller y paso final de `pruebas`) corre 5 casos deterministas Python↔Rust byte a byte —`doctor` e `inventario_entorno` (autoprueba), `plano` (autoprueba), `validar_workflows --json` sobre este repo y `vigia_issues` sobre *fixture*— sin tocar la red; su primera corrida cazó una diferencia real (`True`/`true` en la autoprueba de `inventario_entorno.rs`), corregida en el Rust. (3) **Inventario regenerado** desde el generador: **126 filas, 66 CON PAR, 0 SIN PAR** (locales y de cargo). Las herramientas de red quedan fuera del arnés por diseño: su paridad es la viva registrada en los benchmarks 11–20 y las *fixtures* de sus tests unitarios.
+
 ## El taller Rust
 
 - `Makefile`: `make todo` compila las herramientas de la raíz; `make pruebas` ejecuta sus pruebas; `make limpiar`.

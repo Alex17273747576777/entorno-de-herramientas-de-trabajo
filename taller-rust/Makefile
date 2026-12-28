@@ -17,8 +17,12 @@ pruebas:
 	  echo "== pruebas de $$n"; \
 	  rustc --edition 2021 --test $$f -o $(BIN)/test-$$n && $(BIN)/test-$$n | grep 'test result'; \
 	done
+	@bash correr-paridad.sh
+
+paridad:
+	@bash correr-paridad.sh
 
 limpiar:
 	rm -rf $(BIN)
 
-.PHONY: todo pruebas limpiar
+.PHONY: todo pruebas paridad limpiar

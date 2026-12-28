@@ -210,3 +210,19 @@ mínimo frente al de Python). Inventario regenerado: **69 CON PAR, 0
 SIN PAR de cargo**. La fase 2 queda completa; sigue la fase 3
 (endurecer el set completo: deduplicar, arnés único de paridad y
 regenerar inventario y plan).
+
+## Actualización 2026-12-28 · fase 3 cerrada: deduplicar, arnés y regenerar
+
+(1) **Deduplicación hecha**: las copias viejas de `taller/` de `doctor`,
+`inventario_entorno` y `ojo_indices` (con un solo par Rust cada una) están
+archivadas en `docs/piezas-historicas/duplicados-taller-2026-12-28/` con su
+nota de procedencia y diferencias; la copia canónica queda en
+`taller-herramientas/`. (2) **Arnés único creado**:
+`taller-rust/correr-paridad.sh` (destino `paridad`, y paso final de
+`pruebas` en el Makefile del taller) compara 5 casos deterministas
+Python↔Rust byte a byte sin red y sale 1 si algo difiere; en su primera
+corrida corrigió un `True`/`true` en la autoprueba de
+`inventario_entorno.rs`. (3) **Inventario y plan regenerados con los
+conteos reales**: **126 filas, 66 CON PAR, 0 SIN PAR** (ver
+`PLAN-MIGRACION-RUST.md`, sección de la fase 3). Queda la fase 4 (uso
+automatizado y manual estable de cada herramienta, con la CI como puerta).

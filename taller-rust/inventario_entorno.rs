@@ -115,7 +115,7 @@ fn autoprueba() -> i32 {
     assert!(texto.contains("| python | ✓ |") && texto.contains("# Inventario del entorno"), "el inventario debe listar python");
     assert!(!texto.contains("comando_que_no_existe_xyz"), "lo que no existe no se inventa");
     comprobaciones += 2;
-    println!("autoprueba inventario: {comprobaciones}/4 · jsonschema instalado: {ok}");
+    println!("autoprueba inventario: {comprobaciones}/4 · jsonschema instalado: {}", if ok { "True" } else { "False" });
     0
 }
 

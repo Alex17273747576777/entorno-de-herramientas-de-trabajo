@@ -121,10 +121,7 @@ taller-herramientas/verificar_enlaces.py,python,122,verificar_enlaces,cargo,CON 
 taller-herramientas/vigilar-proceso.sh,shell,88,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 taller-rust/red-bindings/pruebas/demo.py,python,41,,,Demo de bindings,no,"prueba de interoperabilidad, no herramienta"
 taller/clasificar_arbol.py,python,44,clasificar_arbol,raiz,CON PAR,no,
-taller/doctor.py,python,97,doctor,raiz,CON PAR,SI,
 taller/empujar_carpeta.py,python,112,empujar_carpeta,cargo,CON PAR,SI,
 taller/empujar_por_api.py,python,76,empujar_por_api,cargo,CON PAR,SI,
-taller/inventario_entorno.py,python,111,inventario_entorno,raiz,CON PAR,SI,
-taller/ojo_indices.py,python,113,ojo_indices,cargo,CON PAR,SI,
 taller/sincronizar.sh,shell,78,sincronizar,cargo,CON PAR,SI,
 taller/verificar_enlaces.py,python,98,verificar_enlaces,cargo,CON PAR,SI,
