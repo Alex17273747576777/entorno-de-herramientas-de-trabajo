@@ -104,12 +104,23 @@ filtros triviales (hay 20 tandas por familias, no una por herramienta).
 
 Primeras comprobaciones medidas hoy de los pendientes largos:
 
-- **Área A**: en la casa (`~/projects/la-bandita-archivo`, HEAD `95ff700`,
-  árbol limpio) `06-canserbero.md` ya mide **51.556 caracteres** (≥50.000),
-  frente a los 27.784 de la copia en `~/projects/guia-bandita/`. La
-  hiper-lista aún lo marca pendiente de integrar/subir: falta reconciliar
-  ese estado (validador C14 sobre la pieza de la casa) antes de darlo por
-  cerrado.
+- **Área A**: en la casa (`~/projects/la-bandita-archivo`, HEAD `95ff700`
+  al medir, árbol limpio) `06-canserbero.md` ya medía **51.556 caracteres**
+  (≥50.000) frente a los 27.784 de la copia en `~/projects/guia-bandita/`,
+  pero faltaba la **cuarta canción estudiada** («De Mi Muerte», presente en
+  el `fork-06.md` del 20-dic y ausente en la casa, que saltaba de Tercera a
+  Quinta). **Integrada el mismo día** tras esa medición: sección verbatim
+  en su sitio, hueco de longitud resuelto, PRIVADA regenerada (52.322
+  VERDE), META mantenida en 47.540 (regenerada supera el tope de 48.000,
+  C12), base **52.449 VERDE** en Python y Rust, re-sello
+  `lote-2026-12-28` verificado (16.032 OK; `test_atestar_integridad` 10
+  passed) y commit `32f93dd4d` sincronizado en GitHub/GitLab/Codeberg
+  (en Codeberg, rama de respaldo previa de su historia divergente). De
+  paso quedaron reconciliados en la hiper-lista: `08`/`09`/`10`/`14` ya
+  VERDE en la casa, `05` sin tokens `dispatchers.io`, y la fuente
+  `la-bandita-archivo` resuelta. Pendiente honesto del Área A: el conteo
+  de canciones restantes por álbum (hay 18 secciones estudiadas; el cruce
+  pista a pista contra «Vida»/«Muerte» sigue por hacer).
 - **Área B**: la medición de memoria por petición (~1.150 B) sigue solo
   citada en la hiper-lista; no hay documento de medición en el repo.
 - **Área C**: `normas-de-diseno` #1 y #2 constan **cerrados** vía API

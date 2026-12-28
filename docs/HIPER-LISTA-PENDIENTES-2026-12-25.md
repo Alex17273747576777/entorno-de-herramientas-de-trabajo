@@ -8,19 +8,15 @@
 
 ## ÁREA A · La Bandita y publicaciones (guía, piezas, variantes y fuentes)
 
-- **[PENDIENTE]** Integrar la 4ª canción «De Mi Muerte» (28.580 car. en `$TMPDIR/fork-06.md`) al fichero compartido `~/projects/guia-bandita/publicaciones/06-canserbero.md` (27.784 car.) una vez coordinado con la rama original para no pisar ediciones paralelas. *(Fuente: [A113] L7103–L7115; estado parcial/sin fusionar.)*
-- **[PENDIENTE]** Investigar con fuentes citables (sin letra ni invención) y añadir las 27 canciones restantes de los álbumes «Vida» (17) y «Muerte» (14); hoy solo hay 4/31 investigadas («Es Épico», «Jeremías 17:5», «C'est la Mort», «De Mi Muerte»). *(Fuente: [U114]/[A112] L7081–L7085; [A113] L7114–L7120.)*
-- **[PENDIENTE]** Completar `06-canserbero.md` hasta ≥50.000 caracteres verificados (en disco compartido hay 27.784, faltan 22.216; en `$TMPDIR/fork-06.md` hay 28.580, faltan 21.420) y subir los cambios locales a `Alex17273747576777/guia-bandita` cuando esté VERDE. *(Sigue ROJO solo por C14 y sin push; [A102]–[A113] L6761–L7116.)*
-- **[PENDIENTE]** Completar las otras 3 piezas cortas en ROJO por C14 (mínimo 50.000 car., cada una con ~30.000 car. faltantes) y regenerar sus variantes META al cerrar:
-  - `06-canserbero-PRIVADA.md` (19.791 car.)
-  - `14-la-brujula-tranquila.md` (19.681 car.)
-  - `14-la-brujula-tranquila-PRIVADA.md` (19.796 car.)
-  *(No iniciadas; [U103]/[A101] L6709–L6728; [A110] L7018.)*
+- **[COMPLETADO CON EVIDENCIA]** Integrada la 4ª canción «De Mi Muerte» en la casa (2026-12-28): la sección del 20-dic estaba en `$TMPDIR/fork-06.md` y se había perdido en la evolución posterior de la pieza (la casa saltaba de Tercera a Quinta); integrada verbatim tras «C'est la Mort» en `la-bandita-archivo/guia-bandita/publicaciones/06-canserbero.md`, con su hueco de longitud resuelto y re-sello `lote-2026-12-28` (commit casa `32f93dd4d`).
+- **[PENDIENTE]** Investigar con fuentes citables (sin letra ni invención) y añadir las canciones restantes según el conteo por álbum; medido el 2026-12-28 hay **18 secciones** de «canción estudiada» en la pieza de la casa (de «Es Épico» a «Americanos»). El cruce exacto contra «Vida» (17) y «Muerte» (14) sigue por reconciliar pista a pista. *(Fuente original: [U114]/[A112] L7081–L7085; [A113] L7114–L7120.)*
+- **[COMPLETADO CON EVIDENCIA]** `06-canserbero.md` completada y VERDE en la casa (2026-12-28): **52.449 caracteres**, `validar_publicacion` VERDE en Python y Rust; PRIVADA regenerada **52.322 VERDE**. La canónica es la casa en GitHub (commit `32f93dd4d`, sincronizada en GitHub/GitLab/Codeberg —en Codeberg con rama de respaldo de su historia divergente—); la copia de `~/projects/guia-bandita/` (27.784 car.) quedó superada. La META se mantiene en 47.540 sin regenerar: regenerada con la sección nueva daría 48.148 y supera el tope de la casa (48.000, C12) pese al recorte —declarado en el commit de la casa—.
+- **[COMPLETADO CON EVIDENCIA]** Las piezas cortas ya no están cortas en la casa (medido 2026-12-28, `validar_publicacion` VERDE en Python y Rust): `06-canserbero-PRIVADA.md` 52.322 car. (regenerada hoy), `14-la-brujula-tranquila.md` 50.648 car. y `14-la-brujula-tranquila-PRIVADA.md` 50.723 car. *(Los conteos viejos de 19.x mil venían de la copia de trabajo anterior a la migración del 27-dic.)*
 - **[PENDIENTE]** Confirmar/resolver los pendientes del bloque entrelazado y `PENDIENTES-PRIORIZADOS-2026-12-17.md` que no se cerraron en esta sesión:
   - Publicaciones `13–120` (#44; la `13` iniciada en [A10] L970–L972, resto pendiente).
-  - Corregir `05` Meta (enlaces `dispatchers.io` y listas atrasadas; [U6]/[A14] L840, L1122).
-  - Terminar `08` (~40.465 car. faltantes).
-  - Confirmar `09`/`10`.
+  - Corregir `05` Meta (enlaces `dispatchers.io` y listas atrasadas; [U6]/[A14] L840, L1122). *(Resuelto en la casa, medido 2026-12-28: 0 tokens `dispatchers.io` en `05-fundamentos.md` y en su META; la base está VERDE con 51.857 car.; la META queda ROJA solo por el mínimo C14, como todas las META recortadas.)*
+  - Terminar `08` (~40.465 car. faltantes). *(Completo en la casa: 51.094 car., VERDE, medido 2026-12-28.)*
+  - Confirmar `09`/`10`. *(Confirmados en la casa: 51.626 y 51.393 car., ambos VERDE, medido 2026-12-28.)*
   - Regenerar variantes META/PRIVADA de listas restantes ([A8] L923, [A14] L1126).
   - Adaptar tonos (`B7`).
   - Mover 11 comentarios dentro de su carpeta en `publicaciones/` ([U6]/[A5]/[A14] L840, L1128).
@@ -30,7 +26,7 @@
   - Índice `01–120` (#49).
   - Cierre anterior (`3` lecciones, pieza `01`, lote `01–70`).
   *(Nota: [A101] confirmó que las 17 META de las 51 publicaciones existentes ya estaban presentes; el resto no fue abordado ni re-verificado en A15–A113.)*
-- **[PENDIENTE]** Resolver la fuente perdida `la-bandita-archivo` (HTTP 404): no existe en GitHub ni copia local ([A24] L2194; [U27] L2220–L2225). Afecta a `verificar_enlaces` contra datos reales y al historial/copia de las piezas viejas (B9/B13). No resuelto (solo se probó `verificar_enlaces` con 2 fichas sintéticas en [A25]).
+- **[COMPLETADO CON EVIDENCIA]** Fuente `la-bandita-archivo` resuelta: la casa existe como canónica en GitHub (historia reconstruida el 2026-12-27), sincronizada también en GitLab y —tras respaldo de su historia divergente— en Codeberg; clon local en `~/projects/la-bandita-archivo` con sello verificado (16.032 archivos OK, lote-2026-12-28 tras la integración de hoy).
 
 ---
 
