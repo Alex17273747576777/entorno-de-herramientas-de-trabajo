@@ -388,12 +388,12 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Addons JS sandbox (Miru/Mangayomi) | #121 | #150 | LNReader JS sí; addon general hueco sin issue |
 | Diccionario en lector | #129 (con flashcards/.mokuro) | — | sí en EPUB (`EpubReaderFragment.kt:797`) |
 | Flashcards / .mokuro (Chimahon) | #129 | — | #75 |
-| Filtros de imagen GPU por manga (Kotatsu-Next) | hueco sin issue (upscaling IA ≠ filtros) | huecos de video sí (`VideoFilterUtils`) | #66 |
+| Filtros de imagen GPU por manga (Kotatsu-Next) | #137 | huecos de video sí (`VideoFilterUtils`) | #66 |
 | JPEG XL / animados en paginado (Kotatsu-Next) | hueco sin issue | hueco sin issue | #67 (AVIF sí) |
 | Hide forever (Kotatsu-Next) | #135 | hueco sin issue | #68 |
 | Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
 | OPDS (Kotatsu-Next/Chimahon) | #134 | #154 | #70 |
-| Sync cifrado E2E (Futon) | hueco (#124 es preview de merge, no cifrado) | hueco | #71 (backends sí; payload claro) |
+| Sync cifrado E2E (Futon) | #138 (#124 es preview de merge) | #157 | #71 (backends sí; payload claro) |
 | Modo E-Ink (Futon/Hyoukan) | hueco sin issue | hueco sin issue | #72 |
 | Backup Telegram (Kototoro/Nox) | #122 | #151 | #73 |
 | Volúmenes locales (tankobon) | #130 | n/a | #74 |
@@ -402,10 +402,10 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Tracker Hikka (Animiru/Reikai) | hueco verificado (grep 0) sin issue | #147 | **hueco → issue nuevo esta pasada** |
 | Trackers servidor propio (Seanime/Plex/Emby) | Komga/Kavita sí (trackers) | #148 (Jellyfin sí) | #78 |
 | IPTV/M3U (StreamLah/Nuvio) | n/a | #149 | hueco sin issue |
-| News tab (Animetail/Gnews) | hueco sin issue | #153 | hueco sin issue |
-| Presupuesto de descargas (Atahon) | #132 | #155 | hueco sin issue |
+| News tab (Animetail/Gnews) | hueco sin issue | #153 | #80 |
+| Presupuesto de descargas (Atahon) | #132 | #155 | #79 |
 | Rating por capítulo (usuario) | #128 | n/a | rating de tracker sí (`DetailsContentComponents.kt:439`); usuario: no verificado |
-| Calendario de predicción (Miyorare) | #127 | hueco sin issue | #77 |
+| Calendario de predicción (Miyorare) | #127 | #156 | #77 |
 
 ## Análisis estático, tests y CI por proyecto (estado real, 2026-12-29)
 
