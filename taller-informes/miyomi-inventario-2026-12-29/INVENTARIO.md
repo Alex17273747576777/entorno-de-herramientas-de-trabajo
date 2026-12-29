@@ -384,12 +384,12 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Familia (origen en catálogo) | ShinKu (manga) | AniZen (video) | Yugen (Kotatsu+) |
 |---|---|---|---|
 | Fuentes: extensiones APK | sí | sí | sí |
-| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | hueco (sin issue específico) | hueco (sin issue) | Parcial: paquete `parsers/` (63 kt) → cobertura medida/expuesta #82 |
+| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | hueco (sin issue específico) | #162 | Parcial: paquete `parsers/` (63 kt) → cobertura medida/expuesta #82 |
 | Addons JS sandbox (Miru/Mangayomi) | #121 | #150 | LNReader JS sí; addon general hueco sin issue |
 | Diccionario en lector | #129 (con flashcards/.mokuro) | — | sí en EPUB (`EpubReaderFragment.kt:797`) |
 | Flashcards / .mokuro (Chimahon) | #129 | — | #75 |
 | Filtros de imagen GPU por manga (Kotatsu-Next) | #137 | huecos de video sí (`VideoFilterUtils`) | #66 |
-| JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí (`TachiyomiImageDecoder.kt:169,266`) | #158 reenfocado 2026-12-29 a portadas/miniaturas (app solo video) | #67 (AVIF sí) |
+| JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí + bandas #141 (`TachiyomiImageDecoder.kt:169,266`) | #158 reenfocado 2026-12-29 a portadas/miniaturas (app solo video) | #67 (AVIF sí) |
 | Hide forever (Kotatsu-Next) | #135 | ~~#159~~ CERRADO 2026-12-29: sin lector de páginas en AniZen (solo video) | #68 |
 | Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
 | Crop de video por serie | n/a (solo manga) | #161 (demux-crop ya existe: `PlayerModels.kt:63-66`; falta perfil por serie) | sin perfil verificado (lado anime) |
