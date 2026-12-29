@@ -384,25 +384,25 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Familia (origen en catálogo) | ShinKu (manga) | AniZen (video) | Yugen (Kotatsu+) |
 |---|---|---|---|
 | Fuentes: extensiones APK | sí | sí | sí |
-| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | hueco (sin issue específico) | hueco (sin issue) | Parcial: paquete `parsers/` (63 kt, `InternalParsersApi` en 17 ficheros) |
+| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | hueco (sin issue específico) | hueco (sin issue) | Parcial: paquete `parsers/` (63 kt) → cobertura medida/expuesta #82 |
 | Addons JS sandbox (Miru/Mangayomi) | #121 | #150 | LNReader JS sí; addon general hueco sin issue |
 | Diccionario en lector | #129 (con flashcards/.mokuro) | — | sí en EPUB (`EpubReaderFragment.kt:797`) |
 | Flashcards / .mokuro (Chimahon) | #129 | — | #75 |
 | Filtros de imagen GPU por manga (Kotatsu-Next) | #137 | huecos de video sí (`VideoFilterUtils`) | #66 |
-| JPEG XL / animados en paginado (Kotatsu-Next) | hueco sin issue | hueco sin issue | #67 (AVIF sí) |
-| Hide forever (Kotatsu-Next) | #135 | hueco sin issue | #68 |
+| JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí (`TachiyomiImageDecoder.kt:169,266`) | #158 | #67 (AVIF sí) |
+| Hide forever (Kotatsu-Next) | #135 | #159 | #68 |
 | Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
 | OPDS (Kotatsu-Next/Chimahon) | #134 | #154 | #70 |
 | Sync cifrado E2E (Futon) | #138 (#124 es preview de merge) | #157 | #71 (backends sí; payload claro) |
-| Modo E-Ink (Futon/Hyoukan) | hueco sin issue | hueco sin issue | #72 |
+| Modo E-Ink (Futon/Hyoukan) | #140 (flash; modo E-Ink ya existía) | hueco sin issue | #72 |
 | Backup Telegram (Kototoro/Nox) | #122 | #151 | #73 |
 | Volúmenes locales (tankobon) | #130 | n/a | #74 |
 | Widget continuar (Kototoro) | #123 | #152 | sí (widget en árbol) |
 | Resúmenes offline locales (Emaki) | #133 | hueco sin issue | hueco sin issue |
 | Tracker Hikka (Animiru/Reikai) | hueco verificado (grep 0) sin issue | #147 | **hueco → issue nuevo esta pasada** |
 | Trackers servidor propio (Seanime/Plex/Emby) | Komga/Kavita sí (trackers) | #148 (Jellyfin sí) | #78 |
-| IPTV/M3U (StreamLah/Nuvio) | n/a | #149 | hueco sin issue |
-| News tab (Animetail/Gnews) | hueco sin issue | #153 | #80 |
+| IPTV/M3U (StreamLah/Nuvio) | n/a | #149 | #81 |
+| News tab (Animetail/Gnews) | #139 | #153 | #80 |
 | Presupuesto de descargas (Atahon) | #132 | #155 | #79 |
 | Rating por capítulo (usuario) | #128 | n/a | rating de tracker sí (`DetailsContentComponents.kt:439`); usuario: no verificado |
 | Calendario de predicción (Miyorare) | #127 | #156 | #77 |
