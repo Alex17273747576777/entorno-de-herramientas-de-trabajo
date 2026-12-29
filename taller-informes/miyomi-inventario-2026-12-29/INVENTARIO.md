@@ -384,14 +384,14 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Familia (origen en catálogo) | ShinKu (manga) | AniZen (video) | Yugen (Kotatsu+) |
 |---|---|---|---|
 | Fuentes: extensiones APK | sí | sí | sí |
-| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | hueco (sin issue específico) | #162 | Parcial: paquete `parsers/` (63 kt) → cobertura medida/expuesta #82 |
-| Addons JS sandbox (Miru/Mangayomi) | #121 | #150 | LNReader JS sí; addon general hueco sin issue |
+| Fuentes: parsers integrados (Futon/Kaisoku 1200+) | #143 | #162 | Parcial: paquete `parsers/` (63 kt) → cobertura medida/expuesta #82 |
+| Addons JS sandbox (Miru/Mangayomi) | #121 | #150 | #83 (extender JsHost LNReader) |
 | Diccionario en lector | #129 (con flashcards/.mokuro) | — | sí en EPUB (`EpubReaderFragment.kt:797`) |
 | Flashcards / .mokuro (Chimahon) | #129 | — | #75 |
 | Filtros de imagen GPU por manga (Kotatsu-Next) | #137 | huecos de video sí (`VideoFilterUtils`) | #66 |
 | JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí + bandas #141 (`TachiyomiImageDecoder.kt:169,266`) | #158 reenfocado 2026-12-29 a portadas/miniaturas (app solo video) | #67 (AVIF sí) |
 | Hide forever (Kotatsu-Next) | #135 | ~~#159~~ CERRADO 2026-12-29: sin lector de páginas en AniZen (solo video) | #68 |
-| Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
+| Crop de bordes por manga (Kotatsu-Next) | #136 | n/a solo-video (crop de video #161) | #69 |
 | Crop de video por serie | n/a (solo manga) | #161 (demux-crop ya existe: `PlayerModels.kt:63-66`; falta perfil por serie) | sin perfil verificado (lado anime) |
 | OPDS (Kotatsu-Next/Chimahon) | #134 | ~~#154~~ CERRADO 2026-12-29: AniZen es solo video (types=Anime), sin lector manga | #70 |
 | Sync cifrado E2E (Futon) | #138 (#124 es preview de merge) | #157 | #71 (backends sí; payload claro) |
@@ -399,8 +399,8 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Backup Telegram (Kototoro/Nox) | #122 | #151 | #73 |
 | Volúmenes locales (tankobon) | #130 | n/a | #74 |
 | Widget continuar (Kototoro) | #123 | #152 | sí (widget en árbol) |
-| Resúmenes offline locales (Emaki) | #133 | hueco sin issue | hueco sin issue |
-| Tracker Hikka (Animiru/Reikai) | hueco verificado (grep 0) sin issue | #147 | **hueco → issue nuevo esta pasada** |
+| Resúmenes offline locales (Emaki) | #133 | n/a sin texto (solo video) | #84 (novela/EPUB local) |
+| Tracker Hikka (Animiru/Reikai) | #142 | #147 | #76 |
 | Trackers servidor propio (Seanime/Plex/Emby) | Komga/Kavita sí (trackers) | #148 (Jellyfin sí) | #78 |
 | IPTV/M3U (StreamLah/Nuvio) | n/a | #149 | #81 |
 | News tab (Animetail/Gnews) | #139 | #153 | #80 |
