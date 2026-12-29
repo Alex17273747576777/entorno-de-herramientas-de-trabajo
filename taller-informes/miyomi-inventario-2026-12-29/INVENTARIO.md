@@ -389,10 +389,10 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | Diccionario en lector | #129 (con flashcards/.mokuro) | — | sí en EPUB (`EpubReaderFragment.kt:797`) |
 | Flashcards / .mokuro (Chimahon) | #129 | — | #75 |
 | Filtros de imagen GPU por manga (Kotatsu-Next) | #137 | huecos de video sí (`VideoFilterUtils`) | #66 |
-| JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí (`TachiyomiImageDecoder.kt:169,266`) | #158 | #67 (AVIF sí) |
-| Hide forever (Kotatsu-Next) | #135 | #159 | #68 |
+| JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí (`TachiyomiImageDecoder.kt:169,266`) | #158 reenfocado 2026-12-29 a portadas/miniaturas (app solo video) | #67 (AVIF sí) |
+| Hide forever (Kotatsu-Next) | #135 | ~~#159~~ CERRADO 2026-12-29: sin lector de páginas en AniZen (solo video) | #68 |
 | Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
-| OPDS (Kotatsu-Next/Chimahon) | #134 | #154 | #70 |
+| OPDS (Kotatsu-Next/Chimahon) | #134 | ~~#154~~ CERRADO 2026-12-29: AniZen es solo video (types=Anime), sin lector manga | #70 |
 | Sync cifrado E2E (Futon) | #138 (#124 es preview de merge) | #157 | #71 (backends sí; payload claro) |
 | Modo E-Ink (Futon/Hyoukan) | #140 (flash; modo E-Ink ya existía) | hueco sin issue | #72 |
 | Backup Telegram (Kototoro/Nox) | #122 | #151 | #73 |
