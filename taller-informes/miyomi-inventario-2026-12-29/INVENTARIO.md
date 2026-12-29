@@ -392,9 +392,10 @@ Leyenda: `sí` = presente verificado en código · `#N` = issue abierto en ese r
 | JPEG XL / animados en paginado (Kotatsu-Next) | fallback sí (`TachiyomiImageDecoder.kt:169,266`) | #158 reenfocado 2026-12-29 a portadas/miniaturas (app solo video) | #67 (AVIF sí) |
 | Hide forever (Kotatsu-Next) | #135 | ~~#159~~ CERRADO 2026-12-29: sin lector de páginas en AniZen (solo video) | #68 |
 | Crop de bordes por manga (Kotatsu-Next) | #136 | hueco sin issue | #69 |
+| Crop de video por serie | n/a (solo manga) | #161 (demux-crop ya existe: `PlayerModels.kt:63-66`; falta perfil por serie) | sin perfil verificado (lado anime) |
 | OPDS (Kotatsu-Next/Chimahon) | #134 | ~~#154~~ CERRADO 2026-12-29: AniZen es solo video (types=Anime), sin lector manga | #70 |
 | Sync cifrado E2E (Futon) | #138 (#124 es preview de merge) | #157 | #71 (backends sí; payload claro) |
-| Modo E-Ink (Futon/Hyoukan) | #140 (flash; modo E-Ink ya existía) | hueco sin issue | #72 |
+| Modo E-Ink (Futon/Hyoukan) | #140 (flash; modo E-Ink ya existía) | #160 (solo video: player/browse) | #72 |
 | Backup Telegram (Kototoro/Nox) | #122 | #151 | #73 |
 | Volúmenes locales (tankobon) | #130 | n/a | #74 |
 | Widget continuar (Kototoro) | #123 | #152 | sí (widget en árbol) |
