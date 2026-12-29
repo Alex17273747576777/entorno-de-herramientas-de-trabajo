@@ -45,6 +45,7 @@ esos servicios en este entorno, y un tracker local versionado es auditable y suf
 | 9 censos + resumen | Existen (`632c341`): Appteka 1065 filas generado hoy; anizen 19 / kototoro 50 / shinku 6 forks (mega-censo 22-dic); Miyomi 191 (API viva hoy); FMHY (datos 23-dic); wotaku/everythingmoe/anipirate **declarados sin cosecha** |
 | 3 verificaciones de la Orden | **Pendientes**: dispositivo, descargas, reproducción de reportes (Kotlin retirado ⇒ dispositivo/emulador fuera de alcance aquí) |
 | Cosecha real Wotaku/EverythingMoe/AniPirate | **Pendiente**: no existe en el workspace; no se inventa |
+| Descargas (verificación parcial 29-dic) | Suma de `download_count` de assets (API GitHub, primeras 100 releases): Kototoro **137.462**, ShinKu **6.785**, AniZen **366** (anómalo bajo: no cuenta canales tipo F-Droid/IzzyOnDroid; tratar como suelo, no total), Miyomi **0** (sitio web sin assets de release). Dispositivo y reproducción de reportes siguen pendientes (Kotlin retirado ⇒ sin build local). |
 
 ### Bloque D — GitHub (depende de mantenedores; seguimiento sin implementación nuestra)
 
