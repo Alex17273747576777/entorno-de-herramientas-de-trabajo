@@ -1,0 +1,109 @@
+dimension,entidad,valor,evidencia
+Fuentes y contenido,anizen,SI,README/censo en disco: lector/cliente de contenido (ver ficha taller-informes); censo_anizen.md (632c341)
+Fuentes y contenido,kototoro,SI,README/censo en disco: lector/cliente de contenido (ver ficha taller-informes); censo_kototoro.md (632c341)
+Fuentes y contenido,shinku,SI,README/censo en disco: lector/cliente de contenido (ver ficha taller-informes); censo_shinku.md (632c341)
+Fuentes y contenido,appteka,SI,censo_appteka.md: 1065 filas por categoria (Comics 151/Books 173/TV 243/Entertainment 403/Video 95)
+Fuentes y contenido,fmhy,SI,censo_fmhy.md: 195 ficheros .md; 31128 enlaces (wiki/documentacion)
+Fuentes y contenido,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Fuentes y contenido,miyomi,SI,censo_miyomi.md: API viva GET /api/apps = 191 apps (2026-12-29)
+Fuentes y contenido,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Fuentes y contenido,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Extensiones y plugins,anizen,SI,modulos Extension* en clon ~/projects/AniZen; censo_anizen.md (632c341)
+Extensiones y plugins,kototoro,SI,modulos Extension* en clon ~/projects/Kototoro; censo_kototoro.md (632c341)
+Extensiones y plugins,shinku,SI,modulos Extension* en clon ~/projects/ShinKu; censo_shinku.md (632c341)
+Extensiones y plugins,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia de sistema de extensiones
+Extensiones y plugins,fmhy,NO,NO provisional: wiki sin esta funcion como app (censo_fmhy.md: 195 ficheros .md)
+Extensiones y plugins,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Extensiones y plugins,miyomi,SD,SD declarado: inventario Miyomi (191 apps) sin evidencia de sistema de extensiones propio
+Extensiones y plugins,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Extensiones y plugins,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Lector / reproductor,anizen,SI,README en clon ~/projects/AniZen (lector/reproductor); censo_anizen.md (632c341)
+Lector / reproductor,kototoro,SI,README en clon ~/projects/Kototoro (lector/reproductor); censo_kototoro.md (632c341)
+Lector / reproductor,shinku,SI,README en clon ~/projects/ShinKu (lector/reproductor); censo_shinku.md (632c341)
+Lector / reproductor,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de lector
+Lector / reproductor,fmhy,NO,NO provisional: wiki sin esta funcion como app (censo_fmhy.md: 195 ficheros .md)
+Lector / reproductor,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Lector / reproductor,miyomi,NO,NO provisional: catalogo web/API sin lector/descargas propias (censo_miyomi.md)
+Lector / reproductor,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Lector / reproductor,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Descargas y offline,anizen,SI,modulos Download* en clon ~/projects/AniZen; censo_anizen.md (632c341)
+Descargas y offline,kototoro,SI,modulos Download* en clon ~/projects/Kototoro; censo_kototoro.md (632c341)
+Descargas y offline,shinku,SI,modulos Download* en clon ~/projects/ShinKu; censo_shinku.md (632c341)
+Descargas y offline,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia de descargas/offline
+Descargas y offline,fmhy,NO,NO provisional: wiki sin esta funcion como app (censo_fmhy.md: 195 ficheros .md)
+Descargas y offline,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Descargas y offline,miyomi,NO,NO provisional: catalogo web/API sin lector/descargas propias (censo_miyomi.md)
+Descargas y offline,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Descargas y offline,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Sync y backup,anizen,PARCIAL,capacidad base backup en clon AniZen (CreateBackupScreen.kt); sync E2EE solicitado en #157 OPEN (gh verificado 2026-12-29)
+Sync y backup,kototoro,SI,README Kototoro (clon): WebDAV multi-device sync; modulos Sync* en clon
+Sync y backup,shinku,PARCIAL,capacidad base backup/sync en clon ShinKu (BackupContentsSummary.kt; SyncManager.kt); sync E2EE solicitado en #138 OPEN (gh verificado 2026-12-29)
+Sync y backup,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia de sync/backup
+Sync y backup,fmhy,NO,NO provisional: wiki sin esta funcion como app (censo_fmhy.md: 195 ficheros .md)
+Sync y backup,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Sync y backup,miyomi,SD,SD declarado: inventario Miyomi sin evidencia de sync/backup
+Sync y backup,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Sync y backup,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Trackers y seguimiento,anizen,PARCIAL,tracking en clon AniZen (Tracking.md; AddTracks.kt); tracker Hikka solicitado en #147 OPEN (gh verificado 2026-12-29)
+Trackers y seguimiento,kototoro,SI,modulos Tracking*/Tracker* en clon ~/projects/Kototoro; censo_kototoro.md (632c341)
+Trackers y seguimiento,shinku,PARCIAL,tracking en clon ShinKu (BackupTracking.kt); tracker Hikka solicitado en #142 OPEN (gh verificado 2026-12-29)
+Trackers y seguimiento,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de esta dimension
+Trackers y seguimiento,fmhy,NO,NO provisional: wiki sin esta funcion como app (censo_fmhy.md: 195 ficheros .md)
+Trackers y seguimiento,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Trackers y seguimiento,miyomi,SD,SD declarado: inventario Miyomi sin evidencia de trackers propios
+Trackers y seguimiento,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Trackers y seguimiento,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Descubrimiento y feed,anizen,PARCIAL,feed en clon AniZen (FeedManageScreen.kt); pestana News RSS/Atom solicitada en #153 OPEN (gh verificado 2026-12-29)
+Descubrimiento y feed,kototoro,SI,modulos Feed* en clon ~/projects/Kototoro; censo_kototoro.md (632c341)
+Descubrimiento y feed,shinku,PARCIAL,feed en clon ShinKu (SourceFeedScreen.kt); pestana News RSS/Atom solicitada en #139 OPEN (gh verificado 2026-12-29)
+Descubrimiento y feed,appteka,SI,catalogo por categorias en censo_appteka.md (descubrimiento por categoria)
+Descubrimiento y feed,fmhy,SD,SD declarado: censo_fmhy.md (wiki 195 .md) sin evidencia de feed
+Descubrimiento y feed,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Descubrimiento y feed,miyomi,PARCIAL,PARCIAL provisional: catalogo navegable de 191 apps (API viva 2026-12-29); feed como tal no verificado
+Descubrimiento y feed,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Descubrimiento y feed,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Personalizacion y temas,anizen,SI,modulos Theme* en clon ~/projects/AniZen; censo_anizen.md (632c341)
+Personalizacion y temas,kototoro,SI,modulos Theme* en clon ~/projects/Kototoro; censo_kototoro.md (632c341)
+Personalizacion y temas,shinku,SI,modulos Theme* en clon ~/projects/ShinKu; censo_shinku.md (632c341)
+Personalizacion y temas,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de esta dimension
+Personalizacion y temas,fmhy,SD,SD declarado: sin evidencia de personalizacion en censo_fmhy.md
+Personalizacion y temas,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Personalizacion y temas,miyomi,SD,SD declarado: inventario Miyomi sin evidencia de personalizacion
+Personalizacion y temas,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Personalizacion y temas,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Privacidad y seguridad,anizen,SD,SD declarado: censo_anizen.md (632c341) 'Sin medicion de permisos/firmas'; sin auditoria de privacidad en disco
+Privacidad y seguridad,kototoro,SI,SI provisional: taller-informes/Kototoro.md cita docs/community.md (privacidad local; historial nunca se sube)
+Privacidad y seguridad,shinku,SD,SD declarado: censo_shinku.md (632c341) 'Sin medicion de permisos/firmas'; sin auditoria de privacidad en disco
+Privacidad y seguridad,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de esta dimension
+Privacidad y seguridad,fmhy,SD,SD declarado: sin auditoria de privacidad en censo_fmhy.md
+Privacidad y seguridad,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Privacidad y seguridad,miyomi,SD,SD declarado: inventario Miyomi sin auditoria de privacidad
+Privacidad y seguridad,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Privacidad y seguridad,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Rendimiento,anizen,PARCIAL,PARCIAL: ERR-005 baseline-prof.txt de otro paquete (issue #135); artefacto no valido como medicion
+Rendimiento,kototoro,PARCIAL,PARCIAL provisional: artefactos baseline en clon Kototoro; sin medicion antes/despues en disco (REPORTE-ESTADO-LOTES:28 Lote G no producible aqui)
+Rendimiento,shinku,PARCIAL,PARCIAL provisional: BaselineProfileGenerator.kt en clon ShinKu; sin medicion antes/despues en disco (REPORTE-ESTADO-LOTES:28)
+Rendimiento,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de esta dimension
+Rendimiento,fmhy,SD,SD declarado: sin medicion/verificacion en disco de esta dimension
+Rendimiento,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Rendimiento,miyomi,SD,SD declarado: inventario Miyomi sin evidencia verificada de esta dimension
+Rendimiento,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Rendimiento,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Accesibilidad,anizen,SD,SD declarado: sin auditoria de accesibilidad en disco (contentDescription no equivale a auditoria)
+Accesibilidad,kototoro,SD,SD declarado: sin auditoria de accesibilidad en disco (contentDescription no equivale a auditoria)
+Accesibilidad,shinku,SD,SD declarado: sin auditoria de accesibilidad en disco (contentDescription no equivale a auditoria)
+Accesibilidad,appteka,SD,SD declarado: censo_appteka.md solo cataloga apps; sin evidencia funcional de esta dimension
+Accesibilidad,fmhy,SD,SD declarado: sin medicion/verificacion en disco de esta dimension
+Accesibilidad,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Accesibilidad,miyomi,SD,SD declarado: inventario Miyomi sin evidencia verificada de esta dimension
+Accesibilidad,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Accesibilidad,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
+Documentacion y comunidad,anizen,SI,docs/ en clon ~/projects/AniZen (ver taller-informes/AniZen.md); censo_anizen.md (632c341)
+Documentacion y comunidad,kototoro,SI,docs/ en clon ~/projects/Kototoro (ver taller-informes/Kototoro.md); censo_kototoro.md (632c341)
+Documentacion y comunidad,shinku,SI,docs/ en clon ~/projects/ShinKu (ver taller-informes/ShinKu.md); censo_shinku.md (632c341)
+Documentacion y comunidad,appteka,SI,resumen censo_appteka.md: 863 apps con descripcion
+Documentacion y comunidad,fmhy,SI,censo_fmhy.md: 195 ficheros .md; 31128 enlaces (wiki/documentacion)
+Documentacion y comunidad,wotaku,SD,"sin cosecha (declarado en censo_wotaku.md, 632c341); SD declarado"
+Documentacion y comunidad,miyomi,PARCIAL,PARCIAL provisional: inventario con descripcion_corta por app; documentacion auditada no consta
+Documentacion y comunidad,everythingmoe,SD,"sin cosecha (declarado en censo_everythingmoe.md, 632c341); SD declarado"
+Documentacion y comunidad,anipirate,SD,"sin cosecha (declarado en censo_anipirate.md, 632c341); SD declarado"
