@@ -1,0 +1,22 @@
+[
+ {
+  "local": 1,
+  "titulo": "El editor de MPV y el reproductor no usan el mismo fichero de configuración",
+  "nueva": "https://github.com/ifritraen/kisara/issues/4"
+ },
+ {
+  "local": 2,
+  "titulo": "El CI que publica el APK no ejecutaba ninguna prueba",
+  "nueva": "https://github.com/ifritraen/kisara/issues/5"
+ },
+ {
+  "local": 3,
+  "titulo": "`spotlessCheck` fallaba en main: ningún PR podía pasar el CI",
+  "nueva": "https://github.com/ifritraen/kisara/issues/6"
+ },
+ {
+  "local": 4,
+  "titulo": "Kisara duplica el código de Komikku y tiene la mitad de tests",
+  "nueva": "https://github.com/ifritraen/kisara/issues/7"
+ }
+]
