@@ -25,8 +25,8 @@ esos servicios en este entorno, y un tracker local versionado es auditable y suf
 
 | ID | Pendiente | Acción del dueño | Estado |
 |---|---|---|---|
-| P6 | Revocar clave OpenRouter filtrada en un chat anterior | Revocar en openrouter.ai → generar otra sin pegarla en chats (procedimiento abajo) | **Pendiente del dueño** |
-| P2 | Pieza 06: ¿deduplicar o mantener duplicados? (copias ya reconciliadas por fast-forward, sin pérdida) | Decidir criterio editorial: deduplicar ⇒ ~47.150 caracteres < 50.000 mínimo (reponer ~2.900 verificados antes) | **Pendiente del dueño** |
+| P6 | Revocar clave OpenRouter filtrada en un chat anterior | Revocar en openrouter.ai → generar otra sin pegarla en chats (procedimiento abajo) | **Diferida por decisión del dueño (29-dic): primero terminar las demás sesiones. Riesgo aceptado por el dueño; se retoma al cerrar los bloques.** |
+| P2 | Pieza 06: ¿deduplicar o mantener duplicados? (copias ya reconciliadas por fast-forward, sin pérdida) | — | **RESUELTA sin edición (29-dic):** los párrafos repetidos son etiquetas estructurales de atribución por canción («Texto leído» ×9, «Lectura propia» ×9, «Fuente…» ×8 en 40 secciones) — quitarlas rompería la atribución que exigen las reglas. Las tres variantes ya están VERDE en el validador oficial: pública 51.556 (WhatsApp), privada 51.429 (WhatsApp), META 47.540 (archivo ≤48.000). La premisa de deduplicación del 24-dic quedó superada por el cierre `f090a42`. |
 
 ### Bloque B — Insumos para Lotes C–F (bloqueantes)
 
