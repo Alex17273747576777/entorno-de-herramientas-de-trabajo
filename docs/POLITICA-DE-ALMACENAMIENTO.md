@@ -110,3 +110,38 @@ Y la autenticación sigue sin escribir el secreto en ningún sitio: helper
 URL limpia. En la auditoría del 2026-11-08 hubo que limpiar 3 de 3 URLs con
 `git remote set-url`; hoy `git remote get-url origin` sale sin token en los dos repos
 trabajados.
+
+---
+
+## Decisión permanente del 2026-12-29: siempre GitHub + GitLab, nunca solo local
+
+Desde el 2026-12-29 esta regla amplía y sustituye, para el trabajo presente y futuro,
+el «todo lo que se produce se sube a GitHub» de §«La regla» (texto histórico del
+8 de noviembre, que se conserva tal cual):
+
+1. **Siempre los dos remotos.** Todo trabajo de este repositorio se publica en GitHub
+   (`origin`, `https://github.com/Alex17273747576777/entorno-de-herramientas-de-trabajo.git`)
+   **y** en GitLab (`gitlab`,
+   `https://gitlab.com/Alex17273747576777/entorno-de-herramientas-de-trabajo.git`),
+   con URLs limpias, sin ninguna credencial embebida.
+2. **Commit + push, o issue; nunca solo local.** Ningún trabajo terminado queda solo en
+   el workspace local: se commitea y se empuja a ambos remotos. Si en un momento dado
+   aún no es commiteable, su estado y su siguiente paso quedan registrados en un
+   *issue* en lugar de solo en un fichero local. Lo que no merece un commit ni un
+   issue, no merece guardarse (misma regla de no acumular de §«Por qué esto no es solo
+   orden»).
+3. **Sin force-push.** La sincronización es siempre hacia delante; una divergencia se
+   resuelve integrándola, nunca reescribiendo el historial publicado.
+4. **Escaneo antes de publicar.** Antes de cada commit se escanean los ficheros que
+   van a publicarse en busca de secretos con forma de credencial real (tokens y claves
+   de cualquier proveedor); el escaneo debe dar **0 credenciales reales**. Las menciones
+   textuales de patrones en este mismo documento (p. ej. el ejemplo histórico de URL
+   con el token sustituido por puntos suspensivos) no son credenciales.
+5. **Verificación posterior.** Tras el push se comprueba que
+   `git ls-remote origin main`, `git ls-remote gitlab main` y el `HEAD` local coinciden,
+   y los tres hashes se reportan en el informe de la tarea.
+6. **La credencial no se mueve.** Esta actualización no toca la parte del token de
+   arriba: el secreto sigue viviendo solo en su único archivo local, leído por el
+   *credential helper*, y nunca aparece en URLs, commits, mensajes ni informes. (Esta
+   política cita la ruta histórica de ese archivo; no se mueve ninguna credencial por
+   esta decisión.)
