@@ -1,17 +1,17 @@
 {
- "fecha": "2026-12-29T14:59:16Z",
+ "fecha": "2026-12-30T14:17:28Z",
  "repos": {
   "Alex17273747576777/entorno-de-herramientas-de-trabajo": {
-   "head": "599e08d0f1c308b810660ea72832b5faf50ada5b",
+   "head": "c2c0b0e45f6bd2484100961ff68d854279789044",
    "issues_abiertos": 0,
-   "pushed_at": "2026-12-28T16:36:20Z",
+   "pushed_at": "2026-12-29T22:17:04Z",
    "rama": "main",
    "ultimo_release": "v0.3.0"
   },
   "Alex17273747576777/la-bandita-archivo": {
-   "head": "a0e9979f8fb34fad869d4aa859ff11d2573bca70",
+   "head": "fd0c17e33332ec81736967d0785a00a9038e4fca",
    "issues_abiertos": 0,
-   "pushed_at": "2026-12-28T14:23:13Z",
+   "pushed_at": "2026-12-29T22:12:59Z",
    "rama": "main",
    "ultimo_release": null
   },
@@ -31,64 +31,64 @@
   },
   "AnantPlay/android": {
    "head": "eea202f9703635127e6c33a82bcc11065c58113e",
-   "issues_abiertos": 3,
+   "issues_abiertos": 4,
    "pushed_at": "2026-12-28T14:46:29Z",
    "rama": "main",
    "ultimo_release": "v2.38.0"
   },
   "Harrys-HQ/ShinKu": {
-   "head": "0710ab6ab3e358250c9a235238a129851fa66525",
-   "issues_abiertos": 4,
-   "pushed_at": "2026-12-29T12:25:09Z",
+   "head": "44a397886994535c1d5b3036b1cb14098da11dc6",
+   "issues_abiertos": 19,
+   "pushed_at": "2026-12-30T10:03:51Z",
    "rama": "main",
    "ultimo_release": "v2.8.15"
   },
   "Kototoro-app/Kototoro": {
-   "head": "f0b8ff7353c5095bf770ee333f02586d470358cd",
-   "issues_abiertos": 26,
-   "pushed_at": "2026-12-29T14:49:54Z",
+   "head": "e616639263b539e6c166d04ee3f6886b802932e5",
+   "issues_abiertos": 32,
+   "pushed_at": "2026-12-30T11:22:56Z",
    "rama": "devel",
-   "ultimo_release": "v2.8.2"
+   "ultimo_release": "v2.8.3"
   },
   "NuvioMedia/NuvioMobile": {
    "head": "ca6a1f1c10e21b6238bf552b2ef2a762b1099e76",
-   "issues_abiertos": 803,
+   "issues_abiertos": 813,
    "pushed_at": "2026-12-29T07:20:48Z",
    "rama": "cmp-rewrite",
    "ultimo_release": "1.0.1"
   },
   "PineappleTwilight/hyoukan": {
    "head": "8b922e3ca4ece55ffbfe1614a31fbe7e49df126e",
-   "issues_abiertos": 3,
+   "issues_abiertos": 5,
    "pushed_at": "2026-12-26T00:27:49Z",
    "rama": "master",
    "ultimo_release": "v2.1.3"
   },
   "ProjectNox-org/anime-extensoes": {
-   "head": "9e1a165fdbd8910bbc5ce8fdb44f52e834ed3a61",
+   "head": "c37132cc4e0dc6168fb6080607612efd2d064c6d",
    "issues_abiertos": 0,
-   "pushed_at": "2026-12-29T14:16:17Z",
+   "pushed_at": "2026-12-30T13:24:56Z",
    "rama": "repo",
    "ultimo_release": null
   },
   "Suwayomi/Suwayomi-Server": {
    "head": "5e35b798c08547df74faa56e717eb557100d3595",
-   "issues_abiertos": 254,
-   "pushed_at": "2026-12-28T16:50:21Z",
+   "issues_abiertos": 256,
+   "pushed_at": "2026-12-30T01:09:53Z",
    "rama": "master",
    "ultimo_release": "v2.4.2373"
   },
   "anshdeepofficial1/AniDash": {
-   "head": "234ae0f3b0ae94ebe386e8e27d2ac3bf1a2d30ef",
-   "issues_abiertos": 2,
-   "pushed_at": "2026-12-29T07:22:42Z",
+   "head": "1316fac95adf2204b456749045485dfa733e5b55",
+   "issues_abiertos": 0,
+   "pushed_at": "2026-12-30T13:50:04Z",
    "rama": "main",
-   "ultimo_release": "v4.2.1"
+   "ultimo_release": "v6.0.0"
   },
   "salmanbappi/AniZen": {
    "head": "cab18fdbb0a226da3e704789d1e489aa9b6002aa",
-   "issues_abiertos": 46,
-   "pushed_at": "2026-12-29T12:04:39Z",
+   "issues_abiertos": 61,
+   "pushed_at": "2026-12-30T01:09:16Z",
    "rama": "master",
    "ultimo_release": "v1.2.1"
   }
