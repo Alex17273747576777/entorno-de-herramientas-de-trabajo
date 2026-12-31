@@ -83,3 +83,14 @@ Aplicación inmediata (registro 2026-12-31):
   en esta inhabilitación; sí incurre quien entrega vacío, sin terminar o reporta como
   hecho lo no hecho. Toda entrega se verifica en disco (existencia, contenido y conteos)
   antes de aceptarla, sin excepción.
+
+## 3. Corolario (2026-12-31 11:34): sin push a forks — issues a los propietarios
+
+El dueño añade: **no se realizará push a ninguno de nuestros forks**; en su lugar,
+siempre se crearán **issues dirigidos a los propietarios del proyecto original** para
+reportar problemas, solicitar mejoras o aclarar dudas. Aplicación inmediata: la rama
+local de Fase 1 de ShinKu (`perf/library-grid-stable-keys-2026-12-31`, commit local
+`921fd12`, preparada y revisada en estático) **no se pushea a ningún fork**; la mejora
+se reporta como issue en inglés en `Harrys-HQ/ShinKu` para triage de sus propietarios,
+con el diff descrito en el cuerpo. El canal por defecto de contribución queda así:
+issue al original (con idioma oficial del repo), nunca push a fork propio.
