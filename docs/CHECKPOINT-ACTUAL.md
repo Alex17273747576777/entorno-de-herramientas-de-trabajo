@@ -1,5 +1,13 @@
 # CHECKPOINT ACTUAL
 
+## Actualización 2026-12-31 (cierre H, punteros al maestro 2026-12-29, chequeos API M47/M75 y automatizaciones)
+
+- **Punteros vigentes (sustituyen a la foto 2026-11-27 de abajo como referencia de pendientes):** [`taller-informes/pendientes-maestro-2026-12-29.md`](../taller-informes/pendientes-maestro-2026-12-29.md) (98 filas M01… contrastadas con disco/git/gh al 2026-12-29) y [`docs/SEGUIMIENTO-Y-CIERRE-2026-12-29.md`](SEGUIMIENTO-Y-CIERRE-2026-12-29.md) (acta de cierre y tracker por bloque). El histórico 2026-11-27 y anterior se conserva intacto debajo, sin reescribir.
+- **Estado nube verificado 2026-12-31:** `entorno-de-herramientas-de-trabajo` en `fb5e420` con GitHub = GitLab = HEAD (`ls-remote` de ambos remotos); `guia-bandita` en `f86692a` (rama `fork/14-brujula`, sincronizada con su remoto).
+- **Lote H cerrado a 31-dic:** cierre del ciclo H con residuales abiertos **P-01/P-02** (pendientes de decisión/seguimiento; detalle en el maestro 2026-12-29 y en el acta de cierre citada); no se declara el resto de pendientes como cerrado por este hito.
+- **Automatizaciones:** revisión trimestral **activa**, próxima ejecución **2027-01-01 09:00 America/Santo_Domingo**; regresión semanal **`aut_2cc33b084001XAus31f56vVTeW`** los **lunes 09:00**, creada el **2026-12-31**; **dos automatizaciones de 8h pausadas** tras el fallo del 24-dic.
+- **Chequeos API M47/M75 (2026-12-31, ver [`taller-informes/chequeos-api-2026-12-31.md`](../taller-informes/chequeos-api-2026-12-31.md)):** `ifritraen/kisara` sin push desde 2026-10-01 (★2, Apache-2.0) — sin actividad upstream nueva; `miyomiorg/Miyomi` con push 2026-12-30 (★229) pero licencia REST `spdx_id=NOASSERTION` aún sin aclarar; re-sondeo M75 con 404 en `cranci1/Sora`, `kodjodevf/mangayomi` y `kodjodevf/mihon` (confirmado por `gh` y por HTTP), sin efecto sobre el piloto F, que ya los había excluido.
+
 ## Actualización 2026-11-27 (oleada 6 — Azyx, Stump, OpenComic, Mangayomi, Chimahon y 5 nuevos Issues)
 
 - **Monitoreo de notificaciones y seguimiento:** revisadas 30 notificaciones recientes de GitHub y los 21 Issues de las oleadas 2–5 (`FrankYomik#7,#8`, `Shiru#186`, `LightNovelReader#544`, `yomihon#40,#41`, `seanime#1010`, `anx-reader#1024`, `AnymeX#669,#670`, `DeepSync#43`, `nox-extension-developer#16`, `project-nox-importer#995`, `atahon#24`, `animelab#84`, `koeyomi#27,#28`, `WebnovelReader#7,#8`, `KomaStream#2`, `DropSauce#209`); sin comentarios externos nuevos pendientes.
