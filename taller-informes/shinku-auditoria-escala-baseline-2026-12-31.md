@@ -147,3 +147,7 @@ Objetivo de baseline-profile queda como quick win de medición posterior: regene
 ## Conclusión
 
 El soporte estructural para grupos, un nivel jerárquico y lectura de backup ya es razonable. El límite de escala visible está en trabajo eager O(N) por emisión/render de la biblioteca, falta de keys estables explícitas, peor caso O(K²) de pares ignorados y backup creator que retiene el grafo más una codificación completa. No existe medición de esos caminos a 20k/100k/500k en este checkout; todos los objetivos arriba son metas propuestas y requieren benchmark controlado.
+
+## Nota de entorno (2026-12-31, Jarvis)
+
+Este dispositivo (entorno AntiGem con recursos limitados) **solo admite análisis estático**: no tiene capacidad para ejecutar entornos completos de aplicaciones ni builds de apps tipo Gradle/Android. Por tanto, el intento acotado de ejecución registrado en la sección de baseline no debió plantearse como vía disponible aquí y **no se repetirá** en este entorno. La baseline válida en este dispositivo es la de este informe: citas de código, constantes reales, inventario de tests/benchmarks y modelo estático de escala etiquetado como derivado. Toda medición ejecutable 20k/100k/500k (Fase 0 del plan) queda para un dispositivo o CI con capacidad, ejecutando el protocolo de escenarios descrito, y sus resultados se citarán con modelo, dispositivo y commit.
