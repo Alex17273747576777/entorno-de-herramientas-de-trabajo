@@ -19,7 +19,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from clasificar_enlaces_meta import clasifica
-from recortar_meta import recortar
+from recortar_meta import INICIO_CIERRE, recortar
 from validar_publicacion import validar
 
 URL = re.compile(r"https?://[^\s)\]>\"'`]+")
@@ -121,6 +121,104 @@ def rehacer_mapa(texto: str) -> str:
     return re.sub(r"🗺️[^\n]*\n.*?\n\n", f"🗺️ Mapa de esta guía\n\n{arbol}\n\n", texto, count=1, flags=re.DOTALL)
 
 
+def _sin_nota_recorte(texto: str) -> str:
+    """Quita la nota de recorte que recortar() añadió al final (si la hay).
+
+    recortar() no cuenta su propia nota al medir el tope, así que la nota puede
+    empujar el resultado por encima de 48.000; el bucle antiguo volvía a llamar
+    a recortar() con la nota ya dentro del cierre y cada llamada añadía otra
+    nota (03/08: 2 notas; 01: 5 notas perdiendo una sección por nota). Sin la
+    nota anterior delante, cada pasada recorta de verdad y al final va UNA."""
+    i = texto.find("\n\n**Nota de recorte para Meta (15-dic):**")
+    return texto[:i] if i >= 0 else texto
+
+
+def _nota_recorte(quitadas: list[str]) -> str:
+    """La misma nota que añade recortar_meta.recortar, en un solo párrafo.
+
+    Cada partida se aplana a una línea: la partida de párrafo de recortar()
+    puede traer saltos de línea y, tal cual, fabricaba un falso titular
+    «# La Bandita …» dentro de la nota (pieza 01)."""
+    partes = " · ".join(re.sub(r"\s+", " ", q).strip().rstrip(".:") for q in quitadas)
+    return ("\n\n**Nota de recorte para Meta (15-dic):** esta versión se recortó al límite medido de la "
+            "plataforma (~49.166 caracteres; Meta cortó la entrada ahí). Se omitieron partes del cuerpo: "
+            + partes +
+            ". El cierre completo (firma, meme, notas) se conserva. La versión íntegra está en la pública "
+            "y en la privada.\n")
+
+
+def _recortar_parrafo_final(texto: str) -> tuple[str, str] | None:
+    """Quita el último párrafo del cuerpo (antes del cierre): (texto, partida) o None.
+
+    Para excesos pequeños (la nota o el mapa rehecho): recortar() borraría la
+    última parte ENTERA —en la 10, justo la recién ganada «La Bandita 164»—
+    para arreglar ~68 caracteres; cortar el párrafo final deja el titular y
+    el resto de la parte intactos. Solo se lleva un titular cuando ya quedó
+    suelto (sin contenido); si trae contenido en el mismo bloque, devuelve
+    None y recorta recortar() entero."""
+    m = INICIO_CIERRE.search(texto)
+    if not m:
+        return None
+    cuerpo, cierre = texto[:m.start()].rstrip(), texto[m.start():]
+    while True:
+        i = cuerpo.rfind("\n\n")
+        if i < 0:
+            return None
+        parrafo = cuerpo[i + 2:].strip()
+        if parrafo == "---":  # separador suelto: se quita y se sigue pelando
+            cuerpo = cuerpo[:i].rstrip()
+            continue
+        break
+    if not parrafo:
+        return None
+    if parrafo.startswith("#"):
+        # titular suelto (su sección ya se peló hasta dejar solo el titular):
+        # se lleva el titular; un titular CON contenido en el mismo bloque, no
+        if "\n" in parrafo:
+            return None
+        partida = parrafo
+    else:
+        partida = "…" + re.sub(r"\s+", " ", parrafo)[:50]
+    cuerpo = cuerpo[:i].rstrip()
+    if cuerpo.endswith("---"):
+        cuerpo = cuerpo[:-3].rstrip()
+    return cuerpo + "\n\n" + cierre, partida
+
+
+def _ajustar_meta(meta: str) -> tuple[str, list[str]]:
+    """Deja la META ≤48.000 con UNA sola nota de recorte y el mapa ya rehecho.
+
+    Orden correcto: recortar → quitar su nota → rehacer el mapa → añadir una
+    sola nota consolidada → medir. Antes el mapa se rehacía DESPUÉS de medir
+    (+197 car. en la 10: 47.871 → 48.068 ROJA) y el bucle re-recortaba con la
+    nota dentro, duplicándola. Si aún sobra, se pela el párrafo final del
+    cuerpo antes de borrar otra parte entera."""
+    meta, quitadas = recortar(meta)
+    quitadas = list(quitadas)
+    candidato = meta
+    for _ in range(200):
+        meta = _sin_nota_recorte(meta)
+        if quitadas:
+            meta = rehacer_mapa(meta)
+            candidato = meta + _nota_recorte(quitadas)
+        else:
+            candidato = meta
+        if len(candidato) <= 48000:
+            return candidato, quitadas
+        cortado = _recortar_parrafo_final(meta)
+        if cortado is not None:
+            meta, partida = cortado
+            # peladas seguidas = un solo corte de cola: una sola partida «…»
+            if not (quitadas and quitadas[-1].startswith("…")):
+                quitadas.append(partida)
+            continue
+        meta, mas = recortar(meta)
+        if not mas:
+            return candidato, quitadas
+        quitadas += mas
+    return candidato, quitadas
+
+
 def generar(pieza: pathlib.Path, forzar: bool) -> int:
     texto = pieza.read_text(encoding="utf-8")
     urls = sorted({u for u in URL.findall(texto)})
@@ -143,14 +241,8 @@ def generar(pieza: pathlib.Path, forzar: bool) -> int:
     meta = meta.rstrip() + "\n\n" + hashtags(texto) + "\n"
     meta = re.sub(r"^(.+)$", r"\1", meta, flags=re.MULTILINE)
     meta = meta.replace("# Publicación ", "# Publicación ", 1)
-    meta, quitadas = recortar(meta)
-    while len(meta) > 48000:  # la nota de recorte también ocupa: se recorta hasta caber
-        meta, mas = recortar(meta)
-        quitadas += mas
-        if not mas:
-            break
-    if quitadas:
-        meta = rehacer_mapa(meta)
+    # nota + mapa dentro del presupuesto y una sola nota (ver _ajustar_meta)
+    meta, quitadas = _ajustar_meta(meta)
     meta_f.write_text(meta, encoding="utf-8")
 
     # PRIVADA: solo confianza
