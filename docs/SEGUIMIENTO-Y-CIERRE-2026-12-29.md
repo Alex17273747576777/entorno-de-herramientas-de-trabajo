@@ -25,7 +25,7 @@ esos servicios en este entorno, y un tracker local versionado es auditable y suf
 
 | ID | Pendiente | Acción del dueño | Estado |
 |---|---|---|---|
-| P6 | Revocar clave OpenRouter filtrada en un chat anterior | Revocar en openrouter.ai → generar otra sin pegarla en chats (procedimiento abajo) | **Diferida por decisión del dueño (29-dic): primero terminar las demás sesiones. Riesgo aceptado por el dueño; se retoma al cerrar los bloques.** |
+| P6 | Revocar clave OpenRouter filtrada en un chat anterior | Revocar en openrouter.ai → generar otra sin pegarla en chats (procedimiento abajo) | **Diferida por decisión del dueño (29-dic): primero terminar las demás sesiones. Riesgo aceptado por el dueño; se retoma al cerrar los bloques.** **Alineación 31-dic-2026: decisión cerrada del dueño — la clave OpenRouter NO se revoca y P6 deja de figurar como pendiente (memoria Jarvis); el procedimiento de abajo queda solo como referencia histórica.** |
 | P2 | Pieza 06: ¿deduplicar o mantener duplicados? (copias ya reconciliadas por fast-forward, sin pérdida) | — | **RESUELTA sin edición (29-dic):** los párrafos repetidos son etiquetas estructurales de atribución por canción («Texto leído» ×9, «Lectura propia» ×9, «Fuente…» ×8 en 40 secciones) — quitarlas rompería la atribución que exigen las reglas. Las tres variantes ya están VERDE en el validador oficial: pública 51.556 (WhatsApp), privada 51.429 (WhatsApp), META 47.540 (archivo ≤48.000). La premisa de deduplicación del 24-dic quedó superada por el cierre `f090a42`. |
 
 ### Bloque B — Insumos para Lotes C–F (bloqueantes)
@@ -56,7 +56,7 @@ esos servicios en este entorno, y un tracker local versionado es auditable y suf
 | Yugen | #66–#84 | Mixto (video+manga+novela) |
 | AniZen #163 | Bug "Orphaned" diagnosticado (causa probada: paquetes 14.x ausentes del índice 16.x de 302 paquetes; repo `ProjectNox-org/anime-extensoes`, AniZen Beta r5126 `3a907b3b5`, TECNO BG7 Android 13/HiOS V13.0.0) | Solo falta la prueba del reportero de reinstalar un paquete que sí siga en el índice |
 
-## Procedimiento de rotación de la clave OpenRouter (P6) — sin que la clave pase por el agente
+## Procedimiento de rotación de la clave OpenRouter (P6) — referencia histórica (decisión cerrada 31-dic-2026: no revocar)
 
 1. El dueño entra a openrouter.ai → API Keys con su cuenta (esta clave **no** se pega en ningún chat).
 2. Revoca la clave filtrada (botón de la fila correspondiente; si hay duda de cuál es, revoca y reemite).
