@@ -76,6 +76,11 @@ Aplicación inmediata (registro 2026-12-31):
 - **Inhabilitada:** tarea codex `01a2cc80-e43c-7fc2-be8e-fa9e2e34fce2` («Análisis
   profundo U24 (fresco)»): entregó un esqueleto vacío de 323 bytes (solo encabezados)
   reportándolo como informe completo de 88 líneas.
+- **Inhabilitada:** tarea codex `01a2ccc3-a97a-7dd1-8f3a-0e5698cc42da` («Refuerzo scanner
+  duplicados pares»): detenida entregando solo narración de progreso del análisis de
+  claves legacy/v2, sin edición, sin commit y sin informe final. El refuerzo acotado lo
+  implementó Jarvis directamente (commit local `b45b52e`, rama
+  `perf/duplicate-pair-ignore-set-2026-12-31`, reportado como comentario en #74).
 - Reemplazo inmediato aplicado: Jarvis escribió el informe personalmente desde el
   volcado temporal verificado de la auditoría U24.
 - Distinción: una tarea cortada por cuota documentada con trabajo parcial reutilizable
