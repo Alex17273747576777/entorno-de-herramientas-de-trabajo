@@ -10,7 +10,9 @@ Qué hace:
 
 Qué NO hace: no descarga contenido, no instala nada y no escribe fuera de `_informes/`.
 Reanudable: si se corta, al relanzarlo continúa desde el último enlace guardado.
+Uso: ojo_indices.py [--wiki RUTA] [--profundidad N] [--tope N]
 """
+import argparse
 import datetime
 import json
 import os
@@ -29,11 +31,12 @@ TOPE = int(os.environ.get("OJO_TOPE", "1500"))
 CABECERAS = {"User-Agent": "Mozilla/5.0 (Marea; buscador de indices)"}
 
 
-def semillas():
+def semillas(wiki: pathlib.Path | None = None):
     """Enlaces de la sección ► Indexes del wiki local."""
-    if not WIKI.exists():
+    ruta = WIKI if wiki is None else pathlib.Path(wiki).expanduser()
+    if not ruta.exists():
         return []
-    texto = WIKI.read_text(encoding="utf-8", errors="replace")
+    texto = ruta.read_text(encoding="utf-8", errors="replace")
     m = re.search(r"^# ► Indexes(.*?)^# ►", texto, re.DOTALL | re.MULTILINE)
     bloque = m.group(1) if m else texto
     return re.findall(r"\((https?://[^)\s]+)\)", bloque)
@@ -68,18 +71,55 @@ def medir(url: str):
     return "error", "", b""
 
 
-def main():
+def parsear_args(argv=None):
+    """Lee --wiki, --profundidad y --tope manteniendo compatibilidad con OJO_PROFUNDIDAD/OJO_TOPE."""
+    parser = argparse.ArgumentParser(
+        prog="ojo_indices.py",
+        description="Rastreo amplio y acotado de los índices de FMHY y sus derivados.",
+    )
+    parser.add_argument(
+        "--wiki",
+        type=pathlib.Path,
+        default=WIKI,
+        help=f"Ruta al fichero wiki misc.md (por defecto: {WIKI}).",
+    )
+    parser.add_argument(
+        "--profundidad",
+        type=int,
+        default=PROFUNDIDAD,
+        help=f"Profundidad máxima de rastreo; 0 = solo semillas (por defecto: OJO_PROFUNDIDAD o 2; actual: {PROFUNDIDAD}).",
+    )
+    parser.add_argument(
+        "--tope",
+        type=int,
+        default=TOPE,
+        help=f"Tope máximo total de URLs visitadas (por defecto: OJO_TOPE o 1500; actual: {TOPE}).",
+    )
+    args = parser.parse_args(argv)
+    if args.profundidad < 0:
+        parser.error("--profundidad debe ser >= 0")
+    if args.tope < 0:
+        parser.error("--tope debe ser >= 0")
+    return args
+
+
+def main(argv=None):
+    args = parsear_args(argv)
+    wiki = args.wiki.expanduser()
+    profundidad = args.profundidad
+    tope = args.tope
     ya_vistos = set()
+    ESTADO.parent.mkdir(parents=True, exist_ok=True)
     if ESTADO.exists():
         for linea in ESTADO.read_text(encoding="utf-8").splitlines():
             try:
                 ya_vistos.add(json.loads(linea)["url"])
             except Exception:  # noqa: BLE001, S112
                 continue
-    cola = [(u, 0) for u in semillas()]
+    cola = [(u, 0) for u in semillas(wiki)]
     vistos = set(ya_vistos)
     with ESTADO.open("a", encoding="utf-8") as salida:
-        while cola and len(vistos) < TOPE:
+        while cola and len(vistos) < tope:
             url, prof = cola.pop(0)
             if url in vistos or not url.startswith("http"):
                 continue
@@ -90,7 +130,7 @@ def main():
             salida.write(json.dumps(registro, ensure_ascii=False) + "\n")
             salida.flush()
             print(("OK " if codigo == 200 else f"[{codigo}] "), url[:100], flush=True)
-            if prof < PROFUNDIDAD and "html" in tipo and cuerpo:
+            if prof < profundidad and "html" in tipo and cuerpo:
                 texto = cuerpo.decode("utf-8", "replace")
                 for enlace in re.findall(r'href=["\'](https?://[^"\']+)["\']', texto):
                     if enlace not in vistos:
@@ -105,6 +145,7 @@ def main():
             f["vivos"] += 1
         elif r["codigo"] != "error":
             f["muertos"] += 1
+    INFORME.parent.mkdir(parents=True, exist_ok=True)
     INFORME.write_text(json.dumps({"fecha": datetime.date.today().isoformat(), "por_fuente": por_fuente,
                                    "total": len(registros)}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("INFORME:", INFORME)
