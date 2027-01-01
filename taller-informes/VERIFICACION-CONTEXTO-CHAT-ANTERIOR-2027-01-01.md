@@ -151,3 +151,15 @@ Reconstruida desde los `<mission_brief>` y eventos; **no ejecutada aquí**.
    - **Resultado del cierre:** ver el reporte de esta tarea (commit/pushes o error literal) — la verificación de cierre se hizo tras escribir este texto para no dejar dentro del informe un hash que aún no existe.
 2. **Criterios de aceptación de esta verificación:** hash del original intacto antes/después; 3 pasadas documentadas; cada repo citado contrastado en solo lectura; 0 secretos reproducidos; 0 encargos pendientes ejecutados (pasos 7, 12, 14 y 15 intactos).
 3. **Siguiente paso (fuera de este informe):** tu confirmación explícita con A-1…A-6; solo entonces se retoman los pendientes (empezando por los críticos C-1…C-3), con la regla de sesión verificada y sin lanzar Claude hasta que tenga login.
+
+---
+
+## 10. Adenda 2027-01-01 03:40 (nota del dueño): publicación 14 omitida en los listados
+
+> **Nota del dueño (03:40):** «faltó la publicación 14 de los números listados». **Confirmada y corregida aquí** (no incluida en el total de 12 inconsistencias del cuerpo, tabla §6).
+
+- **La omisión:** en §4.4 (fases y pasos de la misión anterior) el número 14 solo aparecía como rama `fork/14-brujula` (§4.6, L65/L87 de este informe) y como «paso 14» del brief (I-05/A-3), **nunca como publicación**. La publicación 14 no estaba en ningún listado de piezas de este informe.
+- **Identidad:** la publicación 14 es **`14-la-brujula-tranquila`** (pública/PRIVADA/META) — la que da nombre a la rama `fork/14-brujula`. En el export: L4636, L4757, L4824 («14 encabezados, 14 IDs únicos»), L6706 y L7818 (histórico: `pub=50648 meta=47341` caracteres). Hoy existe en disco en `la-bandita-archivo/guia-bandita/publicaciones/` con sus tres variantes (pública 52.130 bytes, META 48.718 bytes; bytes ≠ caracteres del validador).
+- **Número compartido (para que no se pierda otra vez):** junto a ella vive **`14-lista-literaria`** (pública/PRIVADA/META; export L4758, L4777, L4825, L6707, L7819 histórico `pub=50062 meta=46803`). El propio export lo cuenta aparte en L6681: «aparecen 17 piezas base (16 numeradas más “14-lista-literaria”)». Es decir: hay **dos** ficheros base con el número 14 y solo uno —*La brújula tranquila*— es la publicación 14 numerada.
+- **Efecto:** ninguno sobre los conteos verificados (mapa 367, saldo 150, commits) ni sobre las decisiones A-1…A-6; la corrección es de **enumeración/completitud del listado** de publicaciones 01–17, donde la 14 debe figurar como *La brújula tranquila*, con *14-lista-literaria* anotada como pieza base adicional con número repetido.
+- **Plantilla Feynman (mini):** *Qué* — un número de serie repetido (14) escondió una pieza real en los listados. *Por qué* — conté ramas y pasos, no publicaciones. *Para qué* — que ningún listado futuro de la serie 01–17 se dé por cerrado sin comprobar el número repetido en disco. *Ejemplo* — buscar siempre `14-*` en `publicaciones/` y enumerar ambos ficheros antes de afirmar «16/17 piezas».
