@@ -20,8 +20,13 @@ git ls-files | grep -E '\.(md|py|json|yml|sh|txt|cfg|ini|toml)$' > "$TMPFILES"
 wc -l < "$TMPFILES" | tr -d ' ' > "${TMPFILES}.count"
 
 while IFS= read -r f; do
-  st=$(stat -c '%s\t%Y' -- "$f" 2>/dev/null) || continue
-  flags=$(grep -I -i -o -E 'censo del proyecto nox|tipo de fuente|cobertura de formatos|project ?nox' -- "$f" 2>/dev/null | tr '[:upper:]' '[:lower:]' | sed 's/projectnox/project nox/' | sort -u | tr '\n' ',' | sed 's/,$//')
+  st=$(stat -c $'%s\t%Y' -- "$f" 2>/dev/null) || continue
+  flags=""
+  grep -I -qi 'censo del proyecto nox' -- "$f" 2>/dev/null && flags="${flags}censo,"
+  grep -I -qi 'tipo de fuente' -- "$f" 2>/dev/null && flags="${flags}tipo,"
+  grep -I -qi 'cobertura de formatos' -- "$f" 2>/dev/null && flags="${flags}cobertura,"
+  grep -I -qi -E 'project ?nox' -- "$f" 2>/dev/null && flags="${flags}project_nox,"
+  flags="${flags%,}"
   printf '%s\t%s\t%s\t%s\n' "$f" "${f##*.}" "$st" "$flags"
 done < "$TMPFILES" > "$TMPBASE"
 
