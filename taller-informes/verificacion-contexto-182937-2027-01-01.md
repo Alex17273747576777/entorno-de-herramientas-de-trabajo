@@ -104,3 +104,19 @@ Ninguno de los tres archivos originales fue movido, modificado ni eliminado.
 ## 8. Confirmación explícita
 
 **Sí: reconstruí el contexto de `ses_d2cdf7b31ffetJMKR2mUukmbLH` (`182937.md`) en su totalidad** (estructura, mensajes, eventos, errores, fechas, nombres, enlaces y contraste real con ambos repos y el entorno), con los 10 hallazgos **E1–E10** y las 3 decisiones pendientes **N1–N3** documentadas arriba. No he borrado ni modificado publicaciones existentes (`25`, `27`, `29`) ni documentación de `la-bandita-archivo` a la espera de tu confirmación.
+
+---
+
+## 9. Addendum de cierre — N1–N3 ejecutadas y galería registrada (2027-01-01)
+
+Tras la autorización del dueño («hazlo pero no olvides instalar toda la galería de habilidades y mcp…»), se ejecutó y verificó todo sin alterar los archivos originales adjuntos:
+
+1. **N1 (Nox):** eliminada `### Cobertura de formatos de lectura y video: ...` de `25-extensiones-en-espanol-manga-anime-novela.md` y `## Cobertura de formatos de lectura y video (enriquecimiento)` (+ entrada del mapa) de las 3 variantes de `27-hikari`. Verificación `git grep -in "Cobertura de formatos" publicaciones/` → **0 ocurrencias**.
+2. **N2 (48k META):** retirado/condensado el bloque duplicado final `## Censo del Proyecto Nox` en `13-META.md` (47,968 chars), `22-META.md` (47,922 chars) y `24-META.md` (47,359 chars). Verificación sobre los 27 `*-META.md`: **0 archivos > 48,000 caracteres (`wc -m`)**.
+3. **N3 (correcciones en `la-bandita-archivo`):**
+   - `29-*` (3 variantes): mapa ajustado a **12 / 9 / 12** entradas (C2: 5–12) y **6** preguntas en FAQ (C4: 6–12); `informe_verificacion_publicaciones_29.md` actualizado y versionado.
+   - `docs/procedimiento-censado-universal.md`: actualizado para prohibir bloques universales/Cobertura en exceso y derogar `python3` (Norma 1).
+   - `docs/esquema-mega-censo-unificado.md`: §4.4 y §14 actualizados (`0` ocurrencias de Cobertura; **`18`** archivos que conservan `^## Censo del Proyecto Nox`).
+4. **Galería completa de habilidades y MCPs en `entorno-de-herramientas-de-trabajo`:**
+   - [`docs/GALERIA-HABILIDADES-Y-MCP-2027-01-01.md`](../docs/GALERIA-HABILIDADES-Y-MCP-2027-01-01.md) (catálogo completo: **159 habilidades** en 11 plugins + `builtin`, **30 MCPs** de Antigravity — 16 listos / 14 con error documentado —, estado real de Claude Code `jarvis_mcp` conectado y política de concurrencia para 3.7 GiB RAM).
+   - [`docs/galeria-habilidades-y-mcp-2027-01-01.tsv`](../docs/galeria-habilidades-y-mcp-2027-01-01.tsv) (índice TSV de 159 filas con rutas exactas, generado con `find`/`awk`/`sed`).
