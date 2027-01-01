@@ -13,6 +13,22 @@ se recicla. Empieza por [`proyectos/README.md`](proyectos/README.md).
 
 ---
 
+## 🗂️ Mega-Censo Unificado y reglas universales (2027-01-01)
+
+El 2027-01-01 se ejecutó la fase 1 del Mega-Censo Unificado y quedó archivada en `taller-informes/`:
+
+| Pieza | Dónde | Qué contiene |
+|---|---|---|
+| Censo de repos | `taller-informes/censo-universal-2027-01-01.md` | 11 repos git locales (45.973 tracked), remotes, HEADs y estados, con comandos exactos |
+| Reglas universales | `taller-informes/reglas-universales-2027-01-01.md` | Lista RU-A a RU-G destilada de `reglas/` con fuentes exactas; manda el repo sobre la memoria Jarvis (truncada) |
+| Auditoría Paso 1 | `taller-informes/auditoria-paso1.sh` + TSV por repo + `auditoria-paso1-resumen.md` | Ruta, tamaño, fecha, último commit y banderas por fichero versionado (sin Python) |
+| Mapeo de remotos (Paso 2) | `taller-informes/mapeo-remotos-paso2.sh` + `mapeo-remotos-paso2.json` | 13 repos GitHub del dueño y 3 proyectos GitLab visibles, con ramas, PRs y releases |
+| Verificación del chat anterior | `taller-informes/verificacion-chat-anterior-20270101.md` | Reconstrucción del contexto (88 bloques) y ambigüedades A1-A8; su limpieza Nox se commiteó en `la-bandita-archivo` (`5a7140591`, `1b07685ca`) |
+
+El esquema y el mega-documento viven en `la-bandita-archivo/docs/` (`esquema-mega-censo-unificado.md` v1.0 y `mega-censo-unificado.md` en consolidación hasta cerrar el Paso 1 de ese repo).
+
+---
+
 ## 🧰 Qué hay aquí
 
 | herramienta | para qué | estado |
