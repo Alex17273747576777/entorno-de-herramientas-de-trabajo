@@ -1,0 +1,9 @@
+github
+c497813ed8993675974e3b10e0c49109495b81a7	refs/heads/guia-bandita-historial-2026-12-31
+de10337d5c7698d87b973e19208cf713f8e0c6e1	refs/heads/main
+gitlab
+f7cf7095701cd4a5b930afec546d2d1af3c5cc60	refs/heads/backup/pre-sync-2026-12-27
+479cddb4de3c73996a6bcbb37771c609b71605cb	refs/heads/gh-pages
+c497813ed8993675974e3b10e0c49109495b81a7	refs/heads/guia-bandita-historial-2026-12-31
+de10337d5c7698d87b973e19208cf713f8e0c6e1	refs/heads/main
+462f29220a3137f77df696b1370df7f3d0628049	refs/heads/mantenimiento-integridad-2026-11-10
