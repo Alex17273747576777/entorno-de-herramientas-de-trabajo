@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-antigem-local",
+  "displayName": "Jarvis AntiGem Local Suite",
+  "version": "1.0.0",
+  "description": "Local AntiGem/Jarvis skills and operational rules adapted for Android (3.7 GiB RAM): La Bandita shell/awk verification, verified-agent orchestration, and permanent owner rules.",
+  "author": {
+    "name": "Alexaindruews / Jarvis"
+  },
+  "suggestedPrompts": [
+    "Audita todas las publicaciones de la-bandita-archivo en shell/awk sin Python",
+    "Verifica sesiones, cuotas y RAM antes de lanzar agentes en paralelo",
+    "Consulta el catálogo universal de 177 plugins de Antigravity y 8,360 de Claude"
+  ]
+}

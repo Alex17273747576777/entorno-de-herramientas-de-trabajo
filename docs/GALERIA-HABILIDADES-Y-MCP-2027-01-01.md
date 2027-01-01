@@ -258,3 +258,23 @@ Según la guía oficial de AntiGem (`jarvis_app_guide(topic="mcp")`):
 - **Toolchains presentes:** `node`, `npm`, `pnpm`, `python3`, `rustc`, `cargo`, `gcc`, `clang`, `git`, `gh`, `opencode`, `claude`, `agy`.
 - **Ausentes:** `go`, `dart`, `flutter`, `uv`, `glab`, `agy-node`.
 - **Concurrencia recomendada:** máximo **1–2 tareas paralelas** ligeras usando **`agy`** (principal, 95.3 % cuota) o **`claude`** (sesión verificada `loggedIn: true`, `jarvis_mcp` conectado). Evitar lanzar 4 tareas OpenCode en paralelo (satura RAM/swap y provoca `Step interrupted`).
+
+---
+
+## 6. Actualización post-instalación — 7 plugins nuevos habilitados (2027-01-01 18:56)
+
+Se descargaron, validaron (`agy plugin validate`) e instalaron localmente (`agy plugin install <dir>`) **7 plugins ligeros** sin alterar `~/.gemini/config/config.json` ni falsificar credenciales:
+
+| Plugin | Versión | Origen | Componentes añadidos |
+|---|---|---|---|
+| `github` | `0.0.19` | Oficial Antigravity | 1 skill (usa `gh` ya autenticado) |
+| `boost` | `1.0.2` | Oficial Antigravity | 1 skill + 1 agente (`boost_coordinator`, Solve-Verify Loop) |
+| `egm` | `0.2.0` | Oficial Antigravity | 9 skills + 10 agentes de revisión/diseño |
+| `science-overview` | `1.0.2` | Oficial Antigravity | 1 skill (mapa de `science`) |
+| `context7` | `1.0.1` | Partner Antigravity | 1 skill + 1 MCP (`https://mcp.context7.com/mcp`) |
+| `algolia-docsearch` | `1.0.0` | Partner Antigravity | 1 skill + 1 MCP (`https://docsearch-mcp.algolia.com/mcp`) |
+| `jarvis-antigem-local` | `1.0.0` | Propio (`plugins/jarvis-antigem-local/`) | 2 skills (`la-bandita-audit-shell`, `antigem-jarvis-ops`) |
+
+- **Totales actualizados:** **18 plugins instalados y habilitados**, **175 `SKILL.md` en disco** (`galeria-habilidades-y-mcp-2027-01-01.tsv` regenerado), **+11 agentes**, **+2 MCP remotos** (`context7`, `docsearch`).
+- **RAM tras la instalación:** 3.7 GiB total, **~1.0 GiB disponible** (estable).
+- **No instalados masivamente (razón técnica):** los 136 plugins de socios restantes requieren credenciales/OAuth propios (Stripe, Canva, Zoho, Jira, Linear, Notion, etc.), los de ciencia individuales solapan con las 48 skills ya incluidas en `science`, y Blender/CAD/MuJoCo/Robotics requieren binarios de escritorio no disponibles en Android.
