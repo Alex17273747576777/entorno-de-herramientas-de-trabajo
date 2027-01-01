@@ -176,6 +176,28 @@ destino por carpeta. **Nada se mueve sin actualizar sus referencias y con
 Los repos propios y sus normas de commits están en
 [`docs/REORGANIZACION-REPOS-2026-12-27.md`](docs/REORGANIZACION-REPOS-2026-12-27.md).
 
+### Reorganización 2027-01-01 (cimientos primero)
+
+La carpeta suelta `taller/` —confusa frente a las cuatro `taller-*`— se disolvió en sus dos
+sitios propios, y el par suelto de respaldo salió de la raíz. Ningún fichero se perdió ni se
+borró (hashes idénticos tras el movimiento); el detalle completo está en
+[`taller-informes/REORGANIZACION-2027-01-01.md`](taller-informes/REORGANIZACION-2027-01-01.md).
+
+| se mudó | a | por qué |
+|---|---|---|
+| `taller/sincronizar.sh` | `taller-herramientas/sincronizar-v1.sh` | versión anterior de la herramienta (la vigente es `taller-herramientas/sincronizar.sh`); la tabla del inventario Rust ya apunta a la ruta nueva |
+| `taller/INVENTARIO-ENTORNO.md` (2026-12-13) | `taller-informes/INVENTARIO-ENTORNO-2026-12-13.md` | es un informe fechado; el inventario vigente vive junto a su generador en `taller-herramientas/` |
+| `RESTORE-respaldo-2026-11-17.md` + `respaldo-2026-11-17.tar.xz.sha256` | `docs/respaldo-2026-11-17/` | el par de restauración, junto y fuera de la puerta; sus nombres internos no cambian |
+
+**Diccionario de la raíz.** Puerta y núcleo: `bin/ lib/ tests/ muestras/`, README y Makefile.
+Ley: `reglas/`. Taller, con un propósito por carpeta: `taller-herramientas/` (herramientas),
+`taller-rust/` (pares Rust), `taller-informes/` (informes generados) y `taller-trabajo/`
+(artefactos de trabajo). Datos por proyecto: `proyectos/` (no se toca por dentro: sus
+`MANIFIESTO.sha256` custodian las copias). Documentación del repo: `docs/`. Entorno y equipo:
+`entorno/ equipo/ habilidades/ kit/ armeria/ espacio-trabajo/` —rutas vivas del Makefile, los
+tests y el workflow de espejo, no se mueven—. `_trabajo/` tampoco: `taller-herramientas/retomar.sh`
+escribe ahí sus salidas (`portero-ultimo.log`, `publicaciones-ultimo.txt`).
+
 ---
 
 ## 📁 Capa de proyectos (2026-11-13)

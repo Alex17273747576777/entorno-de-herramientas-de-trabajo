@@ -1,6 +1,6 @@
 //! generar_inventario_set.rs · el inventario del set, generado y no recordado.
 //!
-//! Qué hace : recorre las raíces del taller (bin, lib, taller, taller-herramientas,
+//! Qué hace : recorre las raíces del taller (bin, lib, taller-herramientas,
 //!            equipo, habilidades, kit, entorno, espacio-trabajo, armeria, proyectos)
 //!            y clasifica cada `.py`/`.sh`: CON PAR (con el `.rs` presente en disco),
 //!            SIN PAR, SIN PAR taller-cargo (red/API), SUITE oráculo, ENVOLTURA,
@@ -76,7 +76,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
     ("taller-herramientas/tonos_200.py", "tonos_200", "raiz", false),
     ("taller-herramientas/validar_publicacion.py", "validar_publicacion", "raiz", false),
     ("taller-herramientas/verificar_enlaces.py", "verificar_enlaces", "cargo", true),
-    ("taller/sincronizar.sh", "sincronizar", "cargo", true),
+    ("taller-herramientas/sincronizar-v1.sh", "sincronizar", "cargo", true),
     ("taller-herramientas/retomar.sh", "retomar", "cargo", false),
     ("taller-herramientas/sincronizar.sh", "sincronizar", "cargo", true),
 ];
@@ -85,7 +85,7 @@ const PARES: &[(&str, &str, &str, bool)] = &[
 const RED_CARGO: &[&str] = &[];
 
 const RAICES: &[&str] = &[
-    "bin", "lib", "taller", "taller-herramientas", "equipo", "habilidades",
+    "bin", "lib", "taller-herramientas", "equipo", "habilidades",
     "kit", "entorno", "espacio-trabajo", "armeria", "proyectos",
 ];
 

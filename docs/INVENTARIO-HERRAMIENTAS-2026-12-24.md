@@ -79,7 +79,7 @@ CSV completo: `taller-informes/inventario-herramientas-2026-12-24.csv`.
 | taller-herramientas/tonos_200.py | 212 | tonos_200 | raiz | no |  |
 | taller-herramientas/validar_publicacion.py | 219 | validar_publicacion | raiz | no |  |
 | taller-herramientas/verificar_enlaces.py | 122 | verificar_enlaces | cargo | SI |  |
-| taller/sincronizar.sh | 78 | sincronizar | cargo | SI |  |
+| taller-herramientas/sincronizar-v1.sh | 78 | sincronizar | cargo | SI |  |
 
 ## COPIA DE PROYECTO
 

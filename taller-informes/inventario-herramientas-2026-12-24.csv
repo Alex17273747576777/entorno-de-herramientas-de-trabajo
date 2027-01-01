@@ -120,4 +120,4 @@ taller-herramientas/validar_publicacion.py,python,219,validar_publicacion,raiz,C
 taller-herramientas/verificar_enlaces.py,python,122,verificar_enlaces,cargo,CON PAR,SI,
 taller-herramientas/vigilar-proceso.sh,shell,88,,,ENVOLTURA/ENTORNO,no,shell de arranque; no migrable por diseno
 taller-rust/red-bindings/pruebas/demo.py,python,41,,,Demo de bindings,no,"prueba de interoperabilidad, no herramienta"
-taller/sincronizar.sh,shell,78,sincronizar,cargo,CON PAR,SI,
+taller-herramientas/sincronizar-v1.sh,shell,78,sincronizar,cargo,CON PAR,SI,
