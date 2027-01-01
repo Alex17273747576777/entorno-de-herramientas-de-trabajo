@@ -281,3 +281,36 @@ comprendido **salvo las ocho ambigüedades anteriores**, que no alteran el
 contexto reconstruido pero sí la interpretación de esos puntos concretos.
 La única consecuencia ejecutiva es el alcance del borrado Nox (A1/A2), ya
 aplicado en su lectura mínima y reversible vía git.
+
+## 12. Addendum — extensión «Completar limpieza Nox» (2027-01-01 13:05)
+
+Preguntado por las dos continuaciones posibles, el dueño eligió «Completar
+limpieza Nox»: retirar también el bloque Censo anexado en las publicaciones
+no relacionadas. Ejecutado por la manager directamente (los agentes seguían
+sin sesión/cuota/saldo: agy 100 % con reset en 148 h 12 m, Codex 100 %,
+Claude sin inicio de sesión).
+
+- **Retirado**: bloque final `## Censo del Proyecto Nox — Extensiones en
+  español` (14 líneas por archivo) en **55 archivos** no relacionados:
+  publicaciones 01-12, 15, 16, 18-21 y 26, en todas sus variantes
+  (pública, META, PRIVADA). Total: 770 líneas, 0 inserciones.
+- **Conservados intactos** (verificados por grep y por el diff: 0 archivos
+  tocados): 13-extensiones-y-fuentes, 17-shinku-anizen-y-nox,
+  22-genealogia-lectores-manga-comic-anime-novela,
+  23-anizen-video-cadena-forks-mihon,
+  24-shinku-tachiyomisy-komikku-cadena-lectura (las tres variantes de cada
+  una), las tres versiones de 25-extensiones-en-espanol-manga-anime-novela,
+  25-censo-project-nox-espanol.md y 27-hikari-video-streaming-cliente-android.md.
+  En la 27 el encabezado Censo es intermedio (línea 84 de 125, con
+  secciones propias después) y su sección Cobertura «(enriquecimiento)»
+  fue pedida al crearla: no es bloque anexado al final y no se tocó.
+- **Verificación**: tras el borrado, el grep de encabezados
+  `^## Censo del Proyecto Nox` solo halla los 19 archivos conservados con
+  ese encabezado; la frase de Cobertura sigue solo en la 25 pública
+  (integrada, línea 158) y en la 27. El adjunto original sigue sin
+  modificarse (SHA-256 `e6a0fa2a…` intacto).
+- **Sincronización**: `la-bandita-archivo` commit `1b07685ca` pusheado a
+  GitHub y GitLab (sobre `5a7140591`); este addendum se commitea en
+  `entorno-de-herramientas-de-trabajo` y se pushea a ambos remotos. Con
+  esto quedan resueltas en ejecución las ambigüedades A1 y A2 en el
+  alcance elegido por el dueño; el resto de A3-A8 queda como constancia.
