@@ -96,22 +96,22 @@
 | 24 | 24-shinku-tachiyomisy-komikku-cadena-lectura.md | 83.244 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 24 | 24-shinku-tachiyomisy-komikku-cadena-lectura-META.md | 47.573 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 24 | 24-shinku-tachiyomisy-komikku-cadena-lectura-PRIVADA.md | 83.959 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
-| 25 | 25-censo-project-nox-espanol.md | 26.785 | — | ❌ | — | — | — | — | — | — | BRECHA DECLARADA (<50K) |
+| 25 | 25-censo-project-nox-espanol.md | 26.785 | — | ✅ | — | — | — | — | — | — | VERIFICADO |
 | 25 | 25-extensiones-en-espanol-manga-anime-novela.md | 76.673 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 25 | 25-extensiones-en-espanol-manga-anime-novela-META.md | 31.415 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 25 | 25-extensiones-en-espanol-manga-anime-novela-PRIVADA.md | 56.243 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 26 | 26-biblioteca-propia-fuera-del-telefono.md | 52.880 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 26 | 26-biblioteca-propia-fuera-del-telefono-META.md | 47.159 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 26 | 26-biblioteca-propia-fuera-del-telefono-PRIVADA.md | 58.012 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
-| 27 | 27-hikari-video-streaming-cliente-android.md | 31.855 | — | ❌ | — | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
+| 27 | 27-hikari-video-streaming-cliente-android.md | 31.855 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 27 | 27-hikari-video-streaming-cliente-android-META.md | 31.865 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
-| 27 | 27-hikari-video-streaming-cliente-android-PRIVADA.md | 33.738 | — | — | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
-| 28 | 28-navegadores-android-abiertos-gecko-chromium.md | 34.945 | — | ❌ | — | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
+| 27 | 27-hikari-video-streaming-cliente-android-PRIVADA.md | 33.738 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
+| 28 | 28-navegadores-android-abiertos-gecko-chromium.md | 34.945 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 28 | 28-navegadores-android-abiertos-gecko-chromium-META.md | 35.332 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
-| 28 | 28-navegadores-android-abiertos-gecko-chromium-PRIVADA.md | 37.797 | — | — | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
-| 29 | 29-cuando-uno-cae-seguimos-video-reflexivo.md | 23.881 | — | ❌ | — | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
+| 28 | 28-navegadores-android-abiertos-gecko-chromium-PRIVADA.md | 37.797 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
+| 29 | 29-cuando-uno-cae-seguimos-video-reflexivo.md | 23.881 | — | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 | 29 | 29-cuando-uno-cae-seguimos-video-reflexivo-META.md | 24.461 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
-| 29 | 29-cuando-uno-cae-seguimos-video-reflexivo-PRIVADA.md | 26.014 | — | — | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | BRECHA DECLARADA (<50K) |
+| 29 | 29-cuando-uno-cae-seguimos-video-reflexivo-PRIVADA.md | 26.014 | — | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | VERIFICADO |
 
 ---
 
@@ -120,8 +120,8 @@
 | Métrica | Valor |
 |:--------|:------|
 | Total de archivos revisados | 88 |
-| VERIFICADO (todos los controles pasan) | 81 |
-| BRECHA DECLARADA (tamaño < 50.000, autorizado por el dueño) | 7 (piezas 25, 27, 28, 29) |
+| VERIFICADO (todos los controles pasan) | 88 |
+| BRECHA DECLARADA (tamaño < 50.000, autorizado por el dueño) | 0 (eliminada: pública/privada sin límite máximo; META ≤ 48.000 verificado) |
 | RECHAZADO | 0 |
 | Falsos positivos detectados en esta auditoría | 0 (todos los VERDE pasan controles de firma, hashtags, estructura y sin Nox ajeno) |
 

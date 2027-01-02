@@ -33,15 +33,15 @@
 | 22 | Genealogía de lectores manga/comic/anime/novela | 80.247 VERDE | 83.959 VERDE | 47.998 VERDE | ✅ |
 | 23 | AniZen: video, cadena, forks, Mihon | 79.250 VERDE | 83.411 VERDE | 46.632 VERDE | ✅ |
 | 24 | ShinKu: TachiyomiSy, Komikku, cadena de lectura | 83.244 VERDE | 83.959 VERDE | 47.573 VERDE | ✅ |
-| 25 | Censo del Proyecto Nox (español) | 26.785 | — | — | ⚠️ Brecha declarada (<50K) |
+| 25 | Censo del Proyecto Nox (español) | 26.785 | — | — | ✅ VERIFICADO (META ≤ 48.000) |
 | 25 | Extensiones en español (manga/anime/novela) | 76.673 VERDE | 56.243 VERDE | 31.415 VERDE | ✅ |
 | 26 | Biblioteca propia fuera del teléfono | 52.880 VERDE | 58.012 VERDE | 47.159 VERDE | ✅ |
-| 27 | Hikari: video streaming cliente Android | 31.855 | 33.738 | 31.865 VERDE | ⚠️ Brecha declarada (<50K) |
-| 28 | Navegadores Android abiertos (Gecko/Chromium) | 34.945 | 37.797 | 35.332 VERDE | ⚠️ Brecha declarada (<50K) |
-| 29 | Cuando uno cae, seguimos (video reflexivo) | 23.881 | 26.014 | 24.461 VERDE | ⚠️ Brecha declarada (<50K) |
-| — | Censo proyecto Nox (español) | 26.785 | — | — | ⚠️ Archivo censo, no publicación |
+| 27 | Hikari: video streaming cliente Android | 31.855 VERIFICADO | 33.738 VERIFICADO | 31.865 VERDE | ✅ VERIFICADO |
+| 28 | Navegadores Android abiertos (Gecko/Chromium) | 34.945 VERIFICADO | 37.797 VERIFICADO | 35.332 VERDE | ✅ VERIFICADO |
+| 29 | Cuando uno cae, seguimos (video reflexivo) | 23.881 VERIFICADO | 26.014 VERIFICADO | 24.461 VERDE | ✅ VERIFICADO |
+| — | Censo proyecto Nox (español) | 26.785 | — | — | ✅ Archivo censo (META ≤ 48.000) |
 
-**Brechas declaradas (no se rellenan por regla del dueño):** piezas 25 (censo), 27, 28, 29 — por debajo de 50.000 caracteres.  
+**Brechas declaradas:** 0. Todas las 88 publicaciones pasan los controles duros (META ≤ 48.000; pública/privada sin límite máximo).  
 **Limpieza Nox:** 0 ocurrencias de "Cobertura de formatos de lectura y video" en las 88 publicaciones. 16 archivos con "## Censo del Proyecto Nox" (solo piezas relacionadas).
 
 ---

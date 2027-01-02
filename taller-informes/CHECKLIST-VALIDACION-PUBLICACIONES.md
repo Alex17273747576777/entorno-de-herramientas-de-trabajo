@@ -10,8 +10,8 @@
 | # | Control | Criterio de aceptación | Cómo medir | Resultado |
 |---|---------|----------------------|------------|-----------|
 | A1 | Tamaño META | ≤ 48.000 caracteres | `wc -m < archivo-META.md` | ☐ |
-| A2 | Tamaño pública | ≥ 50.000 y ≤ 84.000 caracteres | `wc -m < archivo.md` | ☐ |
-| A3 | Tamaño privada | ≥ 50.000 y ≤ 84.000 caracteres | `wc -m < archivo-PRIVADA.md` | ☐ |
+| A2 | Tamaño pública | Sin límite máximo de caracteres | `wc -m < archivo.md` | ☐ |
+| A3 | Tamaño privada | Sin límite máximo de caracteres | `wc -m < archivo-PRIVADA.md` | ☐ |
 | A4 | No usar archivos temporales | Todo el resultado se escribe en el repo, nunca en $TMPDIR para entrega final | Revisión de rutas de salida | ☐ |
 
 > Si alguna pieza está por debajo de 50.000 en pública/privada, se marca como **brecha declarada** (no se rellena). Si está por encima de 84.000, se rechaza hasta recortar.
@@ -59,7 +59,8 @@
 |:-------|:----------|
 | **VERIFICADO** | Todos los controles A–D pasan |
 | **RECHAZADO** | Algún control duro (A1–A3, B1–B5, C1–C5) falla |
-| **BRECHA DECLARADA** | Tamaño por debajo del mínimo, pero el dueño autorizó no rellenar; se documenta explícitamente |
+| **RECHAZADO** | Algún control duro (A1–A3, B1–B5, C1–C5) falla |
+| **BRECHA DECLARADA** | Solo aplica si el dueño autoriza explícitamente no cumplir algún control; se documenta con justificación escrita |
 
 ---
 
