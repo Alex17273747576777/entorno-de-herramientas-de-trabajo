@@ -9,7 +9,7 @@
 
 | # | Control | Criterio de aceptación | Cómo medir | Resultado |
 |---|---------|----------------------|------------|-----------|
-| A1 | Tamaño META | ≤ 48.000 caracteres | `wc -m < archivo-META.md` | ☐ |
+| A1 | Tamaño META | **Exactamente 48.000 caracteres** (mínimo y máximo obligatorio) | `wc -m < archivo-META.md` | ☐ |
 | A2 | Tamaño pública | Sin límite máximo de caracteres | `wc -m < archivo.md` | ☐ |
 | A3 | Tamaño privada | Sin límite máximo de caracteres | `wc -m < archivo-PRIVADA.md` | ☐ |
 | A4 | No usar archivos temporales | Todo el resultado se escribe en el repo, nunca en $TMPDIR para entrega final | Revisión de rutas de salida | ☐ |

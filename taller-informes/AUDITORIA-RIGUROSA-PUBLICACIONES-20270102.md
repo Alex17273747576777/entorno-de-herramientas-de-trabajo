@@ -9,7 +9,7 @@
 
 | Código | Control | Criterio de aceptación |
 |:------:|:--------|:-----------------------|
-| A1 | Tamaño META | ≤ 48.000 caracteres (`wc -m`) |
+| A1 | Tamaño META | **Exactamente 48.000 caracteres** (`wc -m`, mínimo y máximo obligatorio) |
 | A2 | Tamaño pública | 50.000 – 84.000 caracteres |
 | A3 | Tamaño privada | 50.000 – 84.000 caracteres |
 | B1 | Firma exacta | Contiene `La Bandita informa a partir de fuentes fechadas.` |

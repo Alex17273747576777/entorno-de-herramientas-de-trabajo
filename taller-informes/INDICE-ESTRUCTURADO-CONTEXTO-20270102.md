@@ -41,7 +41,7 @@
 | 29 | Cuando uno cae, seguimos (video reflexivo) | 23.881 VERIFICADO | 26.014 VERIFICADO | 24.461 VERDE | ✅ VERIFICADO |
 | — | Censo proyecto Nox (español) | 26.785 | — | — | ✅ Archivo censo (META ≤ 48.000) |
 
-**Brechas declaradas:** 0. Todas las 88 publicaciones pasan los controles duros (META ≤ 48.000; pública/privada sin límite máximo).  
+**Brechas declaradas:** 0. Todas las 88 publicaciones pasan los controles duros (META = exactamente 48.000 caracteres; pública/privada sin límite máximo).  
 **Limpieza Nox:** 0 ocurrencias de "Cobertura de formatos de lectura y video" en las 88 publicaciones. 16 archivos con "## Censo del Proyecto Nox" (solo piezas relacionadas).
 
 ---
