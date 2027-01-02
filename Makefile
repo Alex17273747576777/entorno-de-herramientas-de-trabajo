@@ -57,6 +57,10 @@ guard-tests:
 taller-tests:
 	@python3 -B -m unittest discover -s taller-herramientas/tests -p "test_*.py" -v
 
+auditoria-issues:
+	@python3 -m unittest discover -s taller-trabajo/auditoria-issues -p "test_*.py" -v 2>/dev/null || \
+		python3 -B taller-trabajo/auditoria-issues/test_auditar_comentarios_issues.py
+
 # Y una comprobación de que no queda ninguna prueba fuera: si aparece un test_*.py que ni
 # `prueba` ni `manual-tests` ejecutan, esto lo dice en vez de dejarlo criando polvo.
 pruebas-descubiertas:
@@ -69,4 +73,4 @@ rust-tests:
 	cd taller-rust/taller-cargo && cargo test --locked
 	$(MAKE) -C taller-rust/red-bindings pruebas
 
-todo: prueba copias-estrictas copias-tests manual-tests guard-tests taller-tests rust-tests pruebas-descubiertas
+todo: prueba copias-estrictas copias-tests manual-tests guard-tests taller-tests auditoria-issues rust-tests pruebas-descubiertas

@@ -22,6 +22,7 @@ CUBIERTAS = {
     "taller-herramientas/tests": "taller-tests",
     "proyectos/gltools-reborn/herramientas": "copias-tests",
     "proyectos/la-bandita/manual-v0.0.1": "manual-tests",
+    "taller-trabajo/auditoria-issues": "auditoria-issues",
 }
 
 

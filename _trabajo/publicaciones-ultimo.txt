@@ -1,51 +1,88 @@
-01-empezar-aqui-META.md: VERDE: todas las comprobaciones del molde pasan
-01-empezar-aqui-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-01-empezar-aqui.md: VERDE: todas las comprobaciones del molde pasan
-02-aprender-y-construir-META.md: VERDE: todas las comprobaciones del molde pasan
-02-aprender-y-construir-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-02-aprender-y-construir.md: VERDE: todas las comprobaciones del molde pasan
-03-ecosistema-open-source-META.md: VERDE: todas las comprobaciones del molde pasan
-03-ecosistema-open-source-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-03-ecosistema-open-source.md: VERDE: todas las comprobaciones del molde pasan
-04-ayudar-y-entender-META.md: VERDE: todas las comprobaciones del molde pasan
-04-ayudar-y-entender-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-04-ayudar-y-entender.md: VERDE: todas las comprobaciones del molde pasan
-05-fundamentos-META.md: VERDE: todas las comprobaciones del molde pasan
-05-fundamentos-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-05-fundamentos.md: VERDE: todas las comprobaciones del molde pasan
-06-canserbero-META.md: VERDE: todas las comprobaciones del molde pasan
-06-canserbero-PRIVADA.md:   ROJO  C14: 19791 caracteres, por debajo del mínimo de la casa (50000)
-06-canserbero.md:   ROJO  C14: 27784 caracteres, por debajo del mínimo de la casa (50000)
-07-shizuku-omnishizuku-META.md: VERDE: todas las comprobaciones del molde pasan
-07-shizuku-omnishizuku-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-07-shizuku-omnishizuku.md: VERDE: todas las comprobaciones del molde pasan
-08-datos-y-verdad-META.md: VERDE: todas las comprobaciones del molde pasan
-08-datos-y-verdad-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-08-datos-y-verdad.md: VERDE: todas las comprobaciones del molde pasan
-09-aprender-a-programar-META.md: VERDE: todas las comprobaciones del molde pasan
-09-aprender-a-programar-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-09-aprender-a-programar.md: VERDE: todas las comprobaciones del molde pasan
-10-el-taller-de-la-casa-META.md: VERDE: todas las comprobaciones del molde pasan
-10-el-taller-de-la-casa-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-10-el-taller-de-la-casa.md: VERDE: todas las comprobaciones del molde pasan
-11-sistemas-y-hardware-META.md: VERDE: todas las comprobaciones del molde pasan
-11-sistemas-y-hardware-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-11-sistemas-y-hardware.md: VERDE: todas las comprobaciones del molde pasan
-12-tu-biblioteca-META.md: VERDE: todas las comprobaciones del molde pasan
-12-tu-biblioteca-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-12-tu-biblioteca.md: VERDE: todas las comprobaciones del molde pasan
-13-extensiones-y-fuentes-META.md: VERDE: todas las comprobaciones del molde pasan
-13-extensiones-y-fuentes-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-13-extensiones-y-fuentes.md: VERDE: todas las comprobaciones del molde pasan
-14-la-brujula-tranquila-META.md: VERDE: todas las comprobaciones del molde pasan
-14-la-brujula-tranquila-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-14-la-brujula-tranquila.md: VERDE: todas las comprobaciones del molde pasan
-14-lista-literaria-META.md: VERDE: todas las comprobaciones del molde pasan
-14-lista-literaria-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-14-lista-literaria.md: VERDE: todas las comprobaciones del molde pasan
-15-grabar-llamadas-META.md: VERDE: todas las comprobaciones del molde pasan
-15-grabar-llamadas-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-15-grabar-llamadas.md: VERDE: todas las comprobaciones del molde pasan
-16-verificacion-de-desarrolladores-META.md: VERDE: todas las comprobaciones del molde pasan
-16-verificacion-de-desarrolladores-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan
-16-verificacion-de-desarrolladores.md: VERDE: todas las comprobaciones del molde pasan
+01-empezar-aqui-META.md: VERDE: todas las comprobaciones del molde pasan (47797 caracteres, META ≤ 48.000)
+01-empezar-aqui-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53480 caracteres, privada 50.000-84.000)
+01-empezar-aqui.md: VERDE: todas las comprobaciones del molde pasan (53939 caracteres, pública 50.000-84.000)
+02-aprender-y-construir-META.md: VERDE: todas las comprobaciones del molde pasan (47988 caracteres, META ≤ 48.000)
+02-aprender-y-construir-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53893 caracteres, privada 50.000-84.000)
+02-aprender-y-construir.md: VERDE: todas las comprobaciones del molde pasan (53711 caracteres, pública 50.000-84.000)
+03-ecosistema-open-source-META.md: VERDE: todas las comprobaciones del molde pasan (46716 caracteres, META ≤ 48.000)
+03-ecosistema-open-source-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (52565 caracteres, privada 50.000-84.000)
+03-ecosistema-open-source.md: VERDE: todas las comprobaciones del molde pasan (52383 caracteres, pública 50.000-84.000)
+04-ayudar-y-entender-META.md: VERDE: todas las comprobaciones del molde pasan (47957 caracteres, META ≤ 48.000)
+04-ayudar-y-entender-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (52578 caracteres, privada 50.000-84.000)
+04-ayudar-y-entender.md: VERDE: todas las comprobaciones del molde pasan (52465 caracteres, pública 50.000-84.000)
+05-fundamentos-META.md: VERDE: todas las comprobaciones del molde pasan (47985 caracteres, META ≤ 48.000)
+05-fundamentos-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53665 caracteres, privada 50.000-84.000)
+05-fundamentos.md: VERDE: todas las comprobaciones del molde pasan (53483 caracteres, pública 50.000-84.000)
+06-canserbero-META.md: VERDE: todas las comprobaciones del molde pasan (47875 caracteres, META ≤ 48.000)
+06-canserbero-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (79894 caracteres, privada 50.000-84.000)
+06-canserbero.md: VERDE: todas las comprobaciones del molde pasan (80009 caracteres, pública 50.000-84.000)
+07-shizuku-omnishizuku-META.md: VERDE: todas las comprobaciones del molde pasan (47895 caracteres, META ≤ 48.000)
+07-shizuku-omnishizuku-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (52119 caracteres, privada 50.000-84.000)
+07-shizuku-omnishizuku.md: VERDE: todas las comprobaciones del molde pasan (51971 caracteres, pública 50.000-84.000)
+08-datos-y-verdad-META.md: VERDE: todas las comprobaciones del molde pasan (47768 caracteres, META ≤ 48.000)
+08-datos-y-verdad-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53102 caracteres, privada 50.000-84.000)
+08-datos-y-verdad.md: VERDE: todas las comprobaciones del molde pasan (52954 caracteres, pública 50.000-84.000)
+09-aprender-a-programar-META.md: VERDE: todas las comprobaciones del molde pasan (47989 caracteres, META ≤ 48.000)
+09-aprender-a-programar-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53287 caracteres, privada 50.000-84.000)
+09-aprender-a-programar.md: VERDE: todas las comprobaciones del molde pasan (53147 caracteres, pública 50.000-84.000)
+10-el-taller-de-la-casa-META.md: VERDE: todas las comprobaciones del molde pasan (47713 caracteres, META ≤ 48.000)
+10-el-taller-de-la-casa-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53201 caracteres, privada 50.000-84.000)
+10-el-taller-de-la-casa.md: VERDE: todas las comprobaciones del molde pasan (53053 caracteres, pública 50.000-84.000)
+11-sistemas-y-hardware-META.md: VERDE: todas las comprobaciones del molde pasan (47934 caracteres, META ≤ 48.000)
+11-sistemas-y-hardware-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53071 caracteres, privada 50.000-84.000)
+11-sistemas-y-hardware.md: VERDE: todas las comprobaciones del molde pasan (52963 caracteres, pública 50.000-84.000)
+12-tu-biblioteca-META.md: VERDE: todas las comprobaciones del molde pasan (47980 caracteres, META ≤ 48.000)
+12-tu-biblioteca-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (53220 caracteres, privada 50.000-84.000)
+12-tu-biblioteca.md: VERDE: todas las comprobaciones del molde pasan (53168 caracteres, pública 50.000-84.000)
+13-extensiones-y-fuentes-META.md: VERDE: todas las comprobaciones del molde pasan (47999 caracteres, META ≤ 48.000)
+13-extensiones-y-fuentes-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (54695 caracteres, privada 50.000-84.000)
+13-extensiones-y-fuentes.md: VERDE: todas las comprobaciones del molde pasan (54571 caracteres, pública 50.000-84.000)
+14-la-brujula-tranquila-META.md: VERDE: todas las comprobaciones del molde pasan (47504 caracteres, META ≤ 48.000)
+14-la-brujula-tranquila-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (50966 caracteres, privada 50.000-84.000)
+14-la-brujula-tranquila.md: VERDE: todas las comprobaciones del molde pasan (50891 caracteres, pública 50.000-84.000)
+15-grabar-llamadas-META.md: VERDE: todas las comprobaciones del molde pasan (47997 caracteres, META ≤ 48.000)
+15-grabar-llamadas-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (51670 caracteres, privada 50.000-84.000)
+15-grabar-llamadas.md: VERDE: todas las comprobaciones del molde pasan (51522 caracteres, pública 50.000-84.000)
+16-verificacion-de-desarrolladores-META.md: VERDE: todas las comprobaciones del molde pasan (47333 caracteres, META ≤ 48.000)
+16-verificacion-de-desarrolladores-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (52708 caracteres, privada 50.000-84.000)
+16-verificacion-de-desarrolladores.md: VERDE: todas las comprobaciones del molde pasan (51851 caracteres, pública 50.000-84.000)
+17-shinku-anizen-y-nox-META.md: VERDE: todas las comprobaciones del molde pasan (47867 caracteres, META ≤ 48.000)
+17-shinku-anizen-y-nox-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (81143 caracteres, privada 50.000-84.000)
+17-shinku-anizen-y-nox.md: VERDE: todas las comprobaciones del molde pasan (83094 caracteres, pública 50.000-84.000)
+18-computadora-de-bolsillo-vectras-qemu-winlator-termux-META.md: VERDE: todas las comprobaciones del molde pasan (46537 caracteres, META ≤ 48.000)
+18-computadora-de-bolsillo-vectras-qemu-winlator-termux-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (60054 caracteres, privada 50.000-84.000)
+18-computadora-de-bolsillo-vectras-qemu-winlator-termux.md: VERDE: todas las comprobaciones del molde pasan (55986 caracteres, pública 50.000-84.000)
+19-audio-personal-android-META.md: VERDE: todas las comprobaciones del molde pasan (47985 caracteres, META ≤ 48.000)
+19-audio-personal-android-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (66719 caracteres, privada 50.000-84.000)
+19-audio-personal-android.md: VERDE: todas las comprobaciones del molde pasan (55953 caracteres, pública 50.000-84.000)
+20-procedencia-paquetes-android-META.md: VERDE: todas las comprobaciones del molde pasan (47981 caracteres, META ≤ 48.000)
+20-procedencia-paquetes-android-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (63935 caracteres, privada 50.000-84.000)
+20-procedencia-paquetes-android.md: VERDE: todas las comprobaciones del molde pasan (57285 caracteres, pública 50.000-84.000)
+21-respaldo-bovedas-y-archivos-android-META.md: VERDE: todas las comprobaciones del molde pasan (47999 caracteres, META ≤ 48.000)
+21-respaldo-bovedas-y-archivos-android-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (82710 caracteres, privada 50.000-84.000)
+21-respaldo-bovedas-y-archivos-android.md: VERDE: todas las comprobaciones del molde pasan (77740 caracteres, pública 50.000-84.000)
+22-genealogia-lectores-manga-comic-anime-novela-META.md: VERDE: todas las comprobaciones del molde pasan (47998 caracteres, META ≤ 48.000)
+22-genealogia-lectores-manga-comic-anime-novela-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (83959 caracteres, privada 50.000-84.000)
+22-genealogia-lectores-manga-comic-anime-novela.md: VERDE: todas las comprobaciones del molde pasan (80247 caracteres, pública 50.000-84.000)
+23-anizen-video-cadena-forks-mihon-META.md: VERDE: todas las comprobaciones del molde pasan (46632 caracteres, META ≤ 48.000)
+23-anizen-video-cadena-forks-mihon-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (83411 caracteres, privada 50.000-84.000)
+23-anizen-video-cadena-forks-mihon.md: VERDE: todas las comprobaciones del molde pasan (79250 caracteres, pública 50.000-84.000)
+24-shinku-tachiyomisy-komikku-cadena-lectura-META.md: VERDE: todas las comprobaciones del molde pasan (47573 caracteres, META ≤ 48.000)
+24-shinku-tachiyomisy-komikku-cadena-lectura-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (83959 caracteres, privada 50.000-84.000)
+24-shinku-tachiyomisy-komikku-cadena-lectura.md: VERDE: todas las comprobaciones del molde pasan (83244 caracteres, pública 50.000-84.000)
+25-censo-project-nox-espanol.md:   ROJO  C14: 26785 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+25-extensiones-en-espanol-manga-anime-novela-META.md: VERDE: todas las comprobaciones del molde pasan (31415 caracteres, META ≤ 48.000)
+25-extensiones-en-espanol-manga-anime-novela-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (56243 caracteres, privada 50.000-84.000)
+25-extensiones-en-espanol-manga-anime-novela.md: VERDE: todas las comprobaciones del molde pasan (76673 caracteres, pública 50.000-84.000)
+26-biblioteca-propia-fuera-del-telefono-lectores-servidores-y-mesa-de-trabajo-META.md: VERDE: todas las comprobaciones del molde pasan (47159 caracteres, META ≤ 48.000)
+26-biblioteca-propia-fuera-del-telefono-lectores-servidores-y-mesa-de-trabajo-PRIVADA.md: VERDE: todas las comprobaciones del molde pasan (58012 caracteres, privada 50.000-84.000)
+26-biblioteca-propia-fuera-del-telefono-lectores-servidores-y-mesa-de-trabajo.md: VERDE: todas las comprobaciones del molde pasan (52880 caracteres, pública 50.000-84.000)
+27-hikari-video-streaming-cliente-android-META.md: VERDE: todas las comprobaciones del molde pasan (31865 caracteres, META ≤ 48.000)
+27-hikari-video-streaming-cliente-android-PRIVADA.md:   ROJO  C14: 33738 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+27-hikari-video-streaming-cliente-android.md:   ROJO  C14: 31855 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+28-navegadores-android-abiertos-gecko-chromium-META.md: VERDE: todas las comprobaciones del molde pasan (35332 caracteres, META ≤ 48.000)
+28-navegadores-android-abiertos-gecko-chromium-PRIVADA.md:   ROJO  C14: 37797 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+28-navegadores-android-abiertos-gecko-chromium.md:   ROJO  C14: 34945 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+29-cuando-uno-cae-seguimos-video-reflexivo-META.md: VERDE: todas las comprobaciones del molde pasan (24461 caracteres, META ≤ 48.000)
+29-cuando-uno-cae-seguimos-video-reflexivo-PRIVADA.md:   ROJO  C14: 26014 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
+29-cuando-uno-cae-seguimos-video-reflexivo.md:   ROJO  C14: 23881 caracteres, por debajo del mínimo de la casa (50000) [brecha declarada]
